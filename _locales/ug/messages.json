@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "تازىلا"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "+{max,number}"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "گۇرۇپپىغا قوش"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "نامەلۇم ئالاقەداش"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "ھېساباتنى ئۆچۈرۈش"
   },
   "icu:unknownContactShort": {
     "messageformat": "نامەلۇم"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "+{maxCount,number}"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, other {{count,number} ئوقۇلمىغان ئۇچۇر}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "ھەممىسى ئوقۇلدى"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "پاراڭنى ئاجرىتىش"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "كۆپ بولغاندا 4 پاراڭنى مخلىيالايسىز"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, other {كۆپ بولغاندا {maxPinnedConversations,number} چاقىرىقلارنى مىقلىيالايسىز}}"
   },
   "icu:view": {
     "messageformat": "كۆرسەت"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "بۇ پاراڭدىكى بارلىق ئۇچۇرلار ئۈسكۈنىڭىزنىڭ ھەممە يەرلىرىدىن ئۆچۈرۈلىدۇ."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "گۇرۇپپىدىن ئايرىلىش"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "قىسمەن ئەۋەتىلدى، تەپسىلاتلارنى چېكىپ كۆرۈڭ"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "قىسمەن ئۆچۈرۈلدى، چېكىپ قايتا سىناڭ"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "قىسمەن ئۆچۈرۈلدى، تەپسىلاتلارنى چېكىپ كۆرۈڭ"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "چۈشۈرۈش مەغلۇب بولدى"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "بۇ گۇرۇپپىدا، پەقەت باشقۇرغۇچىلارلا ئەزا بەلگىلىرىنى قوشالايدۇ."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "بۇ ئۇچۇر ئۆچۈرۈلگەن"
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "باشقۇرغۇچى {admin} بۇ ئۇچۇرنى ئۆچۈردى"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "چاپلاق بولىقىنى قاچىلىغىلى بولمىدى"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "ئىشلەتكىلى بولىدىغانلار"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "چىراي ئىپادە چاپلاق بولاقلىرى يوق، دوستلىرىڭىزغا يوللايدىغان بولاقلىرىنى قوشۇڭ."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "قاچىلانغانلار"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "چىراي ئىپادىسى ئورنىتىلمىغان"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "چاپلاقلارنى قوشۇش"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal ئارتىس يۈرۈشلۈكى"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal سەنئەتكار چاپلاقلىرى يوق"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "تاپشۇرۇۋالغان چىراي ئىپادىلىرى"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "سىز بىلەن ھەمبەھىرلىگەن"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "بۇ جايدا كەلگەن ئۇچۇرلاردىكى چىراي ئىپادىلىرى كۆرۈنىدۇ"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "باشقىلار سىزگە بىر چىراي ئىپادە چاپلىقى ئەۋەتكەندە، چاپلاق بولىقى مۇشۇ يەردە كۆرۈنىدۇ."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ئورنات"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "قاچىلانغانلار"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "سۆكۈش"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "ئەگەر ئەسلى ئۇچۇر بولمىسا، بۇ چاپلاق بولىقىنى قايتا قاچىلىيالماسلىقىڭىز مۇمكىن."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "ھەممىسى"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "چىراي ئىپادە چاپلاقلىرىم"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "قوشۇش"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "ئۆچۈرۈش"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "چاپلاق بولىقىنى تارتىپ قايتىدىن ئورۇنلاشتۇرۇڭ"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal ئارتىس يۈرۈشلۈكى چاپلاق بولاقلىرى"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "تاپشۇرۇۋېلىنغان چاپلاق بولاقلىرى"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "چۈشۈرۈۋېلىنغان چاپلاق بولاقلىرى"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "چاپلاق بوغچىسى"
@@ -2835,10 +2865,10 @@
     "messageformat": "emoji يوق چاپلاق"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "{author} ئىجاد قىلغان چاپلاق بولىقى"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "چاپلاق بولىقىنى كۆرۈش"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "چىراي بەلگە"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "چاپلاق قوش"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "جاۋاب"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "يوللاش"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "چىراي ئىپادە"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "بىكار قىلىش"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "كېڭەيتىش"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "قوشۇمچە ھۆججەت"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "رەسىملەر ۋە سىنلار"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "تاللانغان ئۇچۇرلارنى ئۇلاپ يوللاش"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, other {{count,number} ئۇچۇرنى ئۆچۈرەمسىز؟}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, other {تاللانغان {count,number} ئۇچۇرلارنى ئۆچۈرەمسىز؟}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, other {بۇ ئۇچۇرنى كىم ئۈچۈن ئۆچۈرمەكچىسىز؟}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, other {بۇ ئۇچۇرلارنى قايسى ئۈسكۈنىلەردىن ئ‍ۆچۈرمەكچى؟}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, other {بۇ ئۇچۇرلار بارلىق ئۈسكۈنىڭىزدىن ئۆچۈرۈلىدۇ.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "مەن ئۈچۈن ئ‍ۆچۈرۈش"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "بۇ ئۈسكۈنىدىن ئۆچۈرۈش"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "ھەممەيلەن ئۈچۈن ئۆچۈرۈش"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, other {Signal نىڭ ئەڭ يېڭى نەشىرىنى ئىشلىتىۋاتقان گۇرۇپپا ئەزالىرى، سىزنىڭ بۇ ئۇچۇرلارنى ئۆچۈرۈۋەتكىنىڭىزنى كۆرەلەيدۇ.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "بارلىق ئۈسكۈنىلەردىن ئ‍ۆچۈرۈش"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "ئۆچۈر"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "ئاچقۇچنى كىرگۈزۈش"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى خاتىرىلەڭ"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "بۇ ئاچقۇچ ھېساباتىڭىز ۋە سانلىق مەلۇماتلىرىڭىزنى ئەسلىگە كەلتۈرۈش ئۈچۈن تەلەپ قىلىنىدۇ. بۇ ئاچقۇچنى بىخەتەر جايدا ساقلاڭ. ئەگەر ئۇنى يوقىتىپ قويسىڭىز ، ھېساباتىڭىزنى ئەسلىگە كەلتۈرەلمەيسىز. <learnMoreLink>تەپسىلاتى.</learnMoreLink>"
+    "messageformat": "ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىز"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "بۇ ئاچقۇچ ھېساباتىڭىز ۋە سانلىق مەلۇماتلىرىڭىزنى ئەسلىگە كەلتۈرۈش ئۈچۈن تەلەپ قىلىنىدۇ. ئۇنى بىخەتەر يەردە ساقلاڭ ھەمدە باشقىلار بىلەن ھەرگىز ئورتاقلاشماڭ. Signal ھەرگىز ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى سوراپ سىزگە ئۇچۇر يوللىمايدۇ. <learnMoreLink>تەپسىلاتى.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى ئورتاقلاشماڭ"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "بىلدىم"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "ئاچقۇچنى ئورتاقلىشىش"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "ئاچقۇچنى ئورتاقلاشماڭ"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى باشقىلار بىلەن ھەرگىز ئورتاقلاشماڭ. ئۇلار بۇ ئارقىلىق سىزنىڭ ھېساباتىڭىزنى ئوغۇرلاشقا ئۇرۇنىدۇ. <strong>Signal ھەرگىز سىزگە ئۇچۇر يوللىمايدۇ</strong> ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى سوراپ. ھەرگىز Signal دىن كەلگەن قىياپەتكە كىرىۋالغان ئۇچۇرغا جاۋاپ قايتۇرماڭ. <learnMoreLink>تەپسىلاتى.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى جەزملەشتۈرۈڭ"
@@ -6521,7 +6533,7 @@
     "messageformat": "بۇ مەشغۇلاتنى تاماملىغىلى بولمىدى چۈنكى سېستىمىدا دەلىللەش مەغلۇپ بولدى. قايتا سىناپ بېقىڭ ۋەياكى تېلىغۇنىڭىزدىكى Signal دېتالىنى ئېچىپ «زاپاسلاش تەڭشەكلىرى»گە كىرىپ ئەسلىگە كەلتۈرۈش ئاچقۇچىڭىزنى كۆرۈڭ."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "بۇ مەشغۇلات ئۈچۈن سىستېما دەلىللەشنى تەلەپ قىلىش جەريانىدا بىر خاتالىق يۈز بەردى."
   },
   "icu:Preferences__view-key": {
     "messageformat": "ئاچقۇچنى كۆرۈش"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "يېڭىلانما چۈشۈرۈلدى"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "چېكىپ App Store غا كىرىڭ"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "چېكىپ App Store غا كىرىڭ"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "تېلېفونىڭىزدا Signal نى ئېچىڭ"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal ئۈستەليۈزىنىڭ يېڭى نەشرى چىققان بولسىمۇ، ئۇنى يېڭى نەشرىگە يېڭىلىغىلى بولمىدى. «{downloadUrl}» گە كىرىپ يېڭى نەشرىنى قولدا قاچىلاڭ ۋە ياردەمچى خادىم بىلەن ئالاقىلىشىپ ياكى دوكلات يوللاپ بۇ مەسىلىنى دوكلات قىلىڭ."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal لوگوسى"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "قايت"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "تېلېفون نومۇرىڭىز"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "تېلېفون نومۇرىڭىزنى كىرگۈزۈپ ھېساباتىڭىزنى دەلىللەڭ."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "ئۇچۇر ھەققى چىقىشى مۇمكىن."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "{duration} تىن كېيىن قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "تېلېفون نومۇرىڭىز"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "داۋاملاشتۇرۇش"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "ئۈستىدىكى تېلېفون نومۇرىڭىز توغرىمۇ؟"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "نومۇرنى تەھرىرلەش"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "ھەئە"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "داۋاملاشتۇرۇش ئۈچۈن راست ئۆزىڭىز ئىكەنلىكىڭىزنى دەلىللەڭ"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal دا ئەخلەت ئۇچۇرلارنىڭ تارقىلىشىنىڭ ئالدىنى ئېلىشقا ياردەم بېرىش ئۈچۈن، دەلىللەشنى تاماملاڭ. دەلىللەشتىن كېيىن، تىزىملىتىشنى داۋاملاشتۇرالايسىز."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "دەلىللەشنى قايتا سىناش"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "توركۆرگۈدە دەلىللەش"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} تىن كېيىن دەلىللەڭ"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "ئىلگىرىلەپ دەلىللەش تەلەپ قىلىنىدۇ"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "تىزىملىتىشنى داۋاملاشتۇرۇش ئۈچۈن يەنە بىر قېتىم راست ئۆزىڭىز ئىكەنلىكىڭىزنى دەلىللەڭ."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "دەلىللەشنى قايتا سىناش"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "سەل تۇرۇپ قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "دەلىللەشنى ھازىرچە تاماملىيالمىدى."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "«{duration}» تىن كېيىن قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "دەلىللەشتىكى خاتالىق"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "تىزىملىتىشنى داۋاملاشتۇرۇش ئۈچۈن قايتا دەلىللەپ سىناپ بېقىڭ."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "دەلىللەش كودى"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "بىز «{phoneNumber}» گە يوللىغان كودنى كىرگۈزۈڭ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "داۋاملاشتۇرۇش"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "كودنى قايتا ئەۋەت"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "«{duration}» تىن كېيىن كود قايتا ئەۋەتىلسۇن"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "مېنى چاقىر"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "«{duration}» تىن كېيىن تېلېفون قىلىنسۇن"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "خاتا نومۇرمۇ؟"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "تىزىملىتىشتا قىيىنچىلىققا يولۇقتىڭىزمۇ؟"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "خاتا كود"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "سىز كىرگۈزگەن كود خاتا. 6 خانىلىق كودنى تەكشۈرۈڭ ۋە قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "ئىناۋەتسىز كود"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "سىز كىرگۈزگەن كود ئىناۋەتسىز. كودنى قايتا ئەۋەتىپ قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "كودنى قايتا ئەۋەت"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "نومۇرنى تەھرىرلەش"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS ئۇچۇرى يوللىيالمىدى"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "سىزگە SMS ئارقىلىق دەلىللەش كودىنى يوللىيالمىدۇق. دەلىللەش كودىنى ئاۋازلىق چاقىرىق ئارقىلىق تاپشۇرۇۋېلىڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "ئاۋازلىق چاقىرىق"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "سەل تۇرۇپ قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "كودنى كىرگۈزۈش قېتىم سانىڭىز چەكتىن ئېشىپ كەتتى. {duration} تىن كېيىن قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "بەك كۆپ ئۇرۇنۇلدى"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "كودنى كىرگۈزۈش قېتىم سانىڭىز چەكتىن ئېشىپ كەتتى. كودنى قايتا ئەۋەتىپ قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "كودنى قايتا ئەۋەت"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "نومۇرنى تەھرىرلەش"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "تېلېفون قىلالمىدى"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "سىز كىرگۈزگەن نومۇرغا تېلېفون قىلالمىدۇق. تېلېفون نومۇرىڭىزنىڭ توغرلىقىنى جەزىملەشتۈرۈڭ ۋە قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "كودنى ئەۋەتكىلى بولمىدى"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "دەلىللەش كودىنى سىز كىرگۈزگەن بۇ تېلېفون نومۇرىغا يوللىغىلى بولمىدى. كىرگۈزگەن نومۇرنىڭ توغرلىقىنى جەزىملەشتۈرۈڭ، ۋەياكى باشقا نومۇرنى سىناپ بېقىڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "سەل تۇرۇپ قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "بىر خاتالىق كۆرۈلدى ۋە دەلىللەش كودىنى ئەۋەتكىلى بولمىدى. {duration} تىن كېيىن قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "ئارخىپىڭىزنى بەلگىلەڭ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "ئارخىپىڭىزنى سىز ئۇچۇرلاشقانلار، ئالاقىداشلار ۋە گۇرۇپپىلار كۆرەلەيدۇ."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "تەپسىلاتى"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "رەسىم قوش"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "ئات (زۆرۈر)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "تەگئات (تاللاشچان)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "تېلېفون نومۇرۇم بىلەن كىم مېنى تاپالايدۇ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "ئۆزگەرتىش"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "بولدى"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "داۋاملاشتۇرۇش"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "باش سۈرىتىڭىز"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "PIN ڭىزنى كىرگۈزۈڭ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "ھېساباتىڭىز ئۈچۈن قۇرغان PIN نى كىرگۈزۈڭ. بۇ SMS دەلىللەش كودىڭىز بىلەن ئوخشىمايدۇ. <needHelp>ياردەم لازىممۇ؟</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "PIN ڭىزنى كىرگۈزۈڭ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "خاتا PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, other {PIN خاتا . {triesRemaining,number} كىرگۈزۈش پۇرسىتى قالدى.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "ياردەم كېرەكمۇ؟"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PIN نومۇر بولسا سىز قۇرغان 4 خانىلىق (ياكى 4 خانىدىن كۆپ) كود بولۇپ، سانلىق ياكى ئېلپبە-رەقەملىك بولىدۇ. PIN نومۇرىنى ئۇنتۇپ قالغان بولسىڭىز، يېڭىدىن بىرنى قۇرسىڭىز بولىدۇ. ھېساباتىڭىزنى تىزىملىتالايسىز ۋە ئىشلىتەلەيسىز، ئەمما ساقلانغان تەڭشەكلەرنى يوقىتىسىز، مەسىلەن ئارخىپ ئۇچۇرىڭىز دىگەندەكلەر. <learnMore>تەپسىلاتى</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PIN نومۇر بولسا سىز قۇرغان 4 خانىلىق (ياكى 4 خانىدىن كۆپ) كود بولۇپ، سانلىق ياكى ئېلپبە-رەقەملىك بولىدۇ. ئەگەر PIN نومۇرىنى ئەسلىيەلمىسىڭىز، ھېساباتىڭىزنى قايتا تىزىملىتىش ئۈچۈن 7 كۈن ساقلاشقا توغرا كېلىدۇ. <learnMore>تەپسىلاتى</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "ئاتلاڭ ۋە يېڭى PIN كىرگۈزۈڭ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "قوللىغۇچىلار  بىلەن ئالاقىلىشىڭ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "خاتا PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, other {سىزنىڭ يەنە {triesRemaining,number} قېتىملىق پۇرسىتىڭىز قالدى. سىناق قېتىم سانى چەككە يەتسە، يېڭىدىن بىر PIN قۇرسىڭىز بولىدۇ. ھېساباتىڭىزنى تىزىملىتالايسىز ۋە ئىشلىتەلەيسىز، ئەمما ئىشلەتكۈچى پروفىلى ئۇچۇرلىرى دېگەندەك ساقلانغان تەڭشەكلەرنى يوقىتىپ قويىسىز.<learnMore>تەپسىلاتى</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, other {سىزنىڭ يەنە {triesRemaining,number} قېتىملىق پۇرسىتىڭىز قالدى. سىناق قېتىم سانى چەككە يەتسە، ھېساباتىڭىز 7 كۈن قۇلۇپلىنىدۇ. 7 كۈنلۈك مەشغۇلاتسىز ھالەتتىن كېيىن، PIN كىرگۈزمەي ھېساباتىڭىزنى قايتا تىزىملىتالايسىز. بارلىق مەزمۇنلار ئۆچۈرۈلىدۇ. <learnMore>تەپسىلاتى</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "خاتا PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "‫PIN پەرەزلىرىڭىز تۈگەپ كەتتى ، ئەمما يېڭى PIN قۇرۇش ئارقىلىق Signal ھېساباتىڭىزنى يەنىلا زىيارەت قىلالايسىز. شەخسىي مەخپىيەتلىكىڭىز ۋە بىخەتەرلىكىڭىز ئۈچۈن ھېساباتىڭىز ساقلانغان ئارخىپ ئۇچۇرلىرىڭىزسىز ۋە تەڭشەكلىرىڭىزسىز ئەسلىگە كېلىدۇ."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "يېڭى PIN قۇرۇڭ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "PIN ھەققىدە تېخىمۇ كۆپ بىلىم"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "PIN كىرگۈزۈشتىن ئاتلاش"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "PIN كىرگۈزۈشتىن ئاتلامسىز؟"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "ئاتلاڭ ۋە يېڭى PIN كىرگۈزۈڭ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "يېڭى PIN قۇر"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN ئارقىلىق ھېساباتىڭىزنى ئەسلىگە كەلتۈرەلەيسىز ۋە Signal دا ئۇچۇرلىرىڭىزنى مەخپىيلەشتۈرەلەيسىز. <learnMore>تەپسىلات</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "يېڭى PIN قۇر"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN ئەڭ ئاز 4 ھەرپلەردىن تۈزۈلۈشى كېرەك"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "داۋاملاشتۇرۇش"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "تىزىملىكنى ئېچىش"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PIN ھەققىدە تەپسىلاتلار"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "PIN چەكلە"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "ئاگاھلاندۇرۇش"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "ئەگەر PIN نى چەكلىسىڭىز، Signal غا قايتا تىزىملاتقاندا باشقا iOS ئەسلىگە كەلتۈرمىگۈچە ھەممە سانلىق مەلۇماتلىرىڭىز يوقىلىدۇ، PIN چەكلەنسە تىزىملىتىش قۇلۇپىنى ئاچالمايسىز."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "PIN چەكلە"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN ھەققىدە"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN لار Signal دا ساقلانغان ئۇچۇرلارنى مەخپىيلەشتۈرۈپ ساقلايدۇ. شۇڭا ئۇنى سىزلا زىيارەت قىلالايسىز. ئارخىپىڭىز، سەپلىمىلىرىڭىز ۋە ئالاقىداشلىرىڭىز Signal نى قايتا قاچىلىغىنىڭىزدا ئەسلىگە كەلتۈرۈلىدۇ."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "تەپسىلاتى"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "PIN نى جەزملەشتۈرۈڭ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "يېڭى قۇرغان PIN نى قايتا كىرگۈزۈڭ."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "PIN ڭىزنى كىرگۈزۈڭ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "ھېسابات قۇلۇپلاندى"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "ھېساباتىڭىز شەخسىي مەخپىيەتلىكىڭىزنى ۋە بىخەتەرلىكىڭىزنى قوغداش ئۈچۈن قۇلۇپلاندى. ھېساباتىڭىز 7 كۈنگىچە مەشغۇلاتسىز ھالەتتە تۇرغاندىن كېيىن، بۇ تېلېفون نومۇرىڭىزنى PIN نومۇرى ئىشلەتمەي تۇرۇپ قايتا تىزىملىتالايسىز. بارلىق مەزمۇنلار ئۆچۈرۈلىدۇ."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "باشقا نومۇر ئىشلىتىش"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "قۇلۇپلانغان ھېساباتلار ھەققىدىكى تەپسىلاتلار"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "يېڭىلاش لازىم"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Signal نىڭ ئەڭ يېڭى نەشرىگە يېڭىلاپ تىزىملىتىشنى داۋاملاشتۇرۇڭ."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "يېڭىلا"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "بىكار قىلىش"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "تور ئۇلىنىشىڭىزنى تەكشۈرۈڭ"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "داۋاملاشتۇرۇش ئۈچۈن، كومپيۇتېرىڭىزنىڭ تور ئۇلىنىشىنى تەكشۈرۈپ ئاندىن قايتا سىناڭ."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "بولىدۇ"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "تىزىملىتىشنى تاماملىيالمىدى"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "بىر خاتالىق كۆرۈلدى ۋە تىزىملىتىشنى تاماملىيالمىدى. ئەگەر بۇ مەسىلە داۋاملاشسا، ياردەم مەركىزى بىلەن ئالاقىلىشىڭ."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "قايتا سىناڭ"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "ياردەم خادىمى بىلەن ئالاقىلىشىش"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal نى ئەتكىلى بولمىدى.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "ئالاقىداشلىرىڭىز سىزنىڭ ئىسمىڭىز ۋە رەسىمىڭىزنى كۆرەلەيدۇ. ئەگەر «ھېكايەم» دىكى يازمىلارنى ئۇلاردىن يوشۇرۇپ قويمىغان بولسىڭىز ئۇلارنىمۇ كۆرەلەيدۇ"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "ئۆچۈرۈش بارلىق ئۈسكۈنىلەردە ماسقەدەملىنىدۇ"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "ئۇچۇر ياكى پاراڭنى ئۆچۈرسىڭىز، ئۇلار بارلىق ئۈسكۈنىلىرىڭىزدىن ئۆچۈرۈلىدۇ."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "بىلدىم"
   },
   "icu:Stories__title": {
     "messageformat": "ھېكايىلەر"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "ئۇچۇرلىرىڭىز شەخسىي"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>سىز ئىئانە قىلغاندا Signal شەخسىي ئۇچۇرلىرىڭىزنى توپلىمايدۇ ياكى ساقلىمايدۇ.</paragraph> <paragraph>ئىئانىڭىزنى تاپشۇرۇۋېلىش ئۈچۈن Stripe نى پۇل تۆلەش بىر تەرەپ قىلغۇچىسى ئورنىدا ئىشلىتىمىز.سىز ئۇلارغا تەمىنلىگەن ئۇچۇرلارنى بىز كۆرەلمەيمىز ياكى ساقلىيالمايمىز</paragraph>.<paragraph>Signal سىزنىڭ ئىئانىڭىزنى Signal ھېساباتىڭىزغا باغلىمايدۇ ۋە ئۇنداقمۇ قىلالمايدۇ.</paragraph><paragraph>قوللىغىنىڭىزغا رەھمەت!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "مۇستەقىل پايدا ئالمايدىغان تەشكىلات بولۇش سۈپىتى بىلەن،   Signal شەخسىي ئۇچۇر ۋە تېلېفونلىشىشقا كاپالەتلىك قىلىدۇ. ئېلان، ئىز قوغلاش، نازارەت قىلىنىشتىن خالىي. Signalنى قوللاش ئۈچۈن بۈگۈنلا ئىئانە قىلىڭ."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Signalنى قوللىغانلىقىڭىزغا رەھمەت. سىزنىڭ ئىئانىڭىز ، ئوچۇق مەنبە مەخپىيەتلىك تېخنىكىسى ئارقىلىق ئەركىن ئىپادىلەش ھوقۇقىنى قوغدايدۇ ۋە دۇنيادىكى مىليونلىغان كىشىلەرنىڭ ئالاقىلىشىش بىخەتەرلىكىگە كاپالەتلىك قىلىدۇ. ئەگەر سىز ئامېرىكىنىڭ ئاھالىسى بولسىڭىز ، باج خاتىرىلىرى ئۈچۈن بۇ تالوننى ساقلاپ قويۇڭ. Signal Technology Foundation بولسا ئامېرىكا دۆلەت ئىچى باج قانۇنى 501c3 ماددىسىدىكى بەلگىلىمە بويىچە باجدىن كەچۈرۈم قىلىنىدىغان تاپاۋەتسىز ئورگان بولۇپ ھېسابلىنىدۇ. فېدېراتسىيە باج ID نومۇرىمىز 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "سىز تورغا ئۇلانمىغان. ئىئانىنى تاماملاش ئۈچۈن تورغا ئۇلاڭ."
@@ -8259,10 +8673,16 @@
     "messageformat": "كىچىك ئۆزگەرتىشلەر كىرگۈزۈلدى، كاشىلا ھەل قىلىندى ۋە ئىقتىدار ئەلالاشتۇرۇلدى. Signal نى ئىشلەتكەنلىكىڭىزگە رەھمەت!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "راي سىناشنى ھازىر يەككە پاراڭلىشىشتىمۇ ئېلىپ بارغىلى بولىدۇ. 8.18 نەشىر نۇسخىسى ئۇچۈن تەييارلاندى. قارار قىلىشقا ئىككىلىنىۋاتقان دوستىڭىزغا بىر يۈرۈش تاللاشلارنى تەقدىم قىلىڭ، ياكى «مېنى ياخشى كۆرەمسىز؟ ھەئە / ياق / بەلكىم» دېگەن راي سىناشنى قۇرۇپ، يوشۇرۇن ياخشى كۆرگەن ئادىمىڭىزگە خەت ئەۋەتىشنىڭ ھاياجانلىق تۇيغۇسىنى قايتا ھېس قىلىڭ."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "گۇرۇپپا باشقۇرغۇچىلىرى ئەمدى گۇرۇپپا تەڭشەكلىرىدىكى يېڭى «گۇرۇپپىنى تارقىتىۋېتىش» تاللىشى ئارقىلىق سۆھبەتلەرنى رەسمىي ئاخىرلاشتۇرالايدۇ. بىر گۇرۇپپىنى تاقىۋەتكەندە، ئۇ شۇ گۇرۇپپا ئەزالىرىنىڭ ئۇچۇر ئەۋەتىشىنى ياكى چاقىرىق قىلىشىنى توسىدۇ، ھەمدە گۇرۇپپىغا كىرىش تەكلىپلىرىنى ئەمەلدىن قالدۇرىدۇ. ئەمدى سىز ھەممەيلەننىڭ توغرا مۇزاكىرە تېمىسىدا تۇرۇشىغا كاپالەتلىك قىلالايسىز: يېڭى تىككۈچىلىك يىغىلىش گۇرۇپپىسىنى قۇرۇشتىن بۇرۇن، ئۆتكەن يىلدىكى تىككۈچىلىك ئۇچرىشىش گۇرۇپپىسىنى ئاخىرلاشتۇرۇڭ."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "غايىب بولۇش ئالدىدىكى تېلىفۇنلىشىقا ئالاقىدار ئەھۋاللار تونۇشتۇرۇلۇشى: بۇ يېڭىلاشنى ئورناتقاندىن كېيىن، غايىپ بولىدىغان ئىقتىدار قوزغىتىلغان ئەھۋالدا، ھەرقانداق سۆھبەتتە يۈز بەرگەن جاۋابسىز قالغان، ئۇرۇلغان ۋە قوبۇل قىلىنغان تېلېفونلارنىڭ خاتىرىلىرى ئاپتوماتىك ھالدا غايىب بولىدۇ."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "ھازىر سىز ئورنىتىلغان چاپلاق بولاقلىرىنى قايتىدىن رەتلىيەلەيسىز، ياقتۇرىدىغان چاپلاقلىرىڭىز تىزىملىكنىڭ كەينىگە ئۆتۈپ قالمايدۇ."
   }
 }

@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "消去する"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "グループへ追加"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "不明な連絡先"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "消去されたアカウント"
   },
   "icu:unknownContactShort": {
     "messageformat": "不明"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, other {{count,number}件の未読メッセージ}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "すべて既読にする"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "チャットのピン留めを解除"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "ピン留めできるチャットは4件までです"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, other {ピン留めできるチャットは{maxPinnedConversations,number}件までです}}"
   },
   "icu:view": {
     "messageformat": "表示"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "このチャット内のすべてのメッセージはこの端末から消去されます。"
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "グループを退出"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "一部だけ送信しました。タップして詳細を表示"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "一部だけ消去済み、クリックして再実行"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "一部消去されました。詳細を表示"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "ダウンロードできませんでした"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "このグループのメンバーラベルを追加できるのは管理者のみです。"
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "このメッセージは消去されました。"
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "管理者の{admin}がこのメッセージを消去しました"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "ステッカーパックをインストールできませんでした"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "利用できます"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "ステッカーパックがありません。友達に送るステッカーを追加しましょう。"
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "インストール"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "ステッカーはインストールされていません"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "ステッカーを追加"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signalアーティストシリーズ"
@@ -2795,13 +2798,16 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signalアーティストによるステッカーはありません"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "受信済みステッカー"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "共有されたステッカー"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "受信メッセージのステッカーはここに表示されます"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "誰かからステッカーを受け取ると、ステッカーパックの内容がここに表示されます。"
   },
   "icu:stickers--StickerManager--Install": {
+    "messageformat": "インストール"
+  },
+  "icu:stickers--StickerManager--Installed": {
     "messageformat": "インストール"
   },
   "icu:stickers--StickerManager--Uninstall": {
@@ -2809,6 +2815,30 @@
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "元のメッセージがない場合は、このステッカーパックを再インストールできないかもしれません。"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "すべて"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "マイステッカー"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "追加"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "削除"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "ドラッグしてステッカーパックを並べ替える"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signalアーティストシリーズのステッカーパック"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "受信したステッカーパック"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "インストールしたステッカーパック"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "ステッカーパック"
@@ -2835,10 +2865,10 @@
     "messageformat": "絵文字未設定のステッカー"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "{author}ステッカーパック"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "パック内容を表示する"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "絵文字"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "ステッカーを追加"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "返信"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "送信"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "キャンセル"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "ステッカー"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "キャンセル"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "大きく"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "ファイルを添付する"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "写真と動画"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "選択したメッセージを転送"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, other {{count,number} 件のメッセージを消去しますか？}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, other {選択した{count,number}件のメッセージを削除しますか？}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, other {このメッセージを誰に対して消去しますか？}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, other {これらのメッセージを消去する端末を選んでください}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, other {これらのメッセージはご利用のすべての端末から消去されます。}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "自分の分だけ消去"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "この端末から消去する"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "全員分を消去"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, other {Signalの最新版を使用しているグループメンバーは、あなたがこれらのメッセージを消去したことを確認できます。}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "すべての端末から消去する"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "消去"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "キーを入力"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "回復キーを記録する"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "このキーは、アカウントとデータを復元する際に必要です。このキーを安全な場所に保管してください。紛失した場合、アカウントを復元できなくなります。 <learnMoreLink>さらに詳しく。</learnMoreLink>"
+    "messageformat": "回復キーとは"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "このキーは、アカウントとデータを復元する際に必要です。キーは安全な場所に保存し、決して、誰とも共有しないでください。Signalは決して、回復キーについて皆さんにメッセージしません。<learnMoreLink>さらに詳しく。</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "回復キーは共有しないでください"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "わかりました"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "キーを貼りつける"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "やめる"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "回復キーは誰とも共有しないでください。共有するとアカウントが乗っ取られる可能性があります。回復キーについて、<strong>Signalは決して皆さんにメッセージしません</strong>。Signalを装ったチャットには返信しないでください。<learnMoreLink>さらに詳しく。</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "回復キーを確認してください"
@@ -6521,7 +6533,7 @@
     "messageformat": "システムの認証ができなかったので、この操作を完了できませんでした。もう一度お試しになるか、スマートフォンでSignalアプリを開いてバックアップの設定から回復キーを確認してください。"
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "この操作のシステム認証中にエラーが発生しました。"
   },
   "icu:Preferences__view-key": {
     "messageformat": "キーを表示する"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "アップデートがダウンロードされました"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "クリックしてApp Storeへ移動"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "クリックしてApp Storeへ移動"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "ご利用のスマートフォンでSignalを開いてください"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop はアップデートに失敗しましたが、ご利用可能な新しいバージョンがあります。{downloadUrl} へアクセスして新しいバージョンを手動でインストールしてから、サポートへ連絡するか、この問題についてのバグを報告してください。"
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signalのロゴ"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "戻る"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "電話番号"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "アカウントを確認するために電話番号を入力してください。"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "通信料金が発生する場合があります。"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "{duration}分後にもう一度お試しください"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "電話番号"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "続ける"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "上記の電話番号で間違いありませんか？"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "番号を編集する"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "はい"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "続行するには、本人確認をおこなってください"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signalでスパムを回避するために、確認を完了してください。確認後、登録を続行できます。"
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "もう一度確認"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "ブラウザで確認"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration}後に確認"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "追加の確認が必要です"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "登録を続行するには他のキャプチャを完了してください。"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "もう一度確認"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "あとでもう一度お試しください"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "現在、確認を完了できません。"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} 内にもう一度お試しください"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "確認エラー"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "登録を続行するには、もう一度確認をおこなってください。"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "もう一度試す"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "認証コード"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "{phoneNumber} に届いたコードを入力してください"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "続ける"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "コードを再送信する"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "{duration}後にコードを再送する"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "電話してください"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "{duration}後に電話してください"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "電話番号を訂正"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "登録でお困りですか？"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "コードが違います"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "入力されたコードが正しくありません。6桁のコードを確認してもう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "無効なセキュリティコードです"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "入力されたコードは無効です。コードを再送信して、もう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "コードを再送信する"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "番号を編集する"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMSを送信できません"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "SMSで認証コードを送信できませんでした。音声通話でコードを受信してみてください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "音声通話"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "あとでもう一度お試しください"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "このコードの入力試行回数が多すぎます。{duration}後にもう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "試行回数が多すぎます"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "このコードの入力試行回数が多すぎます。コードを再送信して、もう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "コードを再送信する"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "番号を編集する"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "通話できません"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "入力した電話番号へ電話できませんでした。電話番号が正しいかを確認して、もう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "コードを送信できません"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "入力した電話番号へ確認コードを送信できません。入力した番号が正しいかを確認するか、他の番号でお試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "あとでもう一度お試しください"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "エラーが発生したため、確認コードを送信できませんでした。{duration}後にもう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "プロフィールの設定"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "プロフィールは、メッセージの相手、連絡先、グループに表示されます。"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "さらに詳しく"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "画像を追加"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "名 (必須)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "姓 (任意)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "私を電話番号から検索できる人"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "変更する"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "完了"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "続ける"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "アバター"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "PINを入力してください"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "アカウント用に作成したPINを入力してください。SNSで届く確認コードとは異なります。<needHelp>お困りですか？</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "PINを入力してください"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "PINが違います"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, other {PINが違います。あと{triesRemaining,number}回試せます。}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "お困りですか？"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PINは4桁以上のコードで、数字または英数字のいずれかです。PINを忘れた場合は、新しいPINを作成できます。アカウントの登録と使用は可能ですが、プロフィール情報など保存された設定の一部が失われる可能性があります。<learnMore>詳しく見る</learnMore>。"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PINは4桁以上のコードで、数字または英数字のいずれかです。もしPINを覚えていない場合、アカウントを再登録するまで7日間の待機期間が発生します。<learnMore>詳しく見る</learnMore>。"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "スキップして新しいPINを作成"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "サポートに問い合わせる"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "PINが違います"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, other {試行回数は残り{triesRemaining,number}回です。入力回数の上限に達すると、新しいPINを作成することができます。アカウントの登録と使用は可能ですが、プロフィール情報など保存された設定の一部が失われる可能性があります。<learnMore>詳しくはこちら</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, other {あと{triesRemaining,number} 回、PINを入力することができます。入力回数の上限に達すると、アカウントは7日間ロックされます。7日間利用がない場合、PINなしで再登録ができるようになりますが、すべてのコンテンツが消去されます。<learnMore>詳しくはこちら</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "PINが違います"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "PINの試行回数はなくなりましたが、新しいPINを作成することでSignalアカウントにアクセスできます。プライバシーとセキュリティー保護のため、アカウントに保存されているプロフィールや設定情報は復元されません。"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "新しいPINを作成"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "PINに関する詳細情報"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "PIN を使用しない"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "PINの入力を省略しますか？"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "スキップして新しいPINを作成"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "PINを作成"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PINは、アカウントの復元に使用され、お客様の情報をSignalで暗号化してお預かりすることを可能にします。 <learnMore>詳しく見る</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "PINを作成"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PINは4文字以上にしてください"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "続ける"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "メニューを開く"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PIN とは？"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "PINを無効にする"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "ご注意ください"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "PINを無効にすると、他のiOS端末から移行しない限り、Signalに再登録する際すべてのデータが失われます。PINを無効にしている間は登録ロックは使用できません。"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "PINを無効にする"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN について"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "Signal 内に保存された情報は、PIN により暗号化を保持されるため、あなたのみがアクセスできます。PIN を使うことで、再インストール時にあなたのプロフィール、設定および連絡先が復元されます。"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "さらに詳しく"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "PINの確認"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "先ほど作成したPINを再入力してください。"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "PINを入力してください"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "アカウントがロックされました"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "プライバシーとセキュリティ保護のため、アカウントをロックしました。アカウントが7日間利用されなかった場合、PINなしでこの電話番号を再登録できるようになります。すべてのコンテンツは消去されます。"
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "別の電話番号を使用する"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "アカウントがロックされた場合"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "アップデートが必要です"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "登録を続行するには、Signal の最新バージョンにアップデートしてください。"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "アップデート"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "キャンセル"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "インターネット接続を確認して再度試してください"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "続行するには、コンピュータのインターネット接続を確認してもう一度お試しください。"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "登録を完了できません"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "エラーが発生したため、登録を完了できませんでした。問題が解決しない場合はサポートへお問い合わせください。"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "もう一度試す"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "サポートに問い合わせる"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signalを終了できません。",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "あなたのコネクションの人たちは、あなたの名前や写真を見ることができ、あなたが非表示にしない限り「マイストーリー」への投稿を見ることができます。"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "消去機能は端末間で同期されます"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "メッセージやチャットを消去すると、ご利用のすべての端末から消去されます。"
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "わかりました"
   },
   "icu:Stories__title": {
     "messageformat": "ストーリー"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "お客様の個人情報は保護されています"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signalは、寄付を受ける際に、お客様のいかなる個人情報も収集したり保存したりすることはありません。</paragraph><paragraph>Signalでは寄付を受け取る決済処理にStripeを使用しています。Signalは、お客様から提供されたいかなる情報にもアクセスすることはありません。また保管・保存したりすることもありません。</paragraph><paragraph>Signalは、寄付からお客様のSignalアカウントを特定することはありません。特定はできない仕組みになっています。</paragraph><paragraph>ご支援ありがとうございます！</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Signalは、独立した非営利団体としてメッセージと通話のプライバシーを守ることに取り組んでいます。広告なし、トラッキングなし、監視なし。Signalのこの取り組みのために、ご支援をお願いします。"
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Signalをサポートしていただきありがとうございます。皆様のご寄付は、オープンソースのプライバシー技術を通して表現の自由を守り、世界中の何百万人もの人々に安全なグローバルコミュニケーションを可能にするというミッションを推進する原動力となるものです。米国にお住まいの方は、この領収書を税務記録のために保管しておいてください。Signal Technology Foundationは、米国内国歳入法第501c3条に基づく非課税の非営利団体です。連邦税IDは82-4506840です。"
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "オフラインです。寄付を完了するには、インターネットに接続してください。"
@@ -8259,10 +8673,16 @@
     "messageformat": "細かな微調整、バグ修正、パフォーマンスの向上。 Signalをご利用いただきありがとうございます。",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "個別のチャットでも投票が作成できるようになりました。"
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "グループ管理者は、グループ設定内に追加された「グループを終了」という新しいオプションを使用して、チャットを終了できるようになりました。グループを終了すると、メンバーはメッセージ送信や通話開始ができなくなり、招待も無効になります。"
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "通話関連履歴、自動消去のお知らせを追加しました。このアップデートをインストールすると、消えるメッセージが有効になっているチャットでは、不在着信、発信、着信履歴が自動的に消去されます。"
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "インストールしたステッカーパックを並べ替えられるようになりました。これで、新しいお気に入りのパックがリストの後ろに埋もれてしまうことはありません。"
   }
 }

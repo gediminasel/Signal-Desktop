@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Limpar"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Adicionar a um grupo"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Contacto desconhecido"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Conta eliminada"
   },
   "icu:unknownContactShort": {
     "messageformat": "Desconhecido"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} mensagem por ler} other {{count,number} mensagens por ler}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Marcar tudo como lido"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Desafixar chat"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Apenas pode afixar até 4 chats"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Só pode afixar {maxPinnedConversations,number} chat} other {Só pode afixar até {maxPinnedConversations,number} chats}}"
   },
   "icu:view": {
     "messageformat": "Ver"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Todas as mensagens neste chat serão eliminadas de todos os seus dispositivos."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Abandonar grupo"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Enviada parcialmente, clique para mais detalhes"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Eliminada parcialmente, clique para tentar de novo"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Parcialmente eliminado, clique para ver detalhes"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "A transferência falhou"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Apenas os administradores podem definir etiquetas de membros neste grupo."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Esta mensagem foi eliminada."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "Administrador {admin} eliminou esta mensagem"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Não foi possível instalar o pacote de autocolantes"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Disponível"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Sem pacotes de autocolantes. Adicione autocolantes para enviar aos seus amigos."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Instalado"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Sem autocolantes instalados"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Adicionar autocolantes"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Séries de artista do Signal"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Não se encontram disponíveis autocolantes das séries de artista Signal"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Autocolantes que recebeu"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Partilhados consigo"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Os autocolantes das mensagens recebidas irão aparecer aqui"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Quando receber um autocolante de alguém, o pacote de autocolantes aparecerá aqui."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalar"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Instalado"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Desinstalar"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Poderá não conseguir voltar a reinstalar este pacote de autocolantes caso já não possua a mensagem onde estava a sua origem."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Tudo"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Os meus autocolantes"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Adicionar"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Remover"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Arraste para reorganizar o pacote de autocolantes"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Pacotes de autocolantes de artistas do Signal"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Pacotes de autocolantes recebidos"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Pacotes de autocolantes instalados"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Pacote de autocolantes"
@@ -2835,10 +2865,10 @@
     "messageformat": "Autocolante sem emoji"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "Pacote de autocolantes de {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Ver pacote"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Adicionar um autocolante"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Responder"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Enviar"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Cancelar"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Autocolante"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Cancelar"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Expandir"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Anexar ficheiro"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Fotos e vídeos"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Encaminhar as mensagens selecionadas"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Eliminar mensagem?} other {Eliminar {count,number} mensagens?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {Eliminar mensagem selecionada?} other {Eliminar as {count,number} mensagens selecionadas?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Para quem deseja eliminar esta mensagem?} other {Para quem deseja eliminar estas mensagens?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {De que dispositivos gostaria de apagar esta mensagem?} other {De que dispositivos gostaria de apagar estas mensagens?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Esta mensagem será eliminada de todos os dispositivos.} other {Estas mensagens serão eliminadas de todos os dispositivos.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Eliminar para mim"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Eliminar deste dispositivo"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Eliminar para todos"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Os membros do grupo nas versões mais recentes do Signal poderão ver que eliminou esta mensagem.} other {Os membros do grupo nas versões mais recentes do Signal poderão ver que eliminou estas mensagens.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Eliminar de todos os dispositivos"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Eliminar"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Introduza a chave"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Guarde a sua chave de recuperação"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Esta chave é necessária para recuperar a sua conta e dados. Guarde esta chave num local seguro. Se a perder, não poderá recuperar a sua conta. <learnMoreLink>Saiba mais.</learnMoreLink>"
+    "messageformat": "A sua chave de recuperação"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Esta chave é necessária para recuperar a sua conta e dados. Armazene-a num local seguro e nunca a partilhe com ninguém. O Signal nunca lhe enviará mensagem a pedir a sua chave de recuperação. <learnMoreLink>Saiba mais.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Não partilhe a chave de recuperação"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Entendido"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Partilhar chave"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Não partilhar chave"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Não partilhe a sua chave de recuperação com ninguém. Isto permite aos outros tomar posse da sua conta. <strong>O Signal nunca lhe enviará mensagem</strong> a pedir a sua chave de recuperação. Nunca responda a um chat que finge ser do Signal. <learnMoreLink>Saiba mais.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Confirme a sua cópia de recuperação"
@@ -6521,7 +6533,7 @@
     "messageformat": "Esta ação não pôde ser completada porque a autenticação do sistema falhou. Tente novamente ou abra a app do Signal no seu dispositivo móvel e aceda a Definições da cópia de segurança para ver a sua chave de recuperação."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "Ocorreu um erro ao pedir autenticação do sistema para esta ação."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Ver chave"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Atualização descarregada"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Clique para ir à App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Clique para ir à App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Abra o Signal no seu telemóvel"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "O Signal Desktop falhou ao atualizar, mas há uma nova versão disponível. Vá para {downloadUrl} e instale a nova versão manualmente, depois entre em contacto com a equipa de suporte ou envie um relatório de erro sobre esse problema."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Logo do Signal"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Voltar"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Número de telemóvel"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Introduza o seu número de telemóvel para verificar a sua conta."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Podem ser aplicadas tarifas da operadora."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Tente novamente dentro de {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Número de telefone"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Continuar"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "O seu número de telemóvel acima encontra-se correto?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Editar número"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Sim"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Verifique que é humano para continuar"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Para ajudar a prevenir o spam no Signal, termine a verificação. Após verificar, pode continuar com o registo."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Nova verificação"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Verificar no navegador"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Verifique dentro de {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Necessária verificação adicional"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Complete outro captcha para continuar o registo."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Nova verificação"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Tente novamente mais tarde"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Não é possível completar a verificação agora."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Tente novamente dentro de {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Erro de verificação"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Experimente verificar outra vez para continuar o registo."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Tentar novamente"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Código de verificação"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Introduza o código que enviámos para {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Continuar"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Reenviar código"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Reenviar código dentro de {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Ligar-me"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Ligar-me dentro de {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Número errado?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Está com problemas a registar-se?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Código incorreto"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "O código que introduziu está incorreto. Verifique o código de 6 dígitos e tente novamente."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Código inválido"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "O código que inseriu não é válido. Reenvie o código e tente novamente."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Reenviar código"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Editar número"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Não é possível enviar SMS"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Não lhe conseguimos enviar um código de verificação via SMS. Experimente receber o código via chamada de voz."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Chamada de voz"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Tente novamente mais tarde"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Fez demasiadas tentativas para inserir o código. Tente novamente dentro de {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Demasiadas tentativas"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Fez demasiadas tentativas para inserir o código. Reenvie o código e tente novamente."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Reenviar código"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Editar número"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Não é possível telefonar"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Não pudemos telefonar para o número de telemóvel que introduziu. Certifique-se de que o número está correto e tente novamente."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Ñão é possível enviar código"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Um código de verificação não pode ser enviado para o número de telemóvel que introduziu. Certifique-se de que o número que introduziu está correto ou experimente um número diferente."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Tente novamente mais tarde"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Ocorreu um erro e o código de verificação não pôde ser enviado. Tente novamente dentro de {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Configurar o seu perfil"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Os perfis são visíveis a pessoas a quem enviar mensagem, contactos e grupos."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Saber mais"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Adicionar fotografia"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Nome (obrigatório)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Apelido (opcional)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Quem me pode encontrar pelo número de telemóvel"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Alterar"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Concluído"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Continuar"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "O seu avatar"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Introduza o seu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Introduza o PIN que criou para a sua conta. É diferente do seu código de verificação por SMS. <needHelp>Precisa de ajuda?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Introduza o seu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "PIN incorreto"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {PIN incorreto. Resta-lhe {triesRemaining,number} tentativa} other {PIN incorreto. Restam-lhe {triesRemaining,number} tentativas}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Necessita de ajuda?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "O seu PIN é um código de 4 ou mais dígitos por si criado e pode ser numérico ou alfanumérico. Se não se lembrar do seu PIN, pode criar um novo. Poderá voltar a registar-se e utilizar a sua conta mas irá perder algumas definições guardadas, como as suas informações do perfil. <learnMore>Saiba mais</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "O seu PIN é um código de 4 ou mais dígitos por si criado e pode ser numérico ou alfanumérico. Se não se lembrar do seu PIN, terá de esperar 7 dias para voltar a registar a sua conta. <learnMore>Saiba mais</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Ignorar e criar novo PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Contactar o Suporte"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "PIN incorreto"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {Resta-lhe {triesRemaining,number} tentativa. Quando terminarem as tentativas, poderá criar um novo PIN. Poderá voltar a registar-se e utilizar a sua conta, mas irá perder algumas definições guardadas, como a sua informação do perfil. <learnMore>Saiba mais</learnMore>.} other {Restam-lhe {triesRemaining,number} tentativas. Quando terminarem as tentativas, poderá criar um novo PIN. Poderá voltar a registar-se e utilizar a sua conta, mas irá perder algumas definições guardadas, como a sua informação do perfil. <learnMore>Saiba mais</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {Resta-lhe {triesRemaining,number} tentativa. Se esgotar todas as tentativas, a sua conta será bloqueada durante 7 dias. Após 7 dias de inatividade, pode voltar a registar-se sem o seu PIN. Todo o conteúdo será eliminado. <learnMore>Saiba mais</learnMore>.} other {Restam-lhe {triesRemaining,number} tentativas. Se esgotar todas as tentativas, a sua conta será bloqueada durante 7 dias. Após 7 dias de inatividade, pode voltar a registar-se sem o seu PIN. Todo o conteúdo será eliminado. <learnMore>Saiba mais</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "PIN incorreto"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Esgotou as tentativas de PIN, mas ainda pode aceder à sua conta do Signal criando um novo PIN. Para sua privacidade e segurança, a sua conta será restaurada sem nenhuma informação relativa ao perfil ou definições guardadas."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Criar PIN novo"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Saber mais acerca dos PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Ignorar PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Ignorar a introdução do PIN?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Ignorar e criar novo PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Crie o seu PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "Os PINs podem ajudá-lo a restaurar a sua conta e a manter as suas informações encriptadas através do Signal. <learnMore>Saiba mais</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Crie o seu PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "O PIN deverá conter pelo menos 4 caracteres"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Continuar"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Abrir menu"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Mais acerca dos PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Desativar PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Aviso"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Se você desativar o PIN, todos os dados serão perdidos ao registar-se novamente no Sinal, a menos que o transfira de outro dispositivo iOS. Você não pode ativar o 'Bloqueio de registo' enquanto o PIN estiver desativado."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Desativar PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Acerca dos PIN do Signal"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "Os PIN mantêm encriptadas as suas informações armazenadas com o Signal, para só poderem ser acedidas por si. O seu perfil, definições e contactos serão restaurados quando reinstalar o Signal."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Saber mais"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Confirme o seu PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Reintroduza o PIN que acabou de criar."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Introduza o seu PIN"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Conta bloqueada"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "A sua conta foi bloqueada para proteger a sua privacidade e segurança. Após 7 dias de inatividade na conta, poderá voltar a registar este número de telemóvel sem necessitar do seu PIN. Todo o conteúdo será eliminado."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Use um número diferente"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Saber mais acerca de contas bloqueadas"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Atualização necessária"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Para continuar com registo, atualize para a versão mais recente do Signal."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Atualizar"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Cancelar"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Verifique a sua ligação"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Para continuar, verifique a ligação à internet do seu computador e tente novamente."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Não é possível completar o registo"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Ocorreu um erro e o registo não foi completado. Se o problema persistir, contacte o Suporte."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Tentar novamente"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Contactar o Suporte"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Não é possível fechar o Signal.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Os seus contactos podem ver o seu nome, foto e posts no \"A minha história\", a não ser que as esconda deles."
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "A eliminação está sincronizada nos seus dispositivos"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Quando eliminar mensagens ou chats, estes são eliminados de todos os seus dispositivos."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Entendido"
   },
   "icu:Stories__title": {
     "messageformat": "Histórias"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "As suas informações são privadas"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>O Signal não recolhe nem armazena nenhuma das suas informações pessoais quando faz um donativo.</paragraph><paragraph>Usamos o Stripe como o nosso processador de pagamentos para receber os seus donativos. Não acedemos, armazenamos ou guardamos quaisquer informações que lhes seja fornecida por si.</paragraph><paragraph>O Signal não liga nem consegue ligar o seu donativo à sua conta do Signal.</paragraph><paragraph>Obrigado pelo seu apoio!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Como uma organização sem fins lucrativos independente, o Signal compromete-se a defender a privacidade de mensagens e chamadas. Sem anúncios, sem rastreadores, sem vigilância. Faça um donativo hoje para apoiar o Signal."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Obrigado por apoiar o Signal. A sua contribuição ajuda a apoiar a missão de proteger a liberdade de expressão e permitir comunicação global segura para milhões de pessoas em todo o mundo, através de tecnologia de privacidade de código aberto. Se for residente nos Estados Unidos, guarde este recibo para os seus registos fiscais. A Signal Technology Foundation é uma organização sem fins lucrativos isenta de impostos nos Estados Unidos sob a secção 501c3 do Internal Revenue Code. A nossa identificação fiscal federal é 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Está offline. Ligue-se à internet para efetuar um donativo."
@@ -8259,10 +8673,16 @@
     "messageformat": "Pequenos ajustes adicionais, correções de bugs e melhorias de desempenho. Obrigado por usar o Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "As sondagens agora podem ser criadas em chats individuais também."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Os administradores dos grupos agora podem concluir chats com a nova opção \"Encerrar grupo\" nas definições de grupo. Encerrar um grupo impede os membros do grupo de enviar mensagens ou iniciar chamadas e também desativa convites."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Apresentamos os eventos de chamadas temporárias: as chamadas perdidas, efetuadas ou recebidas que ocorrerem após a instalação desta atualização irão agora desaparecer automaticamente de qualquer chat com as mensagens temporárias ativas."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Agora pode reordenar os pacotes de autocolantes instalados."
   }
 }

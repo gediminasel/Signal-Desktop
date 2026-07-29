@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Notīrīt"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Pievienot grupai"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Nezināma kontaktpersona"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Dzēsts konts"
   },
   "icu:unknownContactShort": {
     "messageformat": "Nezināms"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, zero {{count,number} nelasītu ziņu} one {{count,number} nelasīta ziņa} other {{count,number} nelasītas ziņas}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Atzīmēt visus kā lasītus"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Atspraust sarunu"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Var piespraust 4 sarunas"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, zero {Iespējams piespraust tikai līdz {maxPinnedConversations,number} sarunām} one {Iespējams piespraust tikai līdz {maxPinnedConversations,number} sarunai} other {Iespējams piespraust tikai līdz {maxPinnedConversations,number} sarunām}}"
   },
   "icu:view": {
     "messageformat": "Skatīt"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Visas ziņas šajā sarunā tiks dzēstas no visām jūsu ierīcēm."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Pamest grupu"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Daļēji nosūtīts; noklikšķiniet, lai skatītu datus"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Daļēji dzēsta, noklikšķiniet, lai mēģinātu vēlreiz"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Daļēji dzēsts, klikšķiniet, lai skatītu sīkāku informāciju"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "Lejupielāde neizdevās"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Šajā grupā lietotāja emblēmas var pievienot tikai administratori."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Ziņojums ir izdzēsts."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "Administrators {admin} izdzēsa šo ziņu"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Uzlīmju komplektu nevarēja instalēt"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Pieejams(-i)"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Nav uzlīmju komplektu. Pievienojiet uzlīmes, ko sūtīt draugiem."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Instalēts(-i)"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Nav instalētu uzlīmju"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Pievienot uzlīmes"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal Mākslas Sērija"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Nav pieejama neviena Signal mākslinieku sērijas uzlīme"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Jūsu saņemtās Uzlīmes"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Ar jums kopīgotās"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Šeit parādīsies uzlīmes no ienākošajām ziņām"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Saņemot no kāda uzlīmi, uzlīmju komplekts būs redzams šeit."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalēt"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Instalēts(-i)"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Atinstalēt"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Iespējams, nevarēsiet atkārtoti instalēt šo uzlīmju komplektu, ja jums vairs nebūs avota ziņojuma."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Visas"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Manas uzlīmes"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Pievienot"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Noņemt"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Velc, lai pārkārtotu uzlīmju komplektu"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal mākslas sērijas uzlīmju komplekti"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Saņemtie uzlīmju komplekti"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Instalētie uzlīmju komplekti"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Uzlīmju komplekts"
@@ -2835,10 +2865,10 @@
     "messageformat": "Uzlīme bez emocijzīmes"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "Uzlīmju komplekts, ko izstrādājis {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Skatīt komplektu"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emocijzīme"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Pievienot uzlīmi"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Atbildēt"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Sūtīt"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Atcelt"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Uzlīme"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Atcelt"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Izvērst"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Pievienot failu"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Fotoattēli un video"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Pārsūtīt atlasītās ziņas"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, zero {Vai izdzēst {count,number} ziņas?} one {Vai izdzēst ziņu?} other {Vai izdzēst {count,number} ziņas?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, zero {Vai dzēst atlasītās {count,number} ziņas?} one {Vai dzēst atlasīto ziņu?} other {Vai dzēst atlasītās {count,number} ziņas?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, zero {Kuram šīs ziņas izdzēst?} one {Kuram šo ziņu izdzēst?} other {Kuram šīs ziņas izdzēst?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, zero {No kurām ierīcēm vēlaties dzēst šīs ziņas?} one {No kurām ierīcēm vēlaties dzēst šo ziņu?} other {No kurām ierīcēm vēlaties dzēst šīs ziņas?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, zero {Šīs ziņas tiks dzēstas no visām jūsu ierīcēm.} one {Šī ziņa tiks dzēsta no visām jūsu ierīcēm.} other {Šīs ziņas tiks dzēstas no visām jūsu ierīcēm.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Dzēst man"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Dzēst no šīs ierīces"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Dzēst visiem"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, zero {Grupas biedri, kuri izmanto jaunāko Signal versiju, redzēs, ka izdzēsāt šīs ziņas.} one {Grupas biedri, kuri izmanto jaunāko Signal versiju, redzēs, ka izdzēsāt šo ziņu.} other {Grupas biedri, kuri izmanto jaunāko Signal versiju, redzēs, ka izdzēsāt šīs ziņas.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Dzēst no visām ierīcēm"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Dzēst"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Ievadīt atslēgu"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Saglabājiet savu atkopšanas atslēgu"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Šī atslēga ir nepieciešama, lai atgūtu jūsu kontu un datus. Noglabājiet šo atslēgu drošā vietā. Ja to pazaudēsiet, nevarēsiet atgūt savu kontu. <learnMoreLink>Uzziniet vairāk.</learnMoreLink>"
+    "messageformat": "Jūsu atkopšanas atslēga"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Šī atslēga ir nepieciešama jūsu konta un datu atgūšanai. Glabājiet atslēgu drošā vietā un nevienam neizpaudiet. Signal darbinieki jums nekad nerakstīs un neprasīs atkopšanas atslēgu. <learnMoreLink>Uzzināt vairāk.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Neizpaudiet savu atkopšanas atslēgu"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Skaidrs"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Norādīt atslēgu"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Nenorādīt atslēgu"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Nevienam neizpaudiet savu atkopšanas atslēgu. Tādējādi jūsu konts var tikt pārņemts. <strong>Signal darbinieki jums nekad nerakstīs</strong> un neprasīs atkopšanas atslēgu. Nekad neatbildiet uz sarunu, kurā lietotājs uzdodas par Signal darbinieku. <learnMoreLink>Uzzināt vairāk.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Apstipriniet atkopšanas atslēgu"
@@ -6521,7 +6533,7 @@
     "messageformat": "Šo darbību nevarēja pabeigt, jo sistēmas autentifikācija neizdevās. Lūdzu, mēģini vēlreiz vai atver Signal lietotni savā mobilajā ierīcē un dodies uz rezerves kopiju iestatījumiem, lai skatītu savu atkopšanas atslēgu."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "Pieprasot sistēmas autentifikāciju šai darbībai, radās kļūda."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Skatīt atslēgu"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Atjauninājums ir lejupielādēts"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Klikšķiniet, lai dotos uz App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Klikšķiniet, lai dotos uz App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Atveriet Signal tālrunī"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop neizdevās atjaunināt, taču ir pieejama jauna versija. Dodieties uz vietni {downloadUrl} un manuāli instalējiet jauno versiju, pēc tam sazinieties ar atbalsta dienestu vai ziņojiet par kļūdu saistībā šo problēmu."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal logotips"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Atpakaļ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Tālruņa numurs"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Lai verificētu kontu, ievadiet savu tālruņa numuru."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Var tikt piemēroti mobilo sakaru operatora tarifi."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Mēģiniet vēlreiz pēc {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Tālruņa numurs"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Turpināt"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Vai iepriekš norādītais jūsu tālruņa numurs ir pareizs?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Rediģēt numuru"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Jā"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Lai turpinātu, nepieciešams verificēt, vai esat cilvēks"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Lai lietotnē Signal novērstu mēstules, pabeidziet verifikāciju. Pēc verificēšanas varat reģistrēties."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Mēģināt verifikāciju vēlreiz"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Verificēt pārlūkā"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Verificēt pēc {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Nepieciešama papildu verifikācija"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Lai turpinātu reģistrāciju, veiciet vēl vienu CAPTCHA verifikāciju."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Mēģināt verifikāciju vēlreiz"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Vēlāk mēģiniet vēlreiz"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Šobrīd nevar pabeigt verifikāciju."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Mēģiniet vēlreiz pēc {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Verifikācijas kļūda"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Mēģiniet verificēt vēlreiz, lai turpinātu reģistrēšanos."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Mēģiniet vēlreiz"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Verifikācijas kods"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Ievadiet kodu, kuru nosūtījām uz {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Turpināt"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Saņemt kodu vēlreiz"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Nosūtīt kodu vēlreiz pēc {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Piezvanīt man"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Piezvanīt man pēc {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Vai nepareizs numurs?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Vai jums ir problēmas ar reģistrāciju?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Nepareizs kods"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Jūsu ievadītais kods nav pareizs. Pārbaudiet 6 ciparu kodu un mēģiniet vēlreiz."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Nederīgs kods"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Jūsu ievadītais kods nav derīgs. Nosūtiet kodu atkārtoti un mēģiniet vēlreiz."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Saņemt kodu vēlreiz"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Rediģēt numuru"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Neizdodas nosūtīt SMS"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Mēs nevarējām nosūtīt jums verifikācijas kodu īsziņā. Tā vietā mēģiniet saņemt kodu, izmantojot balss zvanu."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Balss zvans"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Vēlāk mēģiniet vēlreiz"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Pārāk daudz koda ievadīšanas mēģinājumu. Mēģiniet vēlreiz pēc {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Par daudz mēģinājumu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Pārāk daudz koda ievadīšanas mēģinājumu. Nosūtiet kodu atkārtoti un mēģiniet vēlreiz."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Saņemt kodu vēlreiz"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Rediģēt numuru"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Neizdodas veikt zvanu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Mums neizdevās veikt zvanu uz jūsu ievadīto tālruņa numuru. Pārliecinieties, ka tālruņa numuru ievadījāt pareizi, un mēģiniet vēlreiz."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Neizdodas nosūtīt kodu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Verifikācijas kodu nevar nosūtīt uz jūsu norādīto tālruņa numuru. Pārliecinieties, ka jūsu ievadītais numurs ir pareizs, vai mēģiniet ievadīt citu numuru."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Vēlāk mēģiniet vēlreiz"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Radās kļūda un verifikācijas kodu neizdevās nosūtīt. Mēģiniet vēlreiz pēc {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Iestatiet savu profilu"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Profilus var redzēt lietotāji, kuriem nosūtīsiet ziņas, kā arī jūsu kontakti un grupas."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Uzzināt vairāk"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Pievienot fotoattēlu"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Vārds (obligāts)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Uzvārds (nav obligāts)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Kas var mani atrast pēc tālruņa numura"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Mainīt"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Darīts"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Turpināt"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Jūsu avatārs"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Ievadiet jūsu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Ievadiet sava konta PIN kodu. Tas atšķiras no jūsu SMS verifikācijas koda. <needHelp>Nepieciešama palīdzība?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Ievadiet jūsu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "Nepareizs PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, zero {Nepareizs PIN. Atlicis {triesRemaining,number} mēģinājums.} one {Nepareizs PIN. Atlicis {triesRemaining,number} mēģinājums.} other {Nepareizs PIN. Atlikuši {triesRemaining,number} mēģinājumi.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Nepieciešama palīdzība?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PIN ir jūsu izveidots 4+ ciparu kods, kas var sastāvēt no cipariem vai no burtiem un cipariem. Ja neatceraties savu PIN, varat izveidot jaunu. Varat reģistrēt un izmantot savu kontu, taču zaudēsiet dažus saglabātos iestatījumus, piemēram, profila informāciju. <learnMore>Uzzināt vairāk</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PIN ir jūsu izveidots 4+ ciparu kods, kas var sastāvēt no cipariem vai no burtiem un cipariem. Ja neatceraties savu PIN, pirms konta atkārtotas reģistrācijas būs jāgaida 7 dienas. <learnMore>Uzzināt vairāk</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Izlaist un izveidot jaunu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Sazināties ar atbalstu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "Nepareizs PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, zero {Jums ir atlikuši {triesRemaining,number} mēģinājumi. Ja iztērēsiet visus mēģinājumus, varēsiet izveidot jaunu PIN. Varat reģistrēt un izmantot savu kontu, taču zaudēsiet dažus saglabātos iestatījumus, piemēram, profila informāciju. <learnMore>Uzzināt vairāk</learnMore>.} one {Jums ir atlicis {triesRemaining,number} mēģinājums. Ja iztērēsiet visus mēģinājumus, varēsiet izveidot jaunu PIN. Varat reģistrēt un izmantot savu kontu, taču zaudēsiet dažus saglabātos iestatījumus, piemēram, profila informāciju. <learnMore>Uzzināt vairāk</learnMore>.} other {Jums ir atlikuši {triesRemaining,number} mēģinājumi. Ja iztērēsiet visus mēģinājumus, varēsiet izveidot jaunu PIN. Varat reģistrēt un izmantot savu kontu, taču zaudēsiet dažus saglabātos iestatījumus, piemēram, profila informāciju. <learnMore>Uzzināt vairāk</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, zero {Jums ir atlikuši {triesRemaining,number} mēģinājumi. Ja iztērēsiet visus mēģinājumus, jūsu konts tiks bloķēts uz 7 dienām. Pēc 7 dienu neaktivitātes varēsiet atkārtoti reģistrēties bez sava PIN. Viss saturs tiks dzēsts. <learnMore>Uzzināt vairāk</learnMore>.} one {Jums ir atlicis {triesRemaining,number} mēģinājums. Ja iztērēsiet visus mēģinājumus, jūsu konts tiks bloķēts uz 7 dienām. Pēc 7 dienu neaktivitātes varēsiet atkārtoti reģistrēties bez sava PIN. Viss saturs tiks dzēsts. <learnMore>Uzzināt vairāk</learnMore>.} other {Jums ir atlikuši {triesRemaining,number} mēģinājumi. Ja iztērēsiet visus mēģinājumus, jūsu konts tiks bloķēts uz 7 dienām. Pēc 7 dienu neaktivitātes varēsiet atkārtoti reģistrēties bez sava PIN. Viss saturs tiks dzēsts. <learnMore>Uzzināt vairāk</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "Nepareizs PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Jūsu PIN minējumu skaits ir beidzies, bet jums joprojām ir iespēja piekļūt jūsu Signal kontam, izveidojot jaunu PIN. Jūsu konta privātumam un drošībai jūsu konts tiks atjaunots bez jebkādas saglabātas profila informācijas vai iestatījumiem."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Izveidojiet jaunu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Uzzināt vairāk par PIN kodiem"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Izlaist PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Izlaist PIN ievadi?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Izlaist un izveidot jaunu PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Izveido savu PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN var palīdzēt atjaunot jūsu kontu un saglabāt informāciju šifrētu lietotnē Signal. <learnMore>Uzzināt vairāk</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Izveido savu PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN jābūt vismaz 4 rakstzīmēm"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Turpināt"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Atvērt izvēlni"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Uzzināt vairāk par PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Atspējot PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Brīdinājums"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Ja atspējosiet PIN, zaudēsiet visus datus, kad atkārtoti reģistrēsieties lietotnē Signal, ja vien tos nepārsūtīsiet no citas iOS ierīces. Reģistrācijas bloķēšanu nevar ieslēgt, kamēr PIN ir atspējots."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Atspējot PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Par Signal PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN glabā Signal informāciju šifrētā veidā tā, lai tai varētu piekļūt tikai jūs. Jūsu profils, iestatījumi un kontaktpersonas pēc atkārtotas instalēšanas tiks atjaunotas."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Uzzināt vairāk"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Apstiprināt PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Vēlreiz ievadiet tikko izveidoto PIN."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Ievadiet jūsu PIN"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Konts bloķēts"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Lai aizsargātu jūsu privātumu un drošību, jūsu konts tika bloķēts. Pēc 7 dienu neaktivitātes kontā varēsiet atkārtoti reģistrēt šo tālruņa numuru bez sava PIN koda. Viss tā saturs tiks dzēsts."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Izmantot citu tālruņa numuru"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Uzzināt vairāk par bloķētiem kontiem"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Nepieciešams atjauninājums"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Lai turpinātu reģistrāciju, atjauniniet Signal uz jaunāko versiju."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Atjaunināt"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Atcelt"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Pārbaudiet savu savienojumu"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Lai turpinātu, pārbaudiet datora interneta savienojumu un mēģiniet vēlreiz."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "Ok"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Nevar pabeigt reģistrāciju"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Radās kļūda, tāpēc reģistrāciju neizdodas pabeigt. Ja problēma joprojām pastāv, sazinieties ar atbalsta dienestu."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Mēģiniet vēlreiz"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Sazināties ar atbalstu"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Neizdodas aizvērt Signal.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Jūsu kontakti var redzēt jūsu vārdu un attēlu, kā arī sadaļā \"Mani stāsti\" publicēto, ja šis saturs nav paslēpts no viņiem"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Dzēšana tiek sinhronizēta visās jūsu ierīcēs"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Dzēšot ziņas vai sarunas, tās tiks dzēstas no visām jūsu ierīcēm."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Skaidrs"
   },
   "icu:Stories__title": {
     "messageformat": "Stāsti"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Jūsu informācija ir konfidenciāla"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Veicot ziedojumu, Signal nevāc un neuzglabā jūsu personas informāciju.</paragraph><paragraph>Mēs izmantojam Stripe kā maksājumu apstrādātāju ziedojumu saņemšanai. Mēs nepiekļūstam, neuzglabājam un nesaglabājam nekādu informāciju, ko jūs tam sniedzat.</paragraph><paragraph>Signal nesaista un nevar sasaistīt jūsu ziedojumu ar jūsu Signal kontu.</paragraph><paragraph>Paldies par jūsu atbalstu!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Signal ir neatkarīga bezpeļņas organizācija, kas ir apņēmusies nodrošināt privātu ziņojumapmaiņu un zvanu pakalpojumu. Bez reklāmām, bez izsekotājiem, bez novērošanas. Ziedojiet šodien, lai atbalstītu Signal."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Pateicamies, ka atbalstāt Signal. Jūsu atbalsts palīdz īstenot mūsu misiju: aizsargāt vārda brīvību un nodrošināt drošu saziņu miljoniem cilvēku visā pasaulē. Mēs to darām, izmantojot atvērtā pirmkoda privātuma tehnoloģijas. Ja jūs esat Amerikas Savienoto valstu iedzīvotājs, lūdzu, saglabājiet šo kvīti nodokļu uzskaitei. Signal Technology Foundation ir no nodokļu maksāšanas atbrīvota bezpeļnas organizācija Amerikas Savienotajās valstīs saskaņā ar Iekšējo ieņēmumu likuma 501c3 sadaļu. Mūsu federālais nodokļu ID ir 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Jūs esat bezsaistē. Lai pabeigtu ziedojumu, lūdzu, izveidojiet savienojumu ar internetu."
@@ -8259,10 +8673,16 @@
     "messageformat": "Nelielas izmaiņas, kļūdu labojumi un darbības uzlabojumi. Paldies, ka lietojat Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "Tagad aptaujas var izveidot arī individuālās sarunās. Piedāvājiet neizlēmīgiem draugiem ierobežotu izvēļu sarakstus vai aizsūtiet savai simpātijai aptauju kā vidusskolā, pajautājot ”Vai es tev patīku? Jā/Nē/Varbūt”."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Grupu administratori tagad var organiski izbeigt sarunas, izmantojot jauno iespēju “Slēgt grupu” grupas iestatījumos. Pēc grupas slēgšanas grupas biedri vairs nevarēs nosūtīt ziņas vai veikt zvanus, vai uzaicināt jaunus biedrus. Tagad varat droši slēgt \"aizmigušās\" interešu grupas pirms jaunu grupu izveides."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Iepazīstinām ar gaistošiem zvanu notikumiem: neatbildētie, izejošie un saņemtie zvani, kas veikti pēc šī atjauninājuma instalēšanas, tagad automātiski izgaisīs visās sarunās, kurās ir iespējotas gaistošās ziņas."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Tagad vari mainīt instalēto uzlīmju komplektu secību, lai iecienītākie komplekti nav saraksta beigās."
   }
 }

@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "ล้าง"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "เพิ่มเข้ากลุ่ม"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "ผู้ที่ติดต่อที่ไม่รู้จัก"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "บัญชีที่ถูกลบ"
   },
   "icu:unknownContactShort": {
     "messageformat": "ไม่ทราบ"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, other {{count,number} ข้อความที่ยังไม่ได้อ่าน}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "ทำเครื่องหมายทั้งหมดว่าอ่านแล้ว"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "เลิกปักหมุดแชท"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "คุณปักหมุดแชทได้ 4 รายการเท่านั้น"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, other {สามารถปักหมุดแชทได้ {maxPinnedConversations,number} รายการเท่านั้น}}"
   },
   "icu:view": {
     "messageformat": "ดู"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "ข้อความทั้งหมดในแชทนี้จะถูกลบออกจากอุปกรณ์ทุกเครื่องของคุณ"
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "ออกจากกลุ่ม"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "ส่งแล้วบางส่วน คลิกเพื่อดูรายละเอียด"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "ลบแล้วบางส่วน คลิกเพื่อลองอีกครั้ง"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "ลบแล้วบางส่วน คลิกเพื่อดูรายละเอียด"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "ดาวน์โหลดไม่สำเร็จ"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "มีแค่ผู้ดูแลกลุ่มเท่านั้นที่จะสามารถเพิ่มป้ายกำกับสมาชิกในกลุ่มนี้"
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "ข้อความนี้ถูกลบ"
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "ผู้ดูแล {admin} ลบข้อความนี้"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "ไม่สามารถติดตั้งชุดสติกเกอร์ได้"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "พร้อมใช้งาน"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "ไม่มีชุดสติกเกอร์ เพิ่มสติกเกอร์เพื่อส่งให้เพื่อนของคุณ"
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "ติดตั้งแล้ว"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "ยังไม่ได้ติดตั้งสติกเกอร์"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "เพิ่มสติกเกอร์"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "ซีรีส์สติกเกอร์โดยศิลปิน Signal"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "ไม่มีสติกเกอร์โดยศิลปิน Signal ที่ใช้ได้"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "สติกเกอร์ที่คุณได้รับ"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "ที่เคยแชร์ให้คุณ"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "สติกเกอร์จากข้อความเข้าจะปรากฏที่นี่"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "เมื่อคุณได้รับสติกเกอร์จากผู้ติดต่อ ชุดสติกเกอร์นั้นจะปรากฏในรายการนี้"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ติดตั้ง"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "ติดตั้งแล้ว"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "ลบ"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "คุณอาจไม่สามารถติดตั้งชุดสติกเกอร์นี้ได้อีก หากคุณไม่มีข้อความต้นทางอีกแล้ว"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "ทั้งหมด"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "สติกเกอร์ของฉัน"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "เพิ่ม"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "ลบ"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "ลากเพื่อจัดเรียงชุดสติกเกอร์"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "ชุดสติกเกอร์จากซีรีส์ศิลปินของ Signal"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "ชุดสติกเกอร์ที่ได้รับ"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "ชุดสติกเกอร์ที่ติดตั้ง"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "ชุดสติกเกอร์"
@@ -2835,10 +2865,10 @@
     "messageformat": "สติกเกอร์ที่ไม่มีอีโมจิ"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "ผู้สร้างชุดสติกเกอร์: {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "ดูชุดสติกเกอร์"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "อีโมจิ"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "เพิ่มสติกเกอร์"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "ตอบกลับ"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "ส่ง"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "สติกเกอร์"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "ยกเลิก"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "ขยาย"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "แนบแฟ้ม"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "รูปภาพและวิดีโอ"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "ส่งต่อข้อความที่เลือก"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, other {ลบข้อความ {count,number} รายการหรือไม่}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, other {ลบ {count,number} ข้อความที่เลือกใช่หรือไม่}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, other {คุณต้องการลบข้อความนี้สำหรับใคร}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, other {คุณต้องการลบข้อความนี้จากอุปกรณ์เครื่องใด}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, other {ข้อความนี้จะถูกลบออกจากอุปกรณ์ทุกเครื่องของคุณ}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "ลบของฉัน"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "ลบจากอุปกรณ์เครื่องนี้"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "ลบสำหรับทุกคน"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, other {สมาชิกกลุ่มที่ใช้ Signal เวอร์ชันล่าสุดจะเห็นว่าคุณลบข้อความเหล่านี้}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "ลบจากอุปกรณ์ทุกเครื่อง"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "ลบ"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "ใส่กุญแจ"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "บันทึกกุญแจกู้คืนของคุณ"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "คุณจำเป็นต้องใช้กุญแจนี้ในการกู้คืนบัญชีและข้อมูล โปรดเก็บกุญแจนี้ไว้ในที่ปลอดภัย คุณจะไม่สามารถกู้คืนบัญชีได้หากทำกุญแจหาย <learnMoreLink>เรียนรู้เพิ่มเติม</learnMoreLink>"
+    "messageformat": "กุญแจกู้คืนของคุณ"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "คุณจำเป็นต้องใช้กุญแจนี้ในการกู้คืนบัญชีและข้อมูล โปรดเก็บกุญแจของคุณไว้ในที่ปลอดภัย รวมถึงไม่บอกรหัสนี้กับใคร Signal จะไม่ส่งข้อความหาคุณเพื่อขอกุญแจกู้คืน <learnMoreLink>เรียนรู้เพิ่มเติม</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "อย่าแชร์กุญแจกู้คืน"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "เข้าใจแล้ว"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "แชร์กุญแจ"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "อย่าแชร์กุญแจ"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "อย่าเปิดเผยกุญแจกู้คืนของคุณกับใคร ข้อมูลนี้จะทำให้บุคคลอื่นสามารถเข้าถึงบัญชีคุณ <strong>Signal จะไม่ส่งข้อความหาคุณ</strong>เพื่อขอกุญแจกู้คืน โปรดอย่าตอบกลับแชทที่แอบอ้างว่าเป็น Signal <learnMoreLink>เรียนรู้เพิ่มเติม</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "ยืนยันกุญแจกู้คืนของคุณ"
@@ -6521,7 +6533,7 @@
     "messageformat": "ไม่สามารถดำเนินการให้เสร็จสมบูรณ์ได้เนื่องจากรับรองความถูกต้องของระบบไม่สำเร็จ โปรดลองอีกครั้งหรือเปิดแอป Signal บนอุปกรณ์เคลื่อนที่ของคุณ แล้วไปที่การตั้งค่าข้อมูลสำรองเพื่อดูกุญแจกู้คืนของคุณ"
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "เกิดข้อผิดพลาดขณะส่งคำขอรับรองความถูกต้องของระบบสำหรับการดำเนินการนี้"
   },
   "icu:Preferences__view-key": {
     "messageformat": "ดูกุญแจ"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "ดาวน์โหลดการอัปเดตแล้ว"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "คลิกเพื่อไปยัง App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "คลิกเพื่อไปยัง App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "เปิด Signal บนโทรศัพท์ของคุณ"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "อัปเดต Signal เดสก์ท็อปไม่สำเร็จ แต่มีเวอร์ชันใหม่ให้ใช้งานแทน โปรดไปที่ {downloadUrl} เพื่อติดตั้งเวอร์ชันใหม่ด้วยตัวเอง จากนั้นติดต่อฝ่ายสนับสนุนหรือแจ้งรายงานข้อบกพร่องเกี่ยวกับปัญหานี้"
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "โลโก้ Signal"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "กลับ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "หมายเลขโทรศัพท์"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "โปรดกรอกหมายเลขโทรศัพท์ของคุณเพื่อตรวจยืนยันบัญชี"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "อาจมีค่าบริการจากผู้ให้บริการโทรศัพท์"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "โปรดลองอีกครั้งใน {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "หมายเลขโทรศัพท์"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "ดำเนินการต่อ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "โปรดตรวจสอบว่าหมายเลขโทรศัพท์ของคุณด้านบนนี้ถูกต้องหรือไม่"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "แก้ไขหมายเลข"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "ใช่"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "พิสูจน์ว่าคุณเป็นมนุษย์เพื่อดำเนินการต่อ"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "โปรดตรวจยืนยันในขั้นตอนนี้เพื่อช่วยป้องกันสแปมบน Signal เมื่อตรวจยืนยันแล้ว คุณจะสามารถดำเนินการลงทะเบียนต่อ"
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "ลองตรวจยืนยันอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "ตรวจยืนยันในเบราว์เซอร์"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "ตรวจยืนยันภายใน {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "ต้องมีการตรวจยืนยันเพิ่มเติม"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "โปรดทำ CAPTCHA อีกครั้งเพื่อดำเนินการลงทะเบียนต่อ"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "ลองตรวจยืนยันอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "โปรดลองอีกครั้งในภายหลัง"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "ไม่สามารถตรวจยืนยันให้เสร็จสิ้นได้ในขณะนี้"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "โปรดลองอีกครั้งใน {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "การตรวจยืนยันมีข้อผิดพลาด"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "ลองตรวจยืนยันอีกครั้งเพื่อดำเนินการลงทะเบียนต่อ"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "ลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "รหัสยืนยัน"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "ใส่รหัสที่เราส่งไปให้ {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "ดำเนินการต่อ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "ส่งรหัสอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "ส่งรหัสอีกครั้งภายใน {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "โทรหาฉัน"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "จะโทรหาคุณในอีก {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "หมายเลขไม่ถูกต้องหรือเปล่า"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "หากประสบปัญหาในการลงทะเบียน"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "รหัสไม่ถูกต้อง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "รหัสที่คุณใส่ไม่ถูกต้อง โปรดตรวจสอบรหัส 6 หลักแล้วลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "รหัสไม่ถูกต้อง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "รหัสที่คุณใส่ไม่ถูกต้อง โปรดส่งรหัสใหม่แล้วลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "ส่งรหัสอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "แก้ไขหมายเลข"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "ไม่สามารถส่ง SMS ได้"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "เราไม่สามารถส่งรหัสยืนยันผ่านทาง SMS ให้คุณได้ ลองเปลี่ยนไปรับรหัสผ่านทางการโทรแทน"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "โทรเสียง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "โปรดลองอีกครั้งในภายหลัง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "คุณพยายามใส่รหัสหลายครั้งเกินไป โปรดลองอีกครั้งใน {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "มีการพยายามหลายครั้งเกินไป"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "คุณพยายามใส่รหัสหลายครั้งเกินไป โปรดส่งรหัสใหม่แล้วลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "ส่งรหัสอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "แก้ไขหมายเลข"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "ไม่สามารถโทรได้"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "เราไม่สามารถโทรหาหมายเลขโทรศัพท์ตามที่คุณระบุ โปรดตรวจสอบให้แน่ใจว่าหมายเลขโทรศัพท์ถูกต้องแล้วลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "ไม่สามารถส่งรหัสได้"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "ไม่สามารถส่งรหัสยืนยันไปยังหมายเลขโทรศัพท์ที่คุณระบุ โปรดตรวจสอบให้แน่ใจว่าหมายเลขที่คุณกรอกถูกต้อง หรือลองใช้หมายเลขอื่น"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "โปรดลองอีกครั้งในภายหลัง"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "เกิดข้อผิดพลาดที่ทำให้ไม่สามารถส่งรหัสยืนยันได้ โปรดลองอีกครั้งใน {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "สร้างโปรไฟล์ของคุณ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "ผู้ติดต่อ กลุ่ม และคนที่คุณส่งข้อความหาจะเห็นโปรไฟล์ของคุณ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "เรียนรู้เพิ่มเติม"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "เพิ่มรูปภาพ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "ชื่อ (ต้องมี)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "ชื่อสกุล (ไม่จำเป็น)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "คนที่สามารถใช้หมายเลขโทรศัพท์ค้นหาฉันได้"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "เปลี่ยน"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "เสร็จสิ้น"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "ดำเนินการต่อ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "ภาพประจำตัวของคุณ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "ใส่รหัส PIN ของคุณ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "ใส่ PIN ที่คุณสร้างไว้สำหรับบัญชีของคุณ รหัสนี้ไม่ใช่รหัสยืนยันที่คุณได้รับทาง SMS <needHelp>ฉันต้องการความช่วยเหลือ</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "ใส่รหัส PIN ของคุณ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "รหัส PIN ไม่ถูกต้อง"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, other {รหัส PIN ไม่ถูกต้อง ลองได้อีก {triesRemaining,number} ครั้ง}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "ต้องการความช่วยเหลือหรือไม่?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PIN ของคุณคือรหัส 4+ หลักที่คุณสร้างไว้โดยอาจจะเป็นตัวเลขหรือตัวอักษรผสมกับตัวเลข หากจำ PIN ของตัวเองไม่ได้ คุณสามารถสร้างขึ้นมาใหม่ได้ คุณจะลงทะเบียนและใช้บัญชีได้ แต่จะสูญเสียการตั้งค่าเดิมบางรายการ เช่น ข้อมูลโปรไฟล์ <learnMore>เรียนรู้เพิ่มเติม</learnMore>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PIN ของคุณคือรหัส 4+ หลักที่คุณสร้างไว้โดยอาจจะเป็นตัวเลขหรือตัวอักษรผสมกับตัวเลข หากจำ PIN ของตัวเองไม่ได้ คุณจะต้องรออีก 7 วันเพื่อลงทะเบียนบัญชีของคุณใหม่ <learnMore>เรียนรู้เพิ่มเติม</learnMore>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "ข้ามและสร้างรหัส PIN ใหม่"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "ติดต่อการสนับสนุน"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "รหัส PIN ไม่ถูกต้อง"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, other {ลองได้อีก {triesRemaining,number} ครั้ง หากลองจนครบจำนวนที่กำหนดแล้ว คุณจะสามารถสร้าง PIN ใหม่ได้ โดยคุณจะลงทะเบียนและใช้บัญชีได้ แต่จะสูญเสียการตั้งค่าเดิมบางรายการ เช่น ข้อมูลโปรไฟล์ <learnMore>เรียนรู้เพิ่มเติม</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, other {ลองได้อีก {triesRemaining,number} ครั้ง หากลองจนครบจำนวนที่กำหนดแล้ว บัญชีของคุณจะถูกล็อกเป็นเวลา 7 วัน และหากไม่มีความเคลื่อนไหวภายใน 7 วัน คุณจะสามารถลงทะเบียนได้อีกครั้งโดยไม่ต้องใช้ PIN ทั้งนี้ เนื้อหาทั้งหมดจะถูกลบ <learnMore>เรียนรู้เพิ่มเติม</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "รหัส PIN ไม่ถูกต้อง"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "คุณได้เดารหัส PIN จนครบจำนวนแล้ว แต่คุณยังสามารถเข้าถึงบัญชี Signal ของคุณได้ด้วยการสร้างรหัส PIN ใหม่ เพื่อความเป็นส่วนตัวและความปลอดภัยของคุณ บัญชีของคุณจะถูกกู้คืนมาโดยปราศจากข้อมูลโปรไฟล์หรือการตั้งค่าที่คุณบันทึกไว้"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "สร้างรหัส PIN ใหม่"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "เรียนรู้เพิ่มเติมเกี่ยวกับรหัส PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "ข้ามการใส่ PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "ข้ามการใส่รหัส PIN หรือไม่"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "ข้ามและสร้างรหัส PIN ใหม่"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "สร้างรหัส PIN ของคุณ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN ช่วยให้คุณกู้คืนบัญชีและรักษาข้อมูลให้เข้ารหัสอยู่เสมอกับ Signal <learnMore>เรียนรู้เพิ่มเติม</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "สร้างรหัส PIN ของคุณ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "รหัส PIN ต้องมีอย่างน้อย 4 ตัวอักษร"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "ดำเนินการต่อ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "เปิดเมนู"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "ข้อมูลเพิ่มเติมเกี่ยวกับ PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "ปิดใช้งาน PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "คำเตือน"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "หากคุณปิดการใช้งาน PIN คุณจะสูญเสียข้อมูลเมื่อคุณสมัครบัญชี Signal ใหม่ นอกจากว่าคุณได้ถ่ายโอนบัญชีมาจากอุปกรณ์ iOS อีกเครื่อง คุณไม่สามารถเปิดการใช้งานกุญแจลงทะเบียนในขณะที่ PIN ถูกปิดการใข้งานไว้อยู่ได้"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "ปิดใช้งาน PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN คืออะไร"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN ช่วยรักษาข้อมูลของคุณที่เก็บอยู่ใน Signal ให้เข้ารหัสอยู่เสมอ เพื่อที่ข้อมูลดังกล่าวจะมีคุณเพียงคนเดียวเท่านั้นที่สามารถเข้าถึงได้ และเมื่อคุณติดตั้งแอปอีกครั้ง ระบบจะสามารถกู้คืนโปรไฟล์ การตั้งค่า และผู้ติดต่อของคุณ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "เรียนรู้เพิ่มเติม"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "ยืนยัน PIN ของคุณ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "ใส่ PIN ที่คุณเพิ่งสร้างอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "ใส่รหัส PIN ของคุณ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "บัญชีถูกล็อก"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "บัญชีของคุณถูกล็อกเพื่อปกป้องความเป็นส่วนตัวและความปลอดภัย หากไม่มีความเคลื่อนไหวภายใน 7 วัน คุณจะสามารถลงทะเบียนหมายเลขโทรศัพท์นี้ได้อีกครั้งโดยไม่ต้องใช้ PIN โดยเนื้อหาทั้งหมดจะถูกลบ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "ใช้หมายเลขโทรศัพท์หมายเลขอื่น"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "เรียนรู้เพิ่มเติมเกี่ยวกับการล็อกบัญชี"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "จำเป็นต้องอัปเดต"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "กรุณาอัปเดตเป็น Signal เวอร์ชันล่าสุดเพื่อลงทะเบียนต่อ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "อัปเดต"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "ยกเลิก"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "ตรวจสอบการเชื่อมต่อของคุณ"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคอมพิวเตอร์คุณแล้วลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "ตกลง"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "ไม่สามารถลงทะเบียนให้เสร็จสิ้นได้"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "เกิดข้อผิดพลาดที่ทำให้การลงทะเบียนไม่เสร็จสมบูรณ์ โปรดติดต่อฝ่ายสนับสนุนหากคุณยังพบปัญหาอยู่"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "ลองอีกครั้ง"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "ติดต่อฝ่ายสนับสนุน"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "ไม่สามารถปิด Signal ได้",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "เครือข่ายของคุณจะสามารถมองเห็นชื่อและรูปภาพของคุณ รวมถึงโพสต์ใน \"สตอรี่ของฉัน\" เว้นแต่ว่าคุณจะซ่อนสตอรี่นั้นจากพวกเขา"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "การลบซิงค์เข้ากับอุปกรณ์ทุกเครื่องของคุณแล้ว"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "เมื่อคุณลบข้อความหรือแชท ข้อมูลนั้นจะถูกลบออกจากอุปกรณ์ทุกเครื่องของคุณ"
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "เข้าใจแล้ว"
   },
   "icu:Stories__title": {
     "messageformat": "สตอรี่"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "ข้อมูลของคุณเป็นส่วนตัว"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>เมื่อคุณบริจาคเงิน Signal ไม่ได้รวบรวมหรือจัดเก็บข้อมูลส่วนบุคคลใดๆ ของคุณ</paragraph><paragraph>เราใช้ Stripe เป็นผู้ให้บริการการชำระเงินในการรับเงินบริจาคของคุณโดยเราจะไม่เข้าถึง จัดเก็บ หรือบันทึกข้อมูลใดๆ ที่คุณกรอกระหว่างทำธุรกรรม</paragraph><paragraph>Signal จะไม่เชื่อมโยงการบริจาคของคุณเข้ากับบัญชี Signal ของคุณ (และนี่เป็นสิ่งที่เราไม่สามารถทำได้อีกด้วย)</paragraph><paragraph>ขอบคุณสำหรับการสนับสนุนของคุณ!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Signal เป็นแอปอิสระที่ไม่แสวงหาผลกำไร เรามุ่งมั่นให้บริการการส่งข้อความและการโทรที่เป็นส่วนตัว ไม่มีโฆษณา ไม่มีการติดตาม และไม่มีการเก็บข้อมูล บริจาควันนี้เพื่อร่วมสนับสนุน Signal"
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "ขอบคุณที่ร่วมสนับสนุน Signal การบริจาคของคุณจะช่วยเป็นพลังให้กับภารกิจในการปกป้องการแสดงออกอย่างอิสระ พร้อมมอบการสื่อสารที่ปลอดภัยและไร้พรมแดนให้แก่ผู้คนหลายล้านทั่วโลกผ่านเทคโนโลยีความเป็นส่วนตัวแบบโอเพนซอร์ส หากคุณเป็นผู้พำนักอาศัยในสหรัฐอเมริกา โปรดเก็บใบเสร็จนี้ไว้เพื่อเป็นหลักฐานในการชำระภาษี โดย Signal Technology Foundation เป็นองค์กรที่ไม่แสวงหากำไรและได้รับการยกเว้นภาษีภายใต้มาตรา 501c3 ของประมวลกฎหมายภาษีอากรของสหรัฐอเมริกา หมายเลขประจำตัวผู้เสียภาษีให้แก่รัฐบาลกลางของเราคือ 82-4506840"
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "คุณออฟไลน์อยู่ โปรดเชื่อมต่ออินเทอร์เน็ตเพื่อดำเนินการบริจาค"
@@ -8259,10 +8673,16 @@
     "messageformat": "มีการปรับเปลี่ยนเล็กน้อย พร้อมแก้ไขบั๊ก และการพัฒนาประสิทธิภาพให้ดียิ่งขึ้น ขอขอบคุณที่เลือกใช้ Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "อัปเกรดความสามารถให้คุณใช้ฟีเจอร์โพลในแชทส่วนตัวได้แล้ว"
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "เพิ่มตัวเลือกใหม่ในการตั้งค่ากลุ่มเพื่อให้ผู้ดูแลกลุ่มสามารถปิดห้องแชทได้ด้วยการ \"ปิดกลุ่ม\" โดยการปิดกลุ่มจะทำให้สมาชิกไม่สามารถส่งข้อความหรือเริ่มต้นการโทร รวมถึงส่งคำเชิญเข้ากลุ่มได้อีก"
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "ขอแนะนำฟีเจอร์ใหม่: กิจกรรมการโทรที่จะหายไป ฟีเจอร์นี้จะทำให้กิจกรรมการโทรต่างๆ (สายโทรออก สายที่รับ/ไม่ได้รับ) หายไปจากแชทเองโดยอัตโนมัติหากแชทนั้นตั้งเวลาข้อความที่จะหายไปเอาไว้"
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "พร้อมเพิ่มความสามารถให้คุณจัดเรียงชุดสติกเกอร์ได้ตามชอบ จัดลำดับสติกเกอร์เซตโปรดให้ตอบโจทย์การใช้งานได้เต็มที่"
   }
 }

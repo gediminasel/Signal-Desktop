@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Tyhjennä"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Lisää ryhmään"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Tuntematon yhteystieto"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Poistettu tili"
   },
   "icu:unknownContactShort": {
     "messageformat": "Tuntematon"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} lukematon viesti} other {{count,number} lukematonta viestiä}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Merkitse kaikki luetuiksi"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Irrota keskustelu"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Voit kiinnittää enintään 4 keskustelua"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Voit kiinnittää enintään {maxPinnedConversations,number} keskustelun} other {Voit kiinnittää enintään {maxPinnedConversations,number} keskustelua}}"
   },
   "icu:view": {
     "messageformat": "Näytä"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Kaikki tämän keskustelun viestit poistetaan kaikista laitteistasi."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Poistu ryhmästä"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Osittain lähetetty, napauta nähdäksesi lisätietoja"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Poistettiin osittain, yritä uudelleen napauttamalla"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Viesti osittain poistettu. Saat lisätietoja napsauttamalla."
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "Lataus epäonnistui"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Vain ylläpitäjät voivat määrittää ryhmän jäsenroolit."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Tämä viesti poistettiin."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "Ylläpitäjä {admin} poisti viestin"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Tarrapakettia ei voitu asentaa"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Käytettävissä"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Sinulla ei ole tarrapaketteja. Lisää tarroja, jotta voit lähettää niitä ystävillesi."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Asennettu"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Tarroja ei ole asennettu"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Lisää tarroja"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal Artist -sarja"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal Artist -tarroja ei ole saatavilla"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Vastaanotetut tarrat"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Jaettu sinulle"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Vastaanotetut tarrat näytetään tässä"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Kun saat tarrapaketin toiselta, paketti näkyy täällä."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Asenna"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Asennettu"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Poista"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Tarrapakettia ei voi asentaa uudelleen, jos sen lähdeviesti on poistettu."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Kaikki"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Omat tarrat"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Lisää"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Poista"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Järjestele tarrapakettia vetämällä"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal Artist -sarjan tarrapaketit"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Saadut tarrapaketit"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Asennetut tarrapaketit"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Tarrapaketti"
@@ -2835,10 +2865,10 @@
     "messageformat": "Tarra ilman emojia"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "Tarrapaketti, tekijä {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Näytä paketti"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Lisää tarra"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Vastaa"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Lähetä"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Peruuta"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Tarra"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Peruuta"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Laajenna"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Liitä tiedosto"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Kuvat ja videot"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Välitä viestit"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Poistetaanko viesti?} other {Poistetaanko {count,number} viestiä?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {Poistetaanko valittu viesti?} other {Poistetaanko valitut {count,number} viestiä?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Keneltä haluat poistaa tämän viestin?} other {Keneltä haluat poistaa nämä viestit?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {Miltä laitteilta haluat poistaa tämän viestin?} other {Miltä laitteita haluat poistaa nämä viestit?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Tämä viesti poistetaan kaikista laitteistasi.} other {Nämä viestit poistetaan kaikista laitteistasi.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Poista minulta"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Poista tältä laitteelta"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Poista kaikilta"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Uusimpia Signal-versioita käyttävät ryhmän jäsenet näkevät, että poistit viestin.} other {Uusimpia Signal-versioita käyttävät ryhmän jäsenet näkevät, että poistit viestit.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Poista kaikilta laitteilta"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Poista"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Anna avain"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Tallenna palautusavain"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Tätä avainta tarvitaan tilisi ja tietojesi palauttamiseen. Säilytä avain turvallisessa paikassa. Jos kadotat sen, et voi palauttaa tiliäsi. <learnMoreLink>Lue lisää.</learnMoreLink>"
+    "messageformat": "Palautusavaimesi"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Tätä avainta tarvitaan tilisi ja tietojesi palauttamiseen. Säilytä sitä turvallisessa paikassa, äläkä koskaan jaa sitä kenellekään. Signal ei koskaan lähetä viestejä pyytääkseen palautusavainta. <learnMoreLink>Lue lisää.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Älä jaa palautusavainta"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Selvä"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Jaa avain"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Älä jaa avainta"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Älä koskaan jaa palautusavaintasi kenellekään. Palautusavaimen avulla toinen voi ottaa tilisi hallintaansa. <strong>Signal ei koskaan lähetä viestejä</strong> pyytääkseen palautusavainta. Älä vastaa keskusteluihin, joissa lähettäjä esittää edustavansa Signalia. <learnMoreLink>Lue lisää.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Vahvista palautusavain"
@@ -6521,7 +6533,7 @@
     "messageformat": "Tätä toimintoa ei voitu suorittaa, koska järjestelmän todennus epäonnistui. Yritä uudelleen tai avaa Signal-sovellus mobiililaitteellasi ja avaa varmuuskopiointiasetukset nähdäksesi palautusavaimesi."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "Toiminnon järjestelmätodennusta pyydettäessä tapahtui virhe."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Näytä avain"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Päivitys ladattu"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Siirry App Storeen"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Siirry App Storeen"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Avaa Signal puhelimessa"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktopin päivitys epäonnistui, mutta saatavilla on uusi versio. Siirry osoitteeseen {downloadUrl} ja asenna uusi versio manuaalisesti, ja ota sen jälkeen yhteys tukeen tai ilmoita tätä ongelmaa koskevasta virheestä."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal-logo"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Takaisin"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Puhelinnumero"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Vahvista tilisi antamalla puhelinnumerosi."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Operaattori saattaa veloittaa viestistä."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Yritä uudelleen, kun on kulunut {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Puhelinnumero"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Jatka"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Onko yllä oleva puhelinnumero oikea?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Muokkaa numeroa"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Kyllä"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Jatka vahvistamalla, että olet ihminen"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Auta vähentämään roskapostia Signalissa ja suorita vahvistaminen. Voit jatkaa rekisteröintiä vahvistamisen jälkeen."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Yritä vahvistusta uudelleen"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Vahvista selaimessa"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Vahvista {duration} kuluessa"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Lisävahvistus vaaditaan"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Jatka rekisteröitymistä suorittamalla ylimääräinen captcha."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Yritä vahvistusta uudelleen"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Yritä myöhemmin uudelleen"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Vahvistusta ei voitu suorittaa loppuun juuri nyt."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Yritä uudelleen, kun on kulunut {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Vahvistusvirhe"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Yritä vahvistusta uudelleen ja jatka rekisteröintiä."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Yritä uudelleen"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Vahvistuskoodi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Syötä koodi, jonka lähetimme numeroon {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Jatka"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Lähetä koodi uudelleen"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Lähetä koodi uudelleen {duration} kuluttua"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Soita minulle"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Soita minulle {duration} kuluttua"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Väärä numero?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Onko sinulla ongelmia rekisteröitymisessä?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Väärä koodi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Antamasi koodi on virheellinen. Tarkista kuusinumeroinen koodi ja yritä uudelleen."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Virheellinen koodi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Syötetty koodi ei kelpaa. Lähetä koodi uudelleen ja yritä uudelleen."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Lähetä koodi uudelleen"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Muokkaa numeroa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Tekstiviestin lähettäminen epäonnistui"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Emme voineet lähettää sinulle vahvistuskoodia tekstiviestillä. Yritä sen sijaan vastaanottaa koodi äänipuhelun välityksellä."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Äänipuhelu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Yritä myöhemmin uudelleen"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Olet yrittänyt syöttää koodin liian monta kertaa. Yritä uudelleen, kun on kulunut {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Liian monta yritystä"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Olet yrittänyt syöttää koodin liian monta kertaa. Lähetä koodi uudelleen ja yritä uudelleen."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Lähetä koodi uudelleen"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Muokkaa numeroa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Soittaminen ei onnistu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Emme voineet soittaa antamaasi puhelinnumeroon. Varmista, että numero on oikein ja yritä uudelleen."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Koodia ei voi lähettää"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Vahvistuskoodia ei voitu lähettää antamaasi puhelinnumeroon. Varmista, että antamasi numero on oikein, tai kokeile toista numeroa."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Yritä myöhemmin uudelleen"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Tapahtui virhe, eikä vahvistuskoodia voitu lähettää. Yritä uudelleen, kun on kulunut {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Määritä profiilisi"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Profiilit näkyvät henkilöille, joille lähetät viestejä, yhteystiedoille ja ryhmille."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Lue lisää"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Lisää kuva"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Etunimi (pakollinen)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Sukunimi (valinnainen)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Kuka voi löytää minut puhelinnumerolla"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Vaihda"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Valmis"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Jatka"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Avatarisi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Syötä tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Kirjoita PIN-koodi, jonka loit tiliäsi varten. Se ei ole sama kuin saamasi tekstiviestivahvistuskoodi. <needHelp>Tarvitsetko apua?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Syötä tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "Väärä tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {Väärä PIN-koodi. {triesRemaining,number} yritys jäljellä.} other {Väärä tunnusluku. {triesRemaining,number} yritystä jäljellä.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Tarvitsetko apua?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "Luomasi PIN-koodi on vähintään nelinumeroinen koodi, ja se voi olla numeerinen tai aakkosnumeerinen. Jos et muista PIN-koodia, voit luoda uuden. Voit rekisteröityä ja käyttää tiliäsi, mutta menetät joitain tallennettuja asetuksia, kuten profiilitietosi. <learnMore>Lue lisää</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "Luomasi PIN-koodi on vähintään nelinumeroinen koodi, ja se voi olla numeerinen tai aakkosnumeerinen. Jos et muista PIN-koodia, joudut odottamaan 7 päivää ennen kuin voit rekisteröityä uudelleen. <learnMore>Lue lisää</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Ohita ja luo uusi tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Ota yhteyttä tukeen"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "Väärä tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {Sinulla on {triesRemaining,number} yritys jäljellä. Jos yritykset loppuvat, voit luoda uuden PIN-koodin. Voit rekisteröityä ja käyttää tiliäsi, mutta menetät osan tallennetuista asetuksista, kuten profiilitietosi. <learnMore>Lue lisää.</learnMore>} other {Sinulla on {triesRemaining,number} yritystä jäljellä. Jos yritykset loppuvat, voit luoda uuden PIN-koodin. Voit rekisteröityä ja käyttää tiliäsi, mutta menetät osan tallennetuista asetuksista, kuten profiilitietosi. <learnMore>Lue lisää.</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {Sinulla on {triesRemaining,number} yritys jäljellä.Jos yritykset loppuvat, tilisi lukitaan seitsemäksi päiväksi. Seitsemän päivän toimettomuuden jälkeen voit rekisteröityä uudelleen ilman PIN-koodia.Kaikki sisältö poistetaan. <learnMore>Lue lisää.</learnMore>} other {Sinulla on {triesRemaining,number} yritystä jäljellä.Jos yritykset loppuvat, tilisi lukitaan seitsemäksi päiväksi. Seitsemän päivän toimettomuuden jälkeen voit rekisteröityä uudelleen ilman PIN-koodia.Kaikki sisältö poistetaan. <learnMore>Lue lisää.</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "Väärä tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Tunnuslukuyritykset ovat loppuneet, mutta voit silti käyttää Signal-tiliäsi luomalla uuden tunnusluvun. Yksityisyys- ja tietoturvasyistä tili palautetaan ilman tallennettuja profiilitietoja tai asetuksia."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Luo uusi tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Lisätietoa tunnusluvuista"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Ohita PIN-koodi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Ohitetaanko tunnusluvun syöttö?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Ohita ja luo uusi tunnusluku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Valitse tunnusluku"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN-koodien avulla voit palauttaa tilisi ja pitää tietosi salattuna Signalissa. <learnMore>Lue lisää</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Valitse tunnusluku"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "Tunnusluvussa on oltava vähintään 4 merkkiä"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Jatka"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Avaa valikko"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Lisätietoja PIN-koodeista"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Poista tunnusluku käytöstä"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Varoitus"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Jos poistat tunnusluvun käytöstä, menetät kaikki tietosi rekisteröityessäsi Signaliin uudelleen, ellet siirrä tietojasi toisesta iOS-laitteesta. Et voi myöskään ottaa rekisteröintiestoa käyttöön, jos tunnusluku on pois päältä."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Poista tunnusluku käytöstä"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Tietoja Signal-PIN-koodeista"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN-koodin avulla salataan Signaliin tallennetut tietosi, jotta vain sinulla on pääsy niihin. Profiilitiedot, asetukset ja yhteystiedot palautetaan, jos Signal asennetaan uudelleen."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Lue lisää"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Vahvista PIN-koodi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Syötä juuri luomasi PIN-koodi uudelleen."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Syötä tunnusluku"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Tili lukittu"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Tili on lukittu yksityisyytesi ja tietoturvasi suojaamiseksi. Voit rekisteröidä tämän puhelinnumeron uudelleen ilman PIN-koodia, kun tili on ollut käyttämättä seitsemän päivää. Kaikki sisältö poistetaan."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Käytä toista numeroa"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Lue lisää lukituista tileistä"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Päivitys vaaditaan"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Jatka rekisteröintiä päivittämällä Signalin uusimpaan versioon."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Päivitä"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Tarkista yhteys"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Jatka tarkistamalla tietokoneesi internet-yhteys ja yritä uudelleen."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Rekisteröintiä ei voitu suorittaa loppuun"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Tapahtui virhe, eikä rekisteröintiä voitu suorittaa loppuun. Jos ongelma jatkuu, ota yhteyttä tukeen."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Yritä uudelleen"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Ota yhteyttä tukeen"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signalia ei voi sulkea.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Kontaktisi näkevät nimesi ja valokuvasi sekä Omaan tarinaan tekemäsi julkaisut, ellet piilota sitä heiltä"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Poistaminen synkronoidaan kaikkien laitteidesi välillä"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Kun poistat viestejä tai keskusteluja, ne poistetaan kaikista yhdistetyistä laitteistasi."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Selvä"
   },
   "icu:Stories__title": {
     "messageformat": "Tarinat"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Tietosi ovat yksityisiä"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal ei kerää tai tallenna mitään henkilötietoja, kun teet lahjoituksen.</paragraph><paragraph>Käytämme Stripea maksujen käsittelijänä lahjoitusten vastaanottamiseksi. Emme käytä, säilytä tai tallenna mitään heille antamistasi tiedoista.</paragraph><paragraph>Signal ei yhdistä eikä voi yhdistää lahjoitustasi Signal-tiliisi.</paragraph><paragraph>Kiitos tuestasi!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Itsenäisenä, voittoa tavoittelemattomana organisaationa Signal on sitoutunut yksityiseen viestintään ja puheluihin. Ei mainoksia, seurantaevästeitä tai valvontaa. Tue Signalia lahjoittamalla."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Kiitos Signalin tukemisesta. Lahjoituksesi auttaa edistämään tavoitettamme suojata sananvapautta ja mahdollistaa turvallinen maailmanlaajuinen viestintä miljoonille käyttäjille ympäri maailmaa avoimen lähdekoodin tietosuojateknologialla. Jos asut Yhdysvalloissa, säilytä tämä kuitti verotusta varten. Signal Technology Foundation on verovapaa voittoa tavoittelematon organisaatio Yhdysvaltojen Internal Revenue Code -pykälän 501c3 mukaisesti. Liittovaltion verotunnuksemme on 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Olet offline-tilassa. Yhdistä internetiin lahjoituksen tekemiseksi."
@@ -8259,10 +8673,16 @@
     "messageformat": "Pieniä säätöjä, virheenkorjauksia ja suorituskykyparannuksia. Kiitos, että käytät Signalia!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "Kyselyitä voi tehdä nyt myös yksittäisissä keskusteluissa."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Ryhmän ylläpitäjät voivat nyt lopettaa keskustelut ryhmäasetuksissa olevan uuden Sulje ryhmä -vaihtoehdon avulla. Ryhmän lopettaminen estää ryhmän jäseniä lähettämästä viestejä tai aloittamasta puheluita, ja se poistaa myös kutsutoiminnon käytöstä."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Esittelyssä katoavat puhelutapahtumat: kun olet asentanut tämän päivityksen, kaikki sen jälkeiset vastaamattomat, lähtevät ja vastatut puhelut katoavat automaattisesti keskusteluista, joissa katoavat viestit ovat käytössä."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Voit tilata asennettuja tarrapaketteja uudelleen, ettei kulu suotta aikaa nykyisten suosikkien kaivamiseen esiin."
   }
 }

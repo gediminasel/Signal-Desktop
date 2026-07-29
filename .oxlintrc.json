@@ -1763,7 +1763,10 @@
         ".storybook/**",
         "codemods/**",
         "danger/**",
-        "packages/**",
+        "packages/types/tsdown.config.mjs",
+        "packages/lame/**",
+        "packages/mute-state-change/**",
+        "packages/windows-ucv/**",
         "scripts/**",
         "test/test.mjs",
         ".pnpmfile.mjs",
@@ -1778,6 +1781,15 @@
       ],
       "rules": {
         "signal-desktop/enforce-file-suffix": "off"
+      }
+    },
+    {
+      "files": ["packages/windows-ucv/**"],
+      "env": { "node": true },
+      "globals": {
+        "window": "readonly",
+        "process": "readonly",
+        "Buffer": "readonly"
       }
     },
     {

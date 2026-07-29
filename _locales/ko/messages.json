@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "지우기"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "그룹에 추가"
   },
@@ -39,7 +42,7 @@
     "messageformat": "취소"
   },
   "icu:RecordingComposer__send": {
-    "messageformat": "보내기"
+    "messageformat": "전송"
   },
   "icu:GroupListItem__message-default": {
     "messageformat": "{count, plural, other {멤버 {count,number}명}}"
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "알 수 없는 연락처"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "삭제된 계정"
   },
   "icu:unknownContactShort": {
     "messageformat": "알 수 없음"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}명 이상"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, other {읽지 않은 메시지 {count,number}개}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "모두 읽음으로 표시"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "대화 고정 해제"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "최대 4개의 대화만 고정할 수 있습니다."
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, other {최대 {maxPinnedConversations,number}개의 채팅만 고정할 수 있습니다.}}"
   },
   "icu:view": {
     "messageformat": "보기"
@@ -525,7 +534,7 @@
     "messageformat": "그냥 보내기"
   },
   "icu:safetyNumberChangeDialog_send": {
-    "messageformat": "보내기"
+    "messageformat": "전송"
   },
   "icu:safetyNumberChangeDialog_done": {
     "messageformat": "확인"
@@ -1164,16 +1173,16 @@
     "messageformat": "고정 해제"
   },
   "icu:Poll__end-poll": {
-    "messageformat": "설문조사 종료"
+    "messageformat": "투표 종료"
   },
   "icu:PollMessage--SelectOne": {
-    "messageformat": "설문조사 · 하나 선택"
+    "messageformat": "투표 · 1개 선택"
   },
   "icu:PollMessage--SelectMultiple": {
-    "messageformat": "설문조사 · 하나 이상 선택"
+    "messageformat": "투표 · 복수 선택 가능"
   },
   "icu:PollMessage--FinalResults": {
-    "messageformat": "설문조사 · 최종 결과"
+    "messageformat": "투표 · 최종 결과"
   },
   "icu:PollMessage__ViewVotesButton": {
     "messageformat": "투표 결과 보기"
@@ -1182,16 +1191,16 @@
     "messageformat": "투표했습니다."
   },
   "icu:PollTerminate--you": {
-    "messageformat": "\"{poll}\" 설문조사를 종료했습니다."
+    "messageformat": "\"{poll}\" 투표를 종료했습니다."
   },
   "icu:PollTerminate--other": {
-    "messageformat": "{name} 님이 \"{poll}\" 설문조사를 종료했습니다."
+    "messageformat": "{name} 님이 \"{poll}\" 투표를 종료했습니다."
   },
   "icu:PollTerminate__view-poll": {
-    "messageformat": "설문조사 보기"
+    "messageformat": "투표 보기"
   },
   "icu:PollVotesModal__title": {
-    "messageformat": "설문조사 세부 정보"
+    "messageformat": "투표 세부 정보"
   },
   "icu:PollVotesModal__questionLabel": {
     "messageformat": "질문"
@@ -1209,10 +1218,10 @@
     "messageformat": "고정된 메시지를 찾을 수 없습니다."
   },
   "icu:Toast--PollNotFound": {
-    "messageformat": "설문조사를 찾을 수 없습니다."
+    "messageformat": "투표를 찾을 수 없습니다."
   },
   "icu:PollCreateModal__title": {
-    "messageformat": "새 설문조사"
+    "messageformat": "새 투표"
   },
   "icu:PollCreateModal__questionLabel": {
     "messageformat": "질문"
@@ -1230,13 +1239,13 @@
     "messageformat": "복수 투표 허용"
   },
   "icu:PollCreateModal__sendButton": {
-    "messageformat": "보내기"
+    "messageformat": "전송"
   },
   "icu:PollCreateModal__Error--RequiresQuestion": {
-    "messageformat": "설문조사 질문이 필요합니다."
+    "messageformat": "투표 질문을 입력해 주세요."
   },
   "icu:PollCreateModal__Error--RequiresTwoOptions": {
-    "messageformat": "설문조사에는 옵션이 2개 이상 필요합니다."
+    "messageformat": "투표는 최소 2개의 선택지가 필요합니다."
   },
   "icu:PollCreateModal__Error--QuestionTooLong": {
     "messageformat": "질문이 너무 깁니다."
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "이 대화의 모든 메시지가 모든 기기에서 삭제됩니다."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "그룹 나가기"
@@ -1350,7 +1362,7 @@
     "messageformat": "결제"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Poll": {
-    "messageformat": "설문조사"
+    "messageformat": "투표"
   },
   "icu:PinnedMessagesBar__MessagePreview__SymbolLabel--Sticker": {
     "messageformat": "스티커"
@@ -1842,7 +1854,7 @@
     "messageformat": "통화 알림"
   },
   "icu:calling__call-is-full": {
-    "messageformat": "통화 최대 참가자 수 도달"
+    "messageformat": "통화 정원 도달"
   },
   "icu:calling__cant-join": {
     "messageformat": "통화에 참여할 수 없습니다."
@@ -1878,7 +1890,7 @@
     "messageformat": "이 통화에 대한 최대 참가자 수에 도달했습니다. 나중에 다시 시도하세요."
   },
   "icu:calling__has-max-devices--title": {
-    "messageformat": "통화 최대 참가자 수 도달"
+    "messageformat": "통화 정원 도달"
   },
   "icu:CallingLobby__CallLinkNotice": {
     "messageformat": "이 링크로 통화에 참여하는 모든 사람이 나의 이름과 사진을 볼 수 있습니다."
@@ -1896,7 +1908,7 @@
     "messageformat": "시작"
   },
   "icu:CallingLobbyJoinButton--call-full": {
-    "messageformat": "통화 최대 참가자 수 도달"
+    "messageformat": "통화 정원 도달"
   },
   "icu:CallingLobbyJoinButton--ask-to-join": {
     "messageformat": "참여 요청"
@@ -2232,7 +2244,7 @@
     "messageformat": "{sender} 님이 \"{message}\" 메시지에 {emoji} 이모지로 공감했어요"
   },
   "icu:notificationPollVoteMessage": {
-    "messageformat": "{sender} 님이 \"{pollQuestion}\" 설문조사에 투표했습니다."
+    "messageformat": "{sender} 님이 \"{pollQuestion}\" 투표에 참여했습니다."
   },
   "icu:sendFailed": {
     "messageformat": "전송 실패"
@@ -2260,9 +2272,6 @@
   },
   "icu:partiallySent": {
     "messageformat": "부분적으로 전송되었습니다. 자세한 내용을 보려면 클릭하세요."
-  },
-  "icu:partiallyDeleted": {
-    "messageformat": "부분 삭제됨. 클릭해서 다시 시도하세요."
   },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "부분 삭제됨, 클릭하여 자세히 알아보기"
@@ -2466,7 +2475,7 @@
     "messageformat": "다운로드 실패"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "이 그룹의 멤버 라벨은 관리자만 추가할 수 있습니다."
@@ -2667,7 +2676,7 @@
     "messageformat": "스티커 메시지"
   },
   "icu:Poll--preview": {
-    "messageformat": "설문조사: {pollQuestion}"
+    "messageformat": "투표: {pollQuestion}"
   },
   "icu:message--getNotificationText--text-with-emoji": {
     "messageformat": "{emoji} {text}"
@@ -2686,9 +2695,6 @@
   },
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
-  },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "삭제된 메시지입니다."
   },
   "icu:message--deletedByAdmin": {
     "messageformat": "관리자 {admin} 님이 메시지를 삭제했습니다."
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "스티커 팩을 설치할 수 없음"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "사용 가능"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "보관 중인 스티커 팩이 없습니다. 스티커를 추가해 친구들에게 보내보세요."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "설치됨"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "설치된 스티커 없음"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "스티커 추가"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal 아티스트 시리즈"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "이용 가능한 Signal 아티스트 스티커가 없음"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "받은 스티커"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "공유받은 스티커"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "받은 메시지의 스티커가 여기에 표시됩니다"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "누군가로부터 스티커 팩을 받으면 스티커 팩이 여기에 표시됩니다."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "설치"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "설치됨"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "제거"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "원본 메시지가 없을 경우 이 스티커 팩을 다시 설치할 수 없게 됩니다."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "전체"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "내 스티커"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "추가"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "삭제"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "드래그하여 스티커 팩 순서 바꾸기"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal 아티스트 시리즈 스티커 팩"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "받은 스티커 팩"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "설치된 스티커 팩"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "스티커 팩"
@@ -2835,10 +2865,10 @@
     "messageformat": "이모지 없는 스티커"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "{author} 님의 스티커 팩"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "팩 보기"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "이모지"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "스티커 추가"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "답장"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "전송"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "취소"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "스티커"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "취소"
@@ -3591,7 +3633,7 @@
     "messageformat": "Signal이 운영하는 유일한 공식 채널. 최신 소식과 릴리스 노트를 확인하세요."
   },
   "icu:Timeline--signal-official-chat--chip": {
-    "messageformat": "Signal이 운영하는 유일한 공식 채널."
+    "messageformat": "Signal이 운영하는 유일한 공식 채널입니다."
   },
   "icu:ConversationHero--release-notes": {
     "messageformat": "최신 소식과 릴리스 노트를 확인하세요."
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "확장"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "파일 첨부"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "사진 및 동영상"
   },
@@ -4734,10 +4773,10 @@
     "messageformat": "파일"
   },
   "icu:CompositionArea__AttachMenu__Poll": {
-    "messageformat": "설문조사"
+    "messageformat": "투표"
   },
   "icu:CompositionArea--attach-plus": {
-    "messageformat": "첨부 파일 또는 설문조사 추가"
+    "messageformat": "첨부 파일 또는 투표 추가"
   },
   "icu:CompositionArea--sms-only__title": {
     "messageformat": "상대방이 Signal을 사용하지 않습니다."
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "선택한 메시지 전달"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, other {메시지 {count,number}개를 삭제할까요?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, other {메시지 {count,number}개를 삭제할까요?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, other {이 메시지를 누구에게서 삭제하시겠어요?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, other {이 메시지를 어떤 기기에서 삭제하시겠어요?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, other {모든 기기에서 이 메시지를 삭제합니다.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "나에게서 삭제"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "이 기기에서 삭제"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "모두에게서 삭제"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, other {Signal 최신 버전을 사용 중인 그룹 멤버에게 내가 해당 메시지를 삭제했다는 메시지가 표시됩니다.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "모든 기기에서 삭제"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "삭제"
@@ -5266,7 +5293,7 @@
     "messageformat": "업데이트"
   },
   "icu:AddGroupMembersModal--confirm-title--one": {
-    "messageformat": "{person} 님을' {group}'에 추가할까요?"
+    "messageformat": "{person} 님을 ''{group}'에 추가할까요?"
   },
   "icu:AddGroupMembersModal--confirm-title--many": {
     "messageformat": "{count,number}명의 멤버를 {group}에 추가할까요?"
@@ -5455,7 +5482,7 @@
     "messageformat": "다음은 대화창 색상의 미리보기입니다."
   },
   "icu:ChatColorPicker__sampleBubble2": {
-    "messageformat": "말풍선 하나 더!"
+    "messageformat": "다음 말풍선"
   },
   "icu:ChatColorPicker__sampleBubble3": {
     "messageformat": "색상은 나에게만 표시됩니다."
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "키 입력"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "복구 키를 기록해 두세요"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "이 키는 계정과 데이터를 복원하는 데 필요합니다. 안전한 곳에 보관해 두세요. 키를 분실하면 계정을 복원할 수 없습니다. <learnMoreLink>자세히 알아보기.</learnMoreLink>"
+    "messageformat": "내 복구 키"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "이 키는 계정과 데이터를 복원하는 데 필요합니다. 안전한 곳에 보관해 두고 다른 사람과 절대 공유하지 마세요. Signal은 사용자에게 복구 키를 요구하는 메시지를 절대 보내지 않습니다. <learnMoreLink>자세히 알아보기.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "복구 키를 공유하지 마세요"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "확인"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "복구 키 공유하기"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "복구 키 공유하지 않기"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "다른 사람과 복구 키를 공유하지 마세요. 복구 키를 공유하면 다른 사람이 내 계정을 탈취할 수 있습니다. Signal은 사용자에게 복구 키를 요구하는 메시지를 <strong>절대</strong> 보내지 않습니다. Signal을 사칭하는 채팅에 절대 답장하지 마세요. <learnMoreLink>자세히 알아보기.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "복구 키를 확인하세요"
@@ -6521,7 +6533,7 @@
     "messageformat": "시스템 인증에 실패하여 작업을 완료할 수 없습니다. 다시 시도하거나, 모바일 기기에서 Signal 앱을 열고 '백업 설정'으로 이동하여 복구 키를 확인하세요."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "이 작업에 필요한 시스템 인증을 요청하는 중에 오류가 발생했습니다."
   },
   "icu:Preferences__view-key": {
     "messageformat": "키 보기"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "업데이트 다운로드 완료"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "App Store로 이동"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "App Store로 이동"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "휴대전화에서 Signal을 여세요."
   },
@@ -6727,6 +6745,411 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal 데스크톱을 업데이트하지 못했습니다. 하지만 새 버전을 이용할 수 있습니다. {downloadUrl}(으)로 이동하여 새 버전을 수동으로 설치한 다음 지원 팀에 연락하거나 이 문제에 관한 버그를 신고하세요."
   },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal 로고"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "뒤로"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "전화번호"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "계정을 인증하려면 전화번호를 입력하세요."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "통신사 요금이 적용될 수 있습니다."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "{duration} 후에 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "전화번호"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "계속"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "상기 전화번호가 맞나요?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "전화번호 수정"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "네"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "계속하려면 로봇이 아닌지 확인해 주세요"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal 서비스 내 스팸 방지를 위해 인증을 완료해 주세요. 인증을 완료하면 등록을 계속 진행할 수 있습니다."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "인증 다시 시도하기"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "브라우저에서 인증하기"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} 후 인증하기"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "추가 인증 필요"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "등록을 계속 진행하려면 CAPTCHA 인증을 한 번 더 완료해 주세요."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "인증 다시 시도하기"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "나중에 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "지금은 인증을 완료할 수 없습니다."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} 후 다시 시도하세요."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "인증 오류"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "등록을 계속 진행하려면 인증을 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "인증 코드"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "{phoneNumber}번으로 보낸 코드를 입력해 주세요"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "계속"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "코드 다시 보내기"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "{duration} 후 코드 다시 보내기"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "나에게 전화"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "{duration} 후 나에게 전화"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "번호가 잘못되었나요?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "등록에 문제가 있으신가요?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "올바르지 않은 코드입니다"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "입력하신 코드가 올바르지 않습니다. 6자리 코드를 확인하고 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "잘못된 코드입니다."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "입력한 코드가 틀렸습니다. 코드를 다시 보내고 다시 시도하세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "코드 다시 보내기"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "전화번호 수정"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS 전송 실패"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "SMS를 통해 확인 코드를 보낼 수 없습니다. 음성 통화로 대신 받아보세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "음성 통화"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "나중에 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "코드 입력 횟수를 초과했습니다. {duration} 후에 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "시도 횟수를 초과했습니다"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "코드 입력 횟수를 초과했습니다. 코드를 재전송하고 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "코드 다시 보내기"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "전화번호 수정"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "전화 걸기 실패"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "입력하신 전화번호로 전화를 걸 수 없습니다. 전화번호가 정확한지 확인 후 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "코드를 전송할 수 없음"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "입력하신 전화번호로 인증 코드를 보낼 수 없습니다. 입력하신 전화번호를 다시 확인하거나 다른 번호를 입력해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "나중에 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "오류가 발생하여 인증 코드를 보낼 수 없습니다. {duration} 후에 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "프로필을 설정하세요"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "내 프로필은 내가 메시지를 보낸 사람, 내 연락처, 참여 중인 그룹에 노출됩니다."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "더 알아보기"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "사진 추가"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "이름(필수)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "성(선택 사항)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "전화번호로 나를 찾을 수 있는 사람"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "변경"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "계속"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "내 아이콘"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "PIN 입력"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "계정에 설정한 PIN을 입력하세요. 이 코드는 SMS 인증 코드와 다릅니다. <needHelp>도움이 필요하신가요?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "PIN 입력"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "PIN이 일치하지 않습니다"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, other {PIN이 일치하지 않습니다. 입력 가능한 횟수가 {triesRemaining,number}회 남았습니다.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "도움이 필요하신가요?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PIN은 사용자가 만든 4자리 이상의 영숫자 조합 코드입니다. PIN이 기억나지 않는다면 새로 설정할 수 있습니다. 등록 후 계정은 계속 사용할 수 있지만, 프로필 정보와 같은 일부 설정은 복구되지 않습니다. <learnMore>자세히 알아보기</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PIN은 사용자가 만든 4자리 이상의 영숫자 조합 코드입니다. PIN이 기억나지 않는 경우 7일 동안 기다렸다가 계정을 다시 등록해야 합니다. <learnMore>자세히 알아보기</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "건너뛴 후 새 PIN 만들기"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "고객 지원에 문의하기"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "PIN이 일치하지 않습니다"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, other {입력할 수 있는 횟수가 {triesRemaining,number}회 남았습니다. 남은 횟수를 모두 소진하면 새 PIN을 만들 수 있습니다. 계정을 등록하여 계속 사용할 수는 있지만, 프로필 정보 등 저장된 일부 설정은 초기화됩니다. <learnMore>더 알아보기</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, other {입력할 수 있는 횟수가 {triesRemaining,number}회 남았습니다. 남은 횟수를 모두 소진하면 계정이 7일 동안 잠깁니다. 활동이 없는 상태로 7일이 지나면 PIN 없이 다시 등록을 진행할 수 있으나, 기존의 모든 데이터는 삭제됩니다. <learnMore>더 알아보기</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "PIN이 일치하지 않습니다"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "PIN 입력 가능 횟수를 초과했습니다. 새 PIN을 설정하면 계정을 계속 사용할 수 있지만, 개인정보 보호를 위해 프로필 정보와 설정은 복원되지 않습니다."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "새로운 PIN 만들기"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "PIN에 대해 더 알아보기"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "PIN 건너뛰기"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "PIN 입력을 건너뛸까요?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "건너뛴 후 새 PIN 만들기"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "PIN을 생성하세요"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN을 사용하면 계정을 간편하게 복원하고, Signal에 저장된 정보를 안전하게 암호화하여 보호할 수 있습니다. <learnMore>자세히 알아보기</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "PIN을 생성하세요"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN은 최소 4자리입니다"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "계속"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "메뉴 열기"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PIN에 관한 자세한 정보"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "PIN 비활성화"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "경고"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "PIN을 비활성화하면, 다른 iOS 기기에서 데이터를 이전하지 않는 한 Signal 재등록 시 모든 데이터가 삭제됩니다. PIN이 비활성화된 상태에서는 등록 잠금 기능을 켤 수 없습니다."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "PIN 비활성화"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN 정보"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN은 사용자만 액세스할 수 있도록 사용자 정보를 Singal에 암호화하여 저장합니다. 다시 설치하면 프로필, 설정, 연락처가 복원됩니다."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "더 알아보기"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "PIN 확인"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "방금 생성한 PIN을 다시 입력하세요."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "PIN 입력"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "계정 잠김"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "개인정보 보호와 보안을 위해 계정이 잠금 상태로 전환되었습니다. 계정 활동이 없는 상태로 7일이 지나면 PIN 없이 이 전화번호로 다시 등록을 진행할 수 있습니다. 단, 기존의 모든 데이터는 삭제됩니다."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "다른 번호 사용"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "잠긴 계정에 대해 알아보기"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "업데이트 필요"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "등록을 계속하려면 최신 버전 Signal로 업데이트해 주세요."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "업데이트"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "취소"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "연결을 확인해 주세요"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "계속하려면 컴퓨터의 인터넷 연결을 확인한 후 다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "확인"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "등록을 완료할 수 없음"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "오류가 발생하여 등록을 완료할 수 없습니다. 이 문제가 계속되면, 지원팀에 문의해 주세요."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "다시 시도해 주세요."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "지원팀에 문의"
+  },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal을 종료하지 못했습니다.",
     "ignoreUnused": true
@@ -6758,7 +7181,7 @@
     "messageformat": "Signal이 작동 중단 후 다시 실행되었습니다. Signal이 해당 문제를 검토할 수 있도록 작동 중단 보고서를 제출해 주세요."
   },
   "icu:CrashReportDialog__submit": {
-    "messageformat": "보내기"
+    "messageformat": "전송"
   },
   "icu:CrashReportDialog__erase": {
     "messageformat": "보내지 않음"
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "커넥션은 내 이름과 사진을 볼 수 있고, 스토리를 따로 숨기지 않는 한 '내 스토리'의 게시물을 볼 수 있습니다."
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "기기 전체에서 삭제를 동기화합니다."
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "메시지 또는 대화를 삭제할 때 모든 기기에서 해당 내용을 삭제합니다."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "확인"
   },
   "icu:Stories__title": {
     "messageformat": "스토리"
@@ -7533,7 +7947,7 @@
     "messageformat": "메시지 추가"
   },
   "icu:DraftGifMessageSendModal__SendButtonLabel": {
-    "messageformat": "보내기"
+    "messageformat": "전송"
   },
   "icu:EditHistoryMessagesModal__title": {
     "messageformat": "수정 기록"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "개인 정보는 비공개로 유지됩니다."
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>후원금 처리 과정에서 Signal은 어떠한 개인정보도 수집하거나 저장하지 않습니다.</paragraph><paragraph>후원금 결제는 Stripe를 통해 처리되며,Signal은 Stripe에 제공된 정보에 접근하지 않고 이를 저장하거나 보관하지도 않습니다.</paragraph><paragraph>또한 후원 내역을 Signal 계정과 연결할 수 없으며, 실제로도 연결되지 않습니다.</paragraph><paragraph>Signal을 지지해 주셔서 감사합니다!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Signal은 독립적인 비영리단체로, 메시지와 통화의 프라이버시 보호를 핵심 가치로 삼고 있습니다. 광고도, 추적도, 감시도 없습니다. Signal의 사명을 지지하신다면 지금 후원해 주세요."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Signal을 후원해 주셔서 감사합니다. 회원님의 후원은 오픈소스 프라이버시 기술을 통해 표현의 자유를 보호하고, 안전한 글로벌 커뮤니케이션을 제공하려는 Signal의 사명을 실현하는 데 사용됩니다. 미국 거주자의 경우 세금 신고에 사용할 수 있도록 본 영수증을 보관해 주세요. Signal은 미국 내국세법 501c3조에 의거하여 세금 공제를 받을 수 있는 비영리 기관입니다. Signal 연방세 ID는 82-4506840입니다."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "오프라인 상태입니다. 후원을 완료하려면 인터넷에 연결하세요."
@@ -8259,10 +8673,16 @@
     "messageformat": "사소한 변경 사항과 버그 수정 및 성능 개선. Signal을 이용해 주셔서 감사합니다!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "이제 1:1 채팅에서도 투표를 만들어 보세요. 친구의 의견이 궁금할 때도, 살짝 용기가 필요한 질문을 건넬 때도, 투표로 부담 없이 물어볼 수 있어요."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "★ 이제 그룹 관리자는 그룹 설정의 새로운 '그룹 종료' 옵션으로 대화를 마무리할 수 있습니다. 그룹이 종료되면 그룹 멤버가 메시지를 보내거나 전화를 시작할 수 없으며, 초대 기능도 비활성화됩니다."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "통화 내역 자동 삭제 기능 도입: 이 업데이트를 설치한 후에는 자동 삭제 메시지가 설정된 모든 채팅에서 부재중 전화, 발신 및 수신 기록도 자동으로 삭제됩니다."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "이제 설치된 스티커 팩의 순서를 바꿀 수 있습니다. 새로 추가한 스티커 팩이 뒤로 밀리지 않게 원하는 위치로 정리해 보세요."
   }
 }

@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "స్పష్టమైన"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "సమూహానికి జోడించండి"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "తెలియని పరిచయం"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "తొలగించబడిన ఖాతా"
   },
   "icu:unknownContactShort": {
     "messageformat": "తెలియని"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} చదవని సందేశం} other {{count,number} చదవని సందేశాలు}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "మార్క్ చేసినవన్నీ చదవండి"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "చాట్‌ను అన్‌పిన్ చేయండి"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "మీరు 4 చాట్‌ల వరకు మాత్రమే పిన్ చేయగలరు"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {మీరు {maxPinnedConversations,number} చాట్ వరకు మాత్రమే పిన్ చేయవచ్చు} other {మీరు {maxPinnedConversations,number} చాట్‌ల వరకు మాత్రమే పిన్ చేయవచ్చు}}"
   },
   "icu:view": {
     "messageformat": "వీక్షించండి"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "ఈ చాట్‌లోని అన్ని సందేశాలు మీ పరికరాలు అన్నింటి నుండి తొలగించబడతాయి."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "గ్రూప్‌ను వదిలేయండి"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "పాక్షికంగా పంపబడింది, వివరాల కోసం క్లిక్ చేయండి"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "పాక్షికంగా తొలగించబడింది, మళ్ళీ ప్రయత్నించడానికి క్లిక్ చేయండి"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "పాక్షికంగా తొలగించబడింది, వివరాల కోసం క్లిక్ చేయండి"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "డౌన్‌లోడ్ విఫలమైంది"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "ఈ గ్రూప్‌లో సభ్యుని లేబుల్‌లను అడ్మిన్‌లు మాత్రమే జోడించగలరు."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "గిఫ్"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "ఈ సందేశం తొలగించబడింది."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "అడ్మిన్ {admin} ఈ సందేశాన్ని తొలగించారు"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "స్టిక్కర్ ప్యాక్ వ్యవస్థాపించబడలేదు"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "లభ్యం"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "స్టిక్కర్ ప్యాక్‌లు లేవు, మీ స్నేహితులకు పంపడానికి స్టిక్కర్‌లను జోడించండి."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "ఇన్‌స్టాల్ చేయబడింది"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "స్టిక్కర్లు వ్యవస్థాపించబడలేదు"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "స్టిక్కర్లను జోడించండి"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Singal కళాకారుడు సిరీస్"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal ఆర్టిస్ట్ స్టిక్కర్లు అందుబాటులో లేవు"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "మీరు అందుకున్న స్టిక్కర్లు"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "మీతో పంచుకోబడింది"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "ఇన్కమింగ్ సందేశాల నుండి స్టిక్కర్లు ఇక్కడ కనిపిస్తాయి"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "మీకు ఎవరి నుండైనా స్టిక్కర్ అందినప్పుడు, స్టిక్కర్ ప్యాక్ ఇక్కడ కనిపిస్తుంది."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "వ్యవస్థాపన"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "ఇన్‌స్టాల్ చేయబడింది"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "అన్ఇన్స్టాల్"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "మీకు ఇకపై మూల సందేశం లేకపోతే మీరు ఈ స్టిక్కర్ ప్యాక్‌ను తిరిగి ఇన్‌స్టాల్ చేయలేరు."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "అన్నీ"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "నా స్టిక్కర్‌లు"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "జోడించండి"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "తొలగించండి"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "స్టిక్కర్ ప్యాక్ క్రమాన్ని మార్చడానికి లాగండి"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal ఆర్టిస్ట్ సిరీస్ స్టిక్కర్ ప్యాక్‌లు"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "స్టిక్కర్ ప్యాక్‌లు అందాయి"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "స్టిక్కర్ ప్యాక్‌లను ఇన్‌స్టాల్ చేసారు"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "స్టిక్కర్ ప్యాక్"
@@ -2835,10 +2865,10 @@
     "messageformat": "ఎమోజీ లేని స్టిక్కర్"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "{author} ద్వారా స్టిక్కర్ ప్యాక్"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "ప్యాక్‌ను వీక్షించండి"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "ఎమోజి"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "స్టిక్కర్ జోడించండి"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "స్పంధించు"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "పంపండి"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "స్టికర్"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "రద్దు"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "విస్తరించండి"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "ఫైలు జత చేయుము"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "ఫోటోలు & వీడియోలు"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "ఎంచుకున్న సందేశాలను ఫార్వార్డ్ చేయండి"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {సందేశం తొలగించేదా?} other {{count,number} సందేశాలు తొలగించేదా?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {ఎంచుకున్న సందేశాన్ని తొలగించాలా?} other {ఎంచుకున్న {count,number} సందేశాలను తొలగించాలా?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {ఈ సందేశాన్ని మీరు ఎవరి కోసం తొలగించాలని అనుకుంటున్నారు?} other {ఈ సందేశాలను మీరు ఎవరి కోసం తొలగించాలని అనుకుంటున్నారు?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {ఈ సందేశాన్ని మీరు ఏ పరికరాల నుంచి తొలగించాలని అనుకుంటున్నారు?} other {ఈ సందేశాలను మీరు ఏ పరికరాల నుంచి తొలగించాలని అనుకుంటున్నారు?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {ఈ సందేశం మీ పరికరాలన్నింటి నుండి తొలగించబడుతుంది.} other {ఈ సందేశాలు మీ పరికరాలన్నింటి నుండి తొలగించబడతాయి.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "నా కోసం తొలగించండి"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "ఈ పరికరం నుంచి తొలగించండి"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "ప్రతి ఒక్కరి కొరకు తొలగించండి"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Signal యొక్క తాజా వెర్షన్‌లలోని గ్రూప్ సభ్యులు మీరు ఈ సందేశాన్ని తొలగించారని చూస్తారు.} other {Signal యొక్క తాజా వెర్షన్‌లలోని గ్రూప్ సభ్యులు మీరు ఈ సందేశాలను తొలగించారని చూస్తారు.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "అన్ని పరికరాాల నుంచి తొలగించండి"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "తొలగించండి"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "కీ ఎంటర్ చేయండి"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "మీ రికవరీ కీని రికార్డ్ చేయండి"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "మీ ఖాతా మరియు డేటాను తిరిగి పొందడానికి ఈ కీ అవసరం. ఈ కీని ఎక్కడైనా సురక్షితంగా నిల్వ చేయండి. ఒకవేళ మీరు దీన్ని పోగొట్టుకుంటే, మీరు మీ ఖాతాను తిరిగి పొందలేరు. <learnMoreLink>మరింత తెలుసుకోండి.</learnMoreLink>"
+    "messageformat": "మీ రికవరీ కీ"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "మీ ఖాతా మరియు డేటాను తిరిగి పొందడానికి ఈ కీ అవసరం. దానిని సురక్షితమైన చోట భద్రపరచండి మరియు దానిని ఎవరితోనూ పంచుకోవద్దు. మీ రికవరీ కీ కోసం Signal మీకు ఎప్పటికీ సందేశం పంపదు. <learnMoreLink>మరింత తెలుసుకోండి.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "రికవరీ కీని పంచుకోవద్దు"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "అర్థమైంది"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "'కీ'ని పంచుకోండి"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "'కీ'ని పంచుకోవద్దు"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "మీ రికవరీ కీని ఎవరితోనూ పంచుకోవద్దు. ఇది వారిని మీ ఖాతాను స్వాధీనం చేసుకునేందుకు అవకాశాన్ని ఇస్తుంది. మీ రికవరీ కీ కోసం <strong>Signal మీకు ఎప్పటికీ సందేశం పంపదు</strong>. Signal అని నటిస్తూ చేసే చాట్‌కు ఎప్పుడూ స్పందించవద్దు. <learnMoreLink>మరింత తెలుసుకోండి.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "మీ రికవరీ కీని నిర్ధారించండి"
@@ -6521,7 +6533,7 @@
     "messageformat": "సిస్టమ్ ప్రమాణీకరణ విఫలమైనందున ఈ చర్యను పూర్తి చేయలేకపోయింది. దయచేసి మళ్ళీ ప్రయత్నించండి లేదా మీ మొబైల్ పరికరంలో Signal యాప్‌ను తెరిచి, మీ రికవరీ కీని వీక్షించడానికి బ్యాకప్ సెట్టింగ్‌లకు వెళ్లండి."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "ఈ చర్య కోసం సిస్టమ్ ప్రామాణీకరణను అభ్యర్థిస్తున్నప్పుడు ఒక పొరపాటు సంభవించింది."
   },
   "icu:Preferences__view-key": {
     "messageformat": "కీని వీక్షించండి"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "అప్‌డేట్ డౌన్‌లోడ్ చేయబడింది"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "App Store కు వెళ్లడానికి క్లిక్ చేయండి"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "App Store కు వెళ్లడానికి క్లిక్ చేయండి"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "మీ ఫోన్‌పై Signal ని ఓపెన్ చేయండి"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal డెస్క్‌టాప్ అప్‌డేట్ చేయడంలో విఫలమైంది, కానీ కొత్త వెర్షన్ అందుబాటులో ఉంది. {downloadUrl} కు వెళ్ళి కొత్త వెర్షన్ మాన్యువల్‌గా ఇన్‌స్టాల్‌ చేసుకోండి, అప్పుడు ఈ సమస్య గురించి మద్దతును సంప్రదించండి లేదా బగ్ ఫైల్ చేయండి."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal లోగో"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "తిరిగి"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "ఫోన్ నంబర్"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "మీ ఖాతాను ధృవీకరించడానికి మీ ఫోన్ నంబర్‌ను ఎంటర్ చేయండి."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "క్యారియర్ రేట్లు వర్తించవచ్చు."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "దయచేసి {duration} లో మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "ఫోన్ నంబర్"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "కొనసాగించండి"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "పైన ఉన్న మీ చరవాణి నంబర్ సరైనదేనా?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "సంఖ్య మార్చు"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "అవును"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "కొనసాగడానికి మీరు మనిషేనని ధృవీకరించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal పై స్పామ్‌ను నిరోధించడంలో సహాయపడటానికి, దయచేసి ధృవీకరణను పూర్తి చేయండి. ధృవీకరించిన తర్వాత, మీరు నమోదు ప్రక్రియను కొనసాగించవచ్చు."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "ధృవీకరణను మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "బ్రౌజర్‌లో ధృవీకరించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} లో ధృవీకరించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "తదుపరి ధృవీకరణ అవసరం"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "నమోదును కొనసాగించడానికి దయచేసి మరొక క్యాప్చాను పూర్తి చేయండి."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "ధృవీకరణను మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "తరువాత మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "ప్రస్తుతం ధృవీకరణను పూర్తి చేయలేము."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} లో మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "ధృవీకరణ పొరపాటు"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "నమోదు ప్రక్రియను కొనసాగించడానికి మళ్ళీ ధృవీకరించడానికి ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "ధృవీకరణ కోడ్"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "మేము పంపిన కోడ్‌ను నమోదు చేయండి {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "కొనసాగించండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "కోడ్ మళ్ళీ పంపండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "{duration}లో కోడ్‌ను మళ్ళీ పంపండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "నాకు కాల్ చేయండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "{duration}లో నాకు కాల్ చేయండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "తప్పు సంఖ్యా?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "నమోదు చేసుకోవడంలో సమస్య ఉన్నదా?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "తప్పు కోడ్"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "మీరు నమోదు చేసిన కోడ్ తప్పు. దయచేసి 6 అంకెల కోడ్‌ను సరిచూసుకుని, మళ్ళీ ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "చెల్లని కోడ్"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "మీరు ఎంటర్ చేసిన కోడ్ చెల్లుబాటు కాదు. దయచేసి కోడ్‌ను మళ్ళీ పంపి, మరోసారి ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "కోడ్ మళ్ళీ పంపండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "సంఖ్య మార్చు"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS పంపలేకపోతున్నాము"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "SMS ద్వారా ధృవీకరణ కోడ్‌ను మేము పంపలేకపోయాము. బదులుగా స్వర కాల్ ద్వారా మీ కోడ్‌ను అందుకోవడానికి ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "స్వర కాల్"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "తరువాత మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "కోడ్‌ను ఎంటర్ చేయడానికి మీరు చాలాసార్లు ప్రయత్నించారు. {duration} లో మళ్ళీ ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "మితిమీరిన ప్రయత్నాలు"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "కోడ్‌ను ఎంటర్ చేయడానికి మీరు చాలాసార్లు ప్రయత్నించారు. దయచేసి కోడ్‌ను మళ్ళీ పంపి, మరోసారి ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "కోడ్ మళ్ళీ పంపండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "సంఖ్య మార్చు"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "కాల్ చేయలేకపోతున్నాను"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "మీరు ఎంటర్ చేసిన ఫోన్ నంబర్‌కు మేము కాల్ చేయలేకపోయాము. ఫోన్ నంబర్ సరైనదేనని నిర్ధారించుకుని, మళ్ళీ ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "కోడ్‌ను పంపలేము"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "మీరు ఎంటర్ చేసిన ఫోన్ నంబర్‌కు ధృవీకరణ కోడ్‌ను పంపడం సాధ్యం కాదు. మీరు ఎంటర్ చేసిన నంబర్ సరైనదేనని నిర్ధారించుకోండి లేదా వేరొక నంబర్‌ను ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "తరువాత మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "ఒక పొరపాటు సంభవించింది మరియు ధృవీకరణ కోడ్‌ను పంపలేకపోయాము. {duration} లో మళ్ళీ ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "మీ వ్యక్తిత్వవర్ణనను సెటప్ చేయండి"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "ప్రొఫైల్స్ మీరు సందేశం పంపే వ్యక్తులు, పరిచయాలు, మరియు గ్రూప్‌లకు మాత్రమే కనిపిస్తాయి."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "మరింత నేర్చుకోండి"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "ఫోటో జోడించండి"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "మొదటి పేరు (అవసరం)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "చివరి పేరు (ఐచ్ఛికం)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "ఫోన్ నంబర్ ద్వారా నన్ను ఎవరు కనుగొనగలరు"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "మార్చండి"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "పూర్తయింది"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "కొనసాగించండి"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "మీ అవతార్"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "మీ పిన్ను నమోదు చేయండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "మీ ఖాతా కొరకు మీరు సృష్టించిన PIN ను ఎంటర్ చేయండి. ఇది మీ SMS ధృవీకరణ కోడ్ కంటే భిన్నమైనది. <needHelp>సహాయం అవసరమా?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "మీ పిన్ను నమోదు చేయండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "తప్పయిన పిన్"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {తప్పు పిన్. {triesRemaining,number} ప్రయత్నం మిగిలి ఉంది.} other {తప్పు పిన్. {triesRemaining,number} ప్రయత్నాలు మిగిలి ఉన్నాయి.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "సాయం అవసరమా?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "మీ PIN అనేది మీరు సృష్టించిన 4+ అంకెల కోడ్, ఇది సంఖ్య లేదా ఆల్ఫాన్యూమరిక్‌గా ఉండవచ్చు. ఒకవేళ మీ PIN ను మీరు గుర్తు పెట్టుకోలేకపోతే, ఒక కొత్త దానిని మీరు సృష్టించవచ్చు. మీరు మీ ఖాతాను నమోదు చేసుకుని ఉపయోగించవచ్చు, కానీ మీ ప్రొఫైల్ సమాచారం వంటి కొన్ని సేవ్ చేసిన సెట్టింగ్‌లను మీరు కోల్పోతారు. <learnMore>మరింత తెలుసుకోండి</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "మీ PIN అనేది మీరు సృష్టించిన 4+ అంకెల కోడ్, ఇది సంఖ్య లేదా ఆల్ఫాన్యూమరిక్‌గా ఉండవచ్చు. ఒకవేళ మీ PIN ను మీరు గుర్తు పెట్టుకోలేకపోతే, మీ ఖాతాను తిరిగి నమోదు చేసుకోవడానికి మీరు 7 రోజులు వేచి ఉండాల్సి ఉంటుంది. <learnMore>మరింత తెలుసుకోండి</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "దాటవేసి కొత్త PIN ను సృష్టించండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "మద్దతును సంప్రదించండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "తప్పయిన పిన్"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {మీకు {triesRemaining,number} ప్రయత్నం మిగిలి ఉంది. ఒకవేళ మీకు ప్రయత్నాలు పూర్తయితే, మీరు క్రొత్త పిన్ సృష్టించుకోవచ్చు. మీరు మీ ఖాతాను నమోదు చేసుకుని ఉపయోగించుకోవచ్చు, కానీ మీ ప్రొఫైల్ సమాచారం వంటి సేవ్ చేసిన కొన్ని సెట్టింగ్‌లను కోల్పోతారు. <learnMore>మరింత తెలుసుకోండి</learnMore>.} other {మీకు {triesRemaining,number} ప్రయత్నాలు మిగిలివున్నాయి. ఒకవేళ మీకు ప్రయత్నాలు పూర్తయితే, క్రొత్త పిన్ సృష్టించుకోవచ్చు. మీరు మీ ఖాతాను నమోదు చేసుకుని ఉపయోగించుకోవచ్చు, కానీ మీ ప్రొఫైల్ సమాచారం వంటి సేవ్ చేసిన కొన్ని సెట్టింగ్‌లను కోల్పోతారు. <learnMore>మరింత తెలుసుకోండి</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {మీకు ఇంకా {triesRemaining,number} ప్రయత్నం మిగిలి ఉంది. ఒకవేళ మీకు ప్రయత్నాలు పూర్తయితే, మీ ఖాతా 7 రోజుల పాటు లాక్ చేయబడుతుంది. 7 రోజుల నిష్క్రియ సమయం తర్వాత, మీరు మీ PIN లేకుండానే తిరిగి నమోదు చేసుకోవచ్చు. మొత్తం కంటెంట్ తొలగించబడుతుంది. <learnMore>మరింత తెలుసుకోండి</learnMore>.} other {మీకు ఇంకా {triesRemaining,number} ప్రయత్నాలు మిగిలి ఉన్నాయి. ఒకవేళ మీకు ప్రయత్నాలు పూర్తయితే, మీ ఖాతా 7 రోజుల పాటు లాక్ చేయబడుతుంది. 7 రోజుల నిష్క్రియ సమయం తర్వాత, మీరు మీ PIN లేకుండానే తిరిగి నమోదు చేసుకోవచ్చు. మొత్తం కంటెంట్ తొలగించబడుతుంది. <learnMore>మరింత తెలుసుకోండి</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "తప్పయిన పిన్"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "మీరు PIN అంచనాలను పూర్తి చేసారుు, కానీ క్రొత్త పిన్‌ను సృష్టించడం ద్వారా మీరు ఇప్పటికీ మీ Signal ఖాతాను యాక్సెస్ చేయవచ్చు. మీ గోప్యత మరియు భద్రత కోసం ఎటువంటి సేవ్ చేయబడిన ప్రొఫైల్ సమాచారం లేదా సెట్టింగులు లేకుండా మీ ఖాతా పునరుద్ధరించబడుతుంది."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "క్రొత్త పిన్ సృష్టించండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "పిన్‌ల గురించి మరింత తెలుసుకోండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "PIN ను దాటవేయండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "పిన్ నమోదుని దాటవేయమంటారా?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "దాటవేసి కొత్త PIN ను సృష్టించండి"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "మీ పిన్ను సృష్టించండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "మీ ఖాతాను పునరుద్ధరించడానికి మరియు మీ సమాచారాన్ని Signal వద్ద ఎన్‌క్రిప్ట్ చేసి ఉంచడానికి PIN లు మీకు సహాయపడగలవు. <learnMore>మరింత తెలుసుకోండి</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "మీ పిన్ను సృష్టించండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN కనీసం 4 అక్షరాలు ఉండాలి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "కొనసాగించండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "మెనూను తెరవండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PIN ల గురించి మరింత సమాచారం"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "పిన్‌ను ఆపివేయి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "హెచ్చరిక"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "ఒకవేళ మీరు PIN ని నిలిపివేస్తే, మరొక iOS పరికరం నుండి డేటాను బదిలీ చేయనంత వరకు, Signal లో మళ్ళీ నమోదు అయినప్పుడు మీరు మొత్తం డేటాను కోల్పోతారు. PIN నిలిపివేయబడినప్పుడు మీరు నమోదు లాక్‌ని ఆన్ చేయలేరు."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "పిన్‌ను ఆపివేయి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN ల గురించి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PINలు మీ సమాచారాన్ని సిగ్నల్‌లో గుప్తీకరించి నిల్వ చేస్తాయి, తద్వారా మీరు మాత్రమే దాన్ని యాక్సెస్ చేయగలరు. మీరు తిరిగి ఇన్‌స్టాల్ చేసినప్పుడు మీ ప్రొఫైల్, సెట్టింగ్‌లు మరియు పరిచయాలు పునరుద్ధరించబడతాయి."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "మరింత నేర్చుకోండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "మీ PIN ను నిర్ధారించండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "మీరు ఇప్పుడే సృష్టించిన PIN ను తిరిగి నమోదు చేయండి"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "మీ పిన్ను నమోదు చేయండి"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "ఖాతా లాక్ చేయబడింది"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "మీ గోప్యత మరియు భద్రతను రక్షించడానికి మీ ఖాతా లాక్ చేయబడింది. మీ ఖాతాలో 7 రోజుల పాటు ఎటువంటి కార్యకలాపాలు లేనట్లయితే, మీ PIN అవసరం లేకుండానే ఈ ఫోన్ నంబర్‌ను తిరిగి నమోదు చేసుకోవచ్చు. సమాచారం అంతా తొలగించబడుతుంది."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "వేరే నంబర్‌ను ఉపయోగించండి"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "లాక్ చేయబడిన ఖాతాల గురించి తెలుసుకోండి"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "అప్‌డేట్ అవసరం"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "నమోదు ప్రక్రియను కొనసాగించడానికి, దయచేసి Signal యొక్క తాజా వెర్షన్‌కు అప్‌డేట్ చేయండి."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "నవీకరణ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "రద్దు చేయండి"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "మీ కనెక్షన్‌ను తనిఖీ చేయండి"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "కొనసాగించడానికి, మీ కంప్యూటర్ ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేసి, మళ్ళీ ప్రయత్నించండి."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "అలాగే"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "నమోదును పూర్తి చేయలేకపోతున్నాను"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "ఒక పొరపాటు సంభవించింది మరియు నమోదును పూర్తి చేయలేము. ఒకవేళ ఈ సమస్య కొనసాగితే, దయచేసి మద్దతును సంప్రదించండి."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "మళ్ళీ ప్రయత్నించండి"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "మద్దతును సంప్రదించండి"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal ను క్లోజ్ చేయలేరు.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "మీ కనెక్షన్స్ మీ పేరు మరియు ఫోటోను చూడగలరు, మరియు దాన్ని వారి నుంచి మీరు దాచిపెడితే తప్ప, ‘‘నా కథ’’ కు పోస్ట్‌లను చూడగలరు"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "మీ పరికరాలు అన్నింటిలో తొలగించడం సింక్ చేయబడింది"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "మీరు సందేశాలు లేదా చాట్‌లు తొలగించినప్పుడు, అవి మీ అన్ని పరికరాలలో తొలగించబడతాయి."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "అర్థమైంది"
   },
   "icu:Stories__title": {
     "messageformat": "కథలు"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "మీ సమాచారం రహస్యమైనది"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>మీరు విరాళం ఇచ్చినప్పుడు Signal మీ వ్యక్తిగత సమాచారంలో దేనినీ సేకరించదు లేదా నిల్వ చేయదు.</paragraph><paragraph>మీ విరాళాలను అందుకోవడానికి మేము Stripe ను మా చెల్లింపు ప్రాసెసర్‌గా ఉపయోగిస్తాము. మీరు వారికి అందించే ఏ సమాచారాన్ని మేము యాక్సెస్ చేయము, నిల్వ చేయము లేదా సేవ్ చేయము.</paragraph><paragraph>Signal మీ విరాళాన్ని మీ Signal ఖాతాకు కనెక్ట్ చేయదు మరియు చేయలేదు.</paragraph><paragraph>మీ మద్దతుకు ధన్యవాదాలు!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "ఒక స్వతంత్ర లాభాపేక్షలేని సంస్థగా, Signal ప్రైవేట్ సందేశాలు పంపడం మరియు కాల్స్‌కు కట్టుబడి ఉంది. ప్రకటనలు లేవు, ట్రాకర్‌లు లేవు, నిఘా లేదు. Signal కు మద్దతు ఇవ్వడానికి ఈరోజే విరాళం ఇవ్వండి."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Signal కు మద్దతు ఇచ్చినందుకు ధన్యవాదాలు. ఓపెన్ సోర్స్ గోప్యతా సాంకేతికత ద్వారా ప్రపంచవ్యాప్తంగా లక్షలాది మందికి స్వేచ్ఛా వ్యక్తీకరణను రక్షించడం మరియు సురక్షితమైన భౌగోళిక కమ్యూనికేషన్‌ను ప్రారంభించడం అనే లక్ష్యాన్ని ముందుకు తీసుకెళ్ళడంలో మీ సహకారం సహాయపడుతుంది. ఒకవేళ మీరు యునైటెడ్ స్టేట్స్ పౌరులు అయితే, మీ పన్ను రికార్డ్‌ల కోసం దయచేసి ఈ రసీదును మీ దగ్గర ఉంచుకోండి. Signal టెక్నాలజీ ఫౌండేషన్ అనేది యునైటెడ్ స్టేట్స్‌లోని అంతర్గత రెవెన్యూ కోడ్ యొక్క సెక్షన్ 501c3 కింద పన్ను మినహాయింపు పొందిన లాభాపేక్షలేని సంస్థ. మా ఫెడరల్ పన్ను ID 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. విరాళాన్ని పూర్తి చేయడానికి దయచేసి ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి."
@@ -8259,10 +8673,16 @@
     "messageformat": "చిన్న ట్వీక్‌లు, బగ్ ఫిక్స్‌లు, మరియు పనితీరు మెరుగుదలలు. Signal ఉపయోగించినందుకు మీకు ధన్యవాదాలు!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "ఇప్పుడు వ్యక్తిగత చాట్‌లలో కూడా పోల్‌లను సృష్టించవచ్చు. ఏది ఎంచుకోవాలో తేల్చుకోలేని మీ స్నేహితుడికి మీరు ఎంపిక చేసిన కొన్ని ఎంపికల జాబితాను అందించండి లేదా మీకు నచ్చిన వ్యక్తికి గమనిక పంపే పాత అనుభూతిని తిరిగి పొందడానికి “నీకు నేను ఇష్టమా? అవును/కాదు/కావచ్చు” అనే పోల్‌ను సృష్టించండి."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "గ్రూప్ సెట్టింగ్స్‌లోని కొత్త \"ఎండ్ గ్రూప్\" ఆప్షన్‌తో గ్రూప్ అడ్మిన్‌లు ఇప్పుడు చాట్‌లను ముగించవచ్చు. గ్రూప్‌ను ముగించడం వల్ల సభ్యులు సందేశాలు పంపలేరు లేదా కాల్స్ చేయలేరు, ఆహ్వానాలు కూడా నిలిపివేయబడతాయి. కొత్త సీవింగ్ మీటప్ గ్రూప్‌ను ప్రారంభించే ముందు, పాత గ్రూప్‌ను ముగించడం ద్వారా అందరూ సరైన క్రమంలోనే ఉండేలా చూసుకోవచ్చు."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "★ అదృశ్యమయ్యే కాల్ ఈవెంట్‌లను పరిచయం చేస్తున్నాము: ఈ అప్‌డేట్‌ను ఇన్‌స్టాల్ చేసిన తర్వాత సంభవించే మిస్డ్, అవుట్‌గోయింగ్, అందుకోబడిన కాల్స్, అదృశ్యమయ్యే సందేశములు ప్రారంభించబడిన ఏ చాట్‌లోనైనా ఇప్పుడు ఆటోమేటిక్‌గా అదృశ్యమవుతాయి.\n"
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "ఇప్పుడు మీరు ఇన్‌స్టాల్ చేసిన స్టిక్కర్ ప్యాక్‌ల క్రమాన్ని మార్చుకోవచ్చు, తద్వారా మీకు కొత్తగా నచ్చినవి వరుసలో చివరన ఉండిపోకుండా చూసుకోవచ్చు."
   }
 }

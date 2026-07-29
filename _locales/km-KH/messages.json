@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "សម្អាត"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "ដាក់បញ្ចូលទៅក្រុមមួយ"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "បញ្ជីទំនាក់ទំនងដែលមិនស្គាល់"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "បានលុបគណនី"
   },
   "icu:unknownContactShort": {
     "messageformat": "មិនស្គាល់"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, other {{count,number} សារមិនទាន់អាន}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "សម្គាល់ថាបានអានទាំងអស់"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "ដោះខ្ទាស់ការជជែក"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "អ្នកអាចខ្ទាស់ការជជែកបានរហូតដល់ 4 ប៉ុណ្ណោះ"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, other {អ្នកអាចខ្ទាស់ការជជែកបានរហូតដល់ {maxPinnedConversations,number} ប៉ុណ្ណោះ}}"
   },
   "icu:view": {
     "messageformat": "មើល"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "សារទាំងអស់នៅក្នុងការជជែកនេះនឹងត្រូវបានលុបចេញពីឧបករណ៍ទាំងអស់របស់អ្នក។"
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "ចាកចេញពីក្រុម"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "បានផ្ញើផ្នែកខ្លះ សូមចុចមើលព័ត៌មានលម្អិត"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "បានលុបខ្លះ សូមចុចព្យាយាមម្តងទៀត"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "បានលុបខ្លះ ចុចមើលព័ត៌មានលម្អិត"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "ការទាញយកមិនបានជោគជ័យទេ"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "មានតែអ្នកគ្រប់គ្រងទេដែលអាចបញ្ចូលស្លាកសមាជិកនៅក្នុងក្រុមនេះបាន។"
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "សារនេះត្រូវបានលុប។"
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "អ្នកគ្រប់គ្រង {admin} បានលុបសារនេះ"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "កញ្ចប់ស្ទីកគ័រមិនអាចដំឡើងបាន"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "មាន"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "មិនមានកញ្ចប់ស្ទីកគ័រទេ សូមបញ្ចូលស្ទីកគ័រដើម្បីផ្ញើទៅមិត្តភក្តិរបស់អ្នក។"
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "បានដំឡើង"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "ពុំមានស្ទីកគ័រដំឡើងទេ"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "បញ្ចូលស្ទីកគ័រ"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "សេ៊រីសិល្បករ Signal"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "ពុំមានស្ទីកគ័រសិល្បករ Signal ទេ"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "ស្ទីកគ័រដែលអ្នកបានទទួល"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "បានចែករំលែកជាមួយអ្នក"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "ស្ទីកគ័រពីសារដែលចូលមកនឹងបង្ហាញទីនេះ"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "នៅពេលអ្នកទទួលបានស្ទីកគ័រពីនរណាម្នាក់ កញ្ចប់ស្ទីកគ័រនឹងបង្ហាញនៅទីនេះ។"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "ដំឡើង"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "បានដំឡើង"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "លុបចេញ"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "អ្នកប្រហែលមិនអាចដំឡើងកញ្ចប់ស្ទីកគ័រនេះឡើងវិញ ប្រសិនបើអ្នកមិនមានសារដើម។"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "ទាំងអស់"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "ស្ទីកគ័ររបស់ខ្ញុំ"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "បញ្ចូល"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "ដកចេញ"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "អូសដើម្បីតម្រៀបកញ្ចប់ស្ទីកគ័រឡើងវិញ"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "កញ្ចប់ស្ទីកគ័រស៊េរីសិល្បករ Signal"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "បានទទួលកញ្ចប់ស្ទីកគ័រ"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "បានដំឡើងកញ្ចប់ស្ទីកគ័រ"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "កញ្ចប់ស្ទីកគ័រ"
@@ -2835,10 +2865,10 @@
     "messageformat": "ស្ទីកគ័រដែលគ្មានរូបអារម្មណ៍"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "កញ្ចប់ស្ទីកគ័រដោយ {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "មើលកញ្ចប់"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "រូបអារម្មណ៍"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "ដាក់ស្ទីកគ័រមួយ"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "ឆ្លើយតប"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "ផ្ញើ"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "ស្ទីកគ័រ"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "បោះបង់"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "ពង្រីក"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "ភ្ជាប់ឯកសារ"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "រូបថត និងវីដេអូ"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "បញ្ជូនបន្តសារដែលបានជ្រើសរើស"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, other {លុប {count,number} សារឬ?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, other {លុប {count,number} សារដែលបានជ្រើសរើស?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, other {តើអ្នកចង់លុបសារទាំងនេះសម្រាប់នរណាគេ?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, other {តើអ្នកចង់លុបសារទាំងនេះចេញពីឧបករណ៍ណាខ្លះ?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, other {សារទាំងនេះនឹងត្រូវបានលុបចេញពីឧបករណ៍ទាំងអស់របស់អ្នក។}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "លុបសម្រាប់ខ្ញុំ"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "លុបចេញពីឧបករណ៍នេះ"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "លុបសម្រាប់អ្នករាល់គ្នា"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, other {សមាជិកក្រុមដែលប្រើប្រាស់ Signal កំណែចុងក្រោយបំផុតនឹងឃើញថាអ្នកបានលុបសារទាំងនេះ។}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "លុបចេញពីឧបករណ៍ទាំងអស់"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "លុប"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "បញ្ចូលសោ"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "កត់ត្រាសោស្តាររបស់អ្នក"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "តម្រូវឱ្យមានសោនេះដើម្បីស្តារគណនី និងទិន្នន័យរបស់អ្នក។ ទុកសោនេះនៅកន្លែងដែលមានសុវត្ថិភាព។ ប្រសិនបើអ្នកបាត់វា អ្នកនឹងមិនអាចស្តារគណនីរបស់អ្នកមកវិញបានទេ។ <learnMoreLink>ស្វែងយល់បន្ថែម។</learnMoreLink>"
+    "messageformat": "សោស្តាររបស់អ្នក"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "តម្រូវឱ្យមានសោនេះដើម្បីស្តារគណនី និងទិន្នន័យរបស់អ្នក។ រក្សាទុកវានៅកន្លែងដែលមានសុវត្ថិភាព ហើយកុំចែករំលែកវាជាមួយនរណាឡើយ។ Signal នឹងមិនផ្ញើសារមកអ្នកដើម្បីសួររកសោស្តាររបស់អ្នកជាដាច់ខាត។ <learnMoreLink>ស្វែងយល់បន្ថែម។</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "កុំចែករំលែកសោស្តារ"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "យល់ហើយ"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "ចែករំលែកសោស្តារ"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "កុំចែករំលែកសោស្តារ"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "កុំចែករំលែកសោស្តាររបស់អ្នកជាមួយនរណាម្នាក់។ ព្រោះវានឹងអាចឱ្យពួកគេគ្រប់គ្រងគណនីរបស់អ្នកបាន។ <strong>Signal នឹងមិនផ្ញើសារមកអ្នក</strong>ដើម្បីសួររកសោស្តាររបស់អ្នកជាដាច់ខាត។ កុំឆ្លើយតបទៅនឹងការជជែកដែលតាំងខ្លួនជា Signal។ <learnMoreLink>ស្វែងយល់បន្ថែម។</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "បញ្ជាក់សោស្តាររបស់អ្នក"
@@ -6521,7 +6533,7 @@
     "messageformat": "សកម្មភាពនេះមិនអាចបញ្ចប់បានទេ ពីព្រោះការផ្ទៀងផ្ទាត់ប្រព័ន្ធមិនបានជោគជ័យ។ សូមព្យាយាមម្តងទៀត ឬបើកកម្មវិធី Signal នៅលើឧបករណ៍ចល័តរបស់អ្នក ហើយចូលទៅកាន់ការកំណត់ការបម្រុងទុក ដើម្បីមើលសោស្តាររបស់អ្នក។"
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "មានបញ្ហាកើតឡើង ខណៈពេលស្នើសុំការផ្ទៀងផ្ទាត់ប្រព័ន្ធសម្រាប់សកម្មភាពនេះ។"
   },
   "icu:Preferences__view-key": {
     "messageformat": "មើលសោ"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "កំណែថ្មីត្រូវបានទាញយក"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "ចុចដើម្បីចូលទៅកាន់ App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "ចុចដើម្បីចូលទៅកាន់ App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "បើក Signal នៅលើទូរសព្ទរបស់អ្នក"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop មិនអាចដំឡើងកំណែបានទេ ប៉ុន្តែមានកំណែថ្មីមួយដែលអាចប្រើបាន។ សូមចូលទៅកាន់ {downloadUrl} ហើយដំឡើងកំណែថ្មីនោះដោយផ្ទាល់ បន្ទាប់មកទាក់ទងផ្នែកជំនួយ ឬរាយការណ៍អំពីបញ្ហានេះ។"
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "និមិត្តសញ្ញា Signal"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "ត្រឡប់ក្រោយ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "លេខទូរសព្ទ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "បញ្ចូលលេខទូរសព្ទរបស់អ្នកដើម្បីផ្ទៀងផ្ទាត់គណនីអ្នក។"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "អាចនឹងមានការគិតថ្លៃពីក្រុមហ៊ុនសេវាទូរសព្ទ។"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "សូមព្យាយាមម្តងទៀតក្នុងពេល {duration} ទៀត។"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "លេខទូរសព្ទ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "បន្ត"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "តើលេខទូរសព្ទរបស់អ្នកខាងលើត្រឹមត្រូវទេ?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "កែលេខ"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "បាទ/ចាស"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "សូមផ្ទៀងផ្ទាត់ថាអ្នកជាមនុស្ស ដើម្បីបន្ត"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "ដើម្បីជួយបង្ការកុំឱ្យមានសារឥតបានការនៅលើ Signal សូមបញ្ចប់ការផ្ទៀងផ្ទាត់។ បន្ទាប់ពីផ្ទៀងផ្ទាត់រួច អ្នកអាចបន្តការចុះឈ្មោះបាន។"
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "ព្យាយាមផ្ទៀងផ្ទាត់ម្តងទៀត"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "ផ្ទៀងផ្ទាត់នៅក្នុងកម្មវិធីរុករក"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "ផ្ទៀងផ្ទាត់ក្នុងពេល {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "ទាមទារការផ្ទៀងផ្ទាត់បន្ថែម"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "សូមបំពេញ captcha មួយទៀតដើម្បីបន្តការចុះឈ្មោះ។"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "ព្យាយាមផ្ទៀងផ្ទាត់ម្តងទៀត"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "ព្យាយាមម្តងទៀតនៅពេលក្រោយ"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "មិនអាចបញ្ចប់ការផ្ទៀងផ្ទាត់នៅពេលនេះបានទេ។"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "ព្យាយាមម្តងទៀតក្នុងពេល {duration} ទៀត។"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "បញ្ហាក្នុងការផ្ទៀងផ្ទាត់"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "សាកល្បងផ្ទៀងផ្ទាត់ម្តងទៀតដើម្បីបន្តការចុះឈ្មោះ។"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "ព្យាយាមម្តងទៀត"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "លេខកូដផ្ទៀងផ្ទាត់"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "បញ្ចូលលេខកូដដែលយើងបានផ្ញើទៅ {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "បន្ត"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "ផ្ញើលេខកូដឡើងវិញ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "ផ្ញើលេខកូដឡើងវិញក្នុងពេល {duration} ទៀត"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "ហៅទូរសព្ទមកខ្ញុំ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "ហៅទូរសព្ទមកខ្ញុំក្នុងរយៈពេល {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "ខុសលេខ?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "មានបញ្ហាក្នុងការចុះឈ្មោះឬ?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "លេខកូដមិនត្រឹមត្រូវ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "លេខកូដដែលអ្នកបានបញ្ចូលមិនត្រឹមត្រូវទេ។ សូមពិនិត្យមើលលេខកូដ 6 ខ្ទង់ ហើយព្យាយាមម្តងទៀត។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "លេខកូដមិនត្រឹមត្រូវ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "លេខកូដដែលអ្នកបានបញ្ចូលមិនត្រឹមត្រូវទេ។ សូមផ្ញើលេខកូដឡើងវិញ ហើយព្យាយាមម្តងទៀត។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "ផ្ញើលេខកូដឡើងវិញ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "កែលេខ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "មិនអាចផ្ញើសារជាអក្សរបានទេ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "យើងមិនអាចផ្ញើលេខកូដផ្ទៀងផ្ទាត់តាមរយៈសារជាអក្សរទេ។ សាកល្បងទទួលលេខកូដរបស់អ្នកតាមរយៈការហៅជាសំឡេងជំនួសវិញ។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "ការហៅជាសំឡេង"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "ព្យាយាមម្តងទៀតនៅពេលក្រោយ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "អ្នកបានព្យាយាមបញ្ចូលលេខកូដច្រើនដងពេកហើយ។ ព្យាយាមម្តងទៀតក្នុងពេល {duration} ទៀត។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "ព្យាយាមច្រើនដងពេក"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "អ្នកបានព្យាយាមបញ្ចូលលេខកូដច្រើនដងពេកហើយ។ សូមផ្ញើលេខកូដឡើងវិញ ហើយព្យាយាមម្តងទៀត។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "ផ្ញើលេខកូដឡើងវិញ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "កែលេខ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "មិនអាចហៅទូរសព្ទបានទេ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "យើងមិនអាចហៅទូរសព្ទទៅលេខដែលអ្នកបានបញ្ចូលទេ។ ត្រូវប្រាកដថាលេខទូរសព្ទនោះត្រឹមត្រូវ រួចព្យាយាមម្តងទៀត។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "មិនអាចផ្ញើលេខកូដបានទេ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "លេខកូដផ្ទៀងផ្ទាត់មិនអាចផ្ញើទៅកាន់លេខទូរសព្ទដែលអ្នកបានបញ្ចូលទេ។ ត្រូវប្រាកដថាលេខដែលអ្នកបានបញ្ចូលគឺត្រឹមត្រូវ ឬសាកល្បងលេខផ្សេង។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "ព្យាយាមម្តងទៀតនៅពេលក្រោយ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "បញ្ហាមួយបានកើតឡើង ហើយមិនអាចផ្ញើលេខកូដផ្ទៀងផ្ទាត់បានទេ។ ព្យាយាមម្តងទៀតក្នុងពេល {duration} ទៀត។"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "រៀបចំប្រូហ្វាល់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "ប្រូហ្វាល់នឹងត្រូវបានមើលឃើញដោយមនុស្សដែលអ្នកផ្ញើសារ បញ្ជីទំនាក់ទំនង និងក្រុម។"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "ស្វែងយល់បន្ថែម"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "ដាក់រូបថត"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "នាមខ្លួន (ចាំបាច់)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "ត្រកូល (មិនតម្រូវ)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "នរណាខ្លះអាចរកខ្ញុំឃើញតាមលេខទូរសព្ទ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "ផ្លាស់ប្តូរ"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "រួចរាល់"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "បន្ត"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "រូបតំណាងរបស់អ្នក"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "បញ្ចូលលេខកូដសម្ងាត់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "បញ្ចូលលេខកូដសម្ងាត់ដែលអ្នកបានបង្កើតសម្រាប់គណនីរបស់អ្នក។ វាខុសពីលេខកូដផ្ទៀងផ្ទាត់ពីសារជាអក្សររបស់អ្នក។ <needHelp>ត្រូវការជំនួយ?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "បញ្ចូលលេខកូដសម្ងាត់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "លេខកូដសម្ងាត់មិនត្រឹមត្រូវ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, other {លេខកូដសម្ងាត់មិនត្រឹមត្រូវ។ អាចព្យាយាមបាន {triesRemaining,number} ដងទៀត។}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "ត្រូវការជំនួយ?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "លេខកូដសម្ងាត់របស់អ្នកគឺជាលេខកូដ 4+ ខ្ទង់ដែលអ្នកបានបង្កើតឡើង ហើយវាអាចជាលេខ ឬជាអក្សរនិងលេខ។ ប្រសិនបើអ្នកចាំលេខកូដសម្ងាត់របស់អ្នកមិនបានទេ អ្នកអាចបង្កើតលេខកូដសម្ងាត់ថ្មី។ អ្នកអាចចុះឈ្មោះ និងប្រើប្រាស់គណនីរបស់អ្នកបាន ប៉ុន្តែអ្នកនឹងបាត់បង់ការកំណត់ដែលបានរក្សាទុកមួយចំនួនដូចជាព័ត៌មានប្រូហ្វាល់របស់អ្នក។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>។"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "លេខកូដសម្ងាត់របស់អ្នកគឺជាលេខកូដ 4+ ខ្ទង់ដែលអ្នកបានបង្កើតឡើង ហើយវាអាចជាលេខ ឬជាអក្សរនិងលេខ។ បើអ្នកចាំលេខកូដសម្ងាត់របស់អ្នកមិនបានទេ អ្នកនឹងត្រូវរង់ចាំ 7 ថ្ងៃដើម្បីចុះឈ្មោះគណនីរបស់អ្នកឡើងវិញ។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>។"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "រំលង ហើយបង្កើតលេខកូដសម្ងាត់ថ្មី"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "លេខកូដសម្ងាត់មិនត្រឹមត្រូវ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, other {អ្នកនៅសល់ការព្យាយាមចំនួន {triesRemaining,number} ដងទៀត។ ប្រសិនបើអ្នកអស់ការព្យាយាមទាំងនោះ អ្នកអាចបង្កើតលេខកូដសម្ងាត់ថ្មី។ អ្នកអាចចុះឈ្មោះ និងប្រើប្រាស់គណនីរបស់អ្នកបាន ប៉ុន្តែអ្នកនឹងបាត់បង់ការកំណត់ដែលបានរក្សាទុកមួយចំនួនដូចជាព័ត៌មានប្រូហ្វាល់របស់អ្នក។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>។}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, other {អ្នកនៅសល់ការព្យាយាមចំនួន {triesRemaining,number} ដងទៀត។ ប្រសិនបើអ្នកអស់ការព្យាយាមទាំងនោះ គណនីរបស់អ្នកនឹងត្រូវបានចាក់សោរយៈពេល 7 ថ្ងៃ។ បន្ទាប់ពីគ្មានសកម្មភាពរយៈពេល 7 ថ្ងៃ អ្នកអាចចុះឈ្មោះឡើងវិញដោយមិនចាំបាច់ប្រើលេខកូដសម្ងាត់របស់អ្នក។ ខ្លឹមសារទាំងអស់នឹងត្រូវបានលុបចោល។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>។}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "លេខកូដសម្ងាត់មិនត្រឹមត្រូវ"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "ការសាកល្បងទាយស្មានលេខកូដសម្ងាត់របស់អ្នកបានអស់ហើយ ប៉ុន្តែអ្នកនៅតែអាចចូលប្រើគណនី Signal របស់អ្នកបាន ដោយបង្កើតលេខកូដសម្ងាត់ថ្មី។ ដើម្បីឯកជនភាព និងសុវត្ថិភាពរបស់អ្នក គណនីរបស់អ្នកនឹងត្រូវបានស្ដារមកវិញដោយមិនចាំបាច់មានព័ត៌មានប្រូហ្វាល់ ឬការកំណត់ដែលបានរក្សាទុកណាមួយឡើយ។"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "បង្កើតលេខកូដសម្ងាត់ថ្មី"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "ស្វែងយល់បន្ថែមអំពីលេខកូដសម្ងាត់"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "រំលងលេខកូដសម្ងាត់"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "រំលងការបញ្ចូលលេខកូដសម្ងាត់?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "រំលង ហើយបង្កើតលេខកូដសម្ងាត់ថ្មី"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "បង្កើតលេខកូដសម្ងាត់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN អាចជួយអ្នកក្នុងការស្តារគណនីរបស់អ្នកឡើងវិញ និងរក្សាឲ្យព័ត៌មានរបស់អ្នកអ៊ីនគ្រីបជាមួយ Signal។ <learnMore>ស្វែងយល់បន្ថែម</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "បង្កើតលេខកូដសម្ងាត់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "លេខកូដសម្ងាត់ត្រូវតែមានយ៉ាងហោចណាស់ 4 តួអក្សរ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "បន្ត"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "បើកម៉ឺនុយ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "ព័ត៌មានបន្ថែមអំពីលេខកូដសម្ងាត់"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "បិទលេខកូដសម្ងាត់"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "ព្រមាន"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "ប្រសិនបើអ្នកបិទលេខកូដសម្ងាត់ អ្នកនឹងបាត់បង់ទិន្នន័យទាំងអស់នៅពេលអ្នកចុះឈ្មោះ Signal ឡើងវិញ លើកលែងតែអ្នកផ្ទេរវាពីឧបករណ៍ iOS ផ្សេងទៀត។ អ្នកមិនអាចបើកការចាក់សោការចុះឈ្មោះបានទេ ខណៈពេលដែលលេខកូដសម្ងាត់ត្រូវបានបិទ។"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "បិទលេខកូដសម្ងាត់"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "អំពីលេខកូដសម្ងាត់ Signal"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "លេខកូដសម្ងាត់ធ្វើឱ្យព័ត៌មានរបស់អ្នកដែលរក្សាទុកជាមួយ Signal បន្តអ៊ីនគ្រីប ដូច្នេះមានតែអ្នកទេដែលអាចចូលប្រើវាបាន។ ប្រូហ្វាល់ ការកំណត់ និងទំនាក់ទំនងរបស់អ្នកនឹងស្ដារមកវិញ នៅពេលអ្នកដំឡើងវាឡើងវិញ។"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "ស្វែងយល់បន្ថែម"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "បញ្ជាក់លេខកូដសម្ងាត់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "បញ្ចូលឡើងវិញនូវ PIN ដែលអ្នកទើបតែបង្កើត។"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "បញ្ចូលលេខកូដសម្ងាត់របស់អ្នក"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "គណនីត្រូវបានចាក់សោ"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "គណនីរបស់អ្នកត្រូវបានចាក់សោដើម្បីការពារឯកជនភាព និងសុវត្ថិភាពរបស់អ្នក។ បន្ទាប់ពីគ្មានសកម្មភាពរយៈពេល 7 ថ្ងៃនៅក្នុងគណនីរបស់អ្នក អ្នកនឹងអាចចុះឈ្មោះលេខទូរសព្ទនេះឡើងវិញដោយមិនចាំបាច់ប្រើលេខកូដសម្ងាត់របស់អ្នកទេ។ ខ្លឹមសារទាំងអស់នឹងត្រូវបានលុបចោល។"
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "ប្រើលេខផ្សេង"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "ស្វែងយល់អំពីគណនីដែលបានចាក់សោ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "តម្រូវឲ្យដំឡើងកំណែ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "ដើម្បីបន្តការចុះឈ្មោះ សូមដំឡើងកំណែទៅកំណែចុងក្រោយបំផុតរបស់ Signal។"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "ដំឡើងកំណែ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "បោះបង់"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "សូមពិនិត្យមើលសេវាអ៊ីនធឺណិតរបស់អ្នក"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "ដើម្បីបន្ត សូមពិនិត្យមើលសេវាអ៊ីនធឺណិតរបស់កុំព្យូទ័រអ្នក ហើយព្យាយាមម្តងទៀត។"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "យល់ព្រម"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "មិនអាចបញ្ចប់ការចុះឈ្មោះបានទេ"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "បញ្ហាមួយបានកើតឡើង ហើយការចុះឈ្មោះមិនអាចបញ្ចប់បានទេ។ ប្រសិនបើបញ្ហានេះនៅតែបន្ត សូមទាក់ទងផ្នែកជំនួយ។"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "ព្យាយាមម្តងទៀត"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "ទាក់ទងផ្នែកជំនួយ"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "មិនអាចបិទ Signal បានទេ។",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "អ្នកភ្ជាប់ទំនាក់ទំនងរបស់អ្នកអាចមើលឃើញឈ្មោះ និងរូបថតរបស់អ្នក ហើយអាចឃើញសារបង្ហោះទៅ \"រឿងរ៉ាវរបស់ខ្ញុំ\" លើកលែងតែអ្នកលាក់វាពីពួកគេ"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "ការលុបត្រូវបានធ្វើសមកាលកម្មនៅលើឧបករណ៍ទាំងឡាយរបស់អ្នក"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "នៅពេលអ្នកលុបសារ ឬការជជែក ពួកវានឹងត្រូវបានលុបចេញពីឧបករណ៍ទាំងអស់របស់អ្នក។"
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "យល់ហើយ"
   },
   "icu:Stories__title": {
     "messageformat": "រឿងរ៉ាវ"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "ព័ត៌មានរបស់អ្នកមានលក្ខណៈឯកជន"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal មិនប្រមូល ឬរក្សាទុកព័ត៌មានផ្ទាល់ខ្លួនណាមួយរបស់អ្នកទេ នៅពេលអ្នកធ្វើការបរិច្ចាគ។</paragraph><paragraph>យើងប្រើ Stripe ជាអ្នកដំណើរការទូទាត់របស់យើង ដើម្បីទទួលបានការបរិច្ចាគរបស់អ្នក។ យើងមិនចូលប្រើ រក្សា ឬរក្សាទុកព័ត៌មានណាមួយដែលអ្នកផ្តល់ឱ្យពួកគេទេ។</paragraph><paragraph>Signal មិនមាន និងមិនអាចភ្ជាប់ការបរិច្ចាគរបស់អ្នកជាមួយគណនី Signal របស់អ្នកបានទេ។</paragraph><paragraph>សូមអរគុណចំពោះការគាំទ្ររបស់អ្នក!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "ក្នុងនាមជាអង្គការមិនស្វែងរកប្រាក់ចំណេញឯករាជ្យមួយ Signal ប្តេជ្ញាចិត្តផ្តល់នូវការផ្ញើសារ និងការហៅទូរសព្ទឯកជន។ គ្មានការផ្សាយពាណិជ្ជកម្ម គ្មានកម្មវិធីតាមដាន គ្មានការឃ្លាំមើល។ បរិច្ចាគថ្ងៃនេះដើម្បីឧបត្ថម្ភគាំទ្រដល់ Signal។"
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "សូមអរគុណចំពោះការគាំទ្រ Signal។ ការចូលរួមចំណែករបស់អ្នកជួយជំរុញដល់បេសកកម្មការពារការបញ្ចេញមតិដោយសេរី និងញ៉ាំងឱ្យមានការប្រាស្រ័យទាក់ទងគ្នាជាសាកលដោយសុវត្ថិភាពសម្រាប់មនុស្សរាប់លាននាក់ជុំវិញពិភពលោក តាមរយៈបច្ចេកវិទ្យាឯកជនភាពប្រភពបើកចំហ។ ប្រសិនបើអ្នកជាអ្នករស់នៅក្នុងសហរដ្ឋអាមេរិក សូមរក្សាទុកបង្កាន់ដៃនេះសម្រាប់កំណត់ត្រាពន្ធរបស់អ្នក។ Signal Technology Foundation គឺជាអង្គការមិនរកប្រាក់ចំណេញដែលទទួលបានការលើកលែងពន្ធនៅក្នុងសហរដ្ឋអាមេរិកក្រោមផ្នែក 501c3 នៃក្រមស្តីពីប្រាក់ចំណូលផ្ទៃក្នុង។ លេខអត្តសញ្ញាណកម្មពន្ធរបស់យើងគឺ 82-4506840។"
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "អ្នកមិនមានអ៊ីនធឺណិតទេ។ សូមភ្ជាប់អ៊ីនធឺណិត ដើម្បីបំពេញការបរិច្ចាគ។"
@@ -8259,10 +8673,16 @@
     "messageformat": "ការកែប្រែបន្តិចបន្តួច ការដោះស្រាយបញ្ហា និងការបង្កើនប្រតិបត្តិការ។ សូមអរគុណចំពោះការប្រើប្រាស់ Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "ឥឡូវនេះ ការស្ទង់មតិក៏អាចបង្កើតឡើងនៅក្នុងការជជែកជាលក្ខណៈបុគ្គលផងដែរ។ បង្ហាញបញ្ជីជម្រើសដែលបានរៀបចំទៅកាន់មិត្តភក្តិរបស់អ្នកដែលមិនទាន់សម្រេចចិត្ត ឬចាប់យកឱកាសដ៏អស្ចារ្យក្នុងការផ្ញើកំណត់ចំណាំទៅកាន់មនុស្សជាទីចាប់ចិត្តរបស់អ្នក ដោយបង្កើតការស្ទង់មតិ “តើអ្នកចូលចិត្តខ្ញុំទេ? បាទឬចាស/ទេ/ប្រហែល“។"
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "ឥឡូវនេះ អ្នកគ្រប់គ្រងក្រុមអាចបញ្ចប់ការជជែកតាមធម្មតាបាន ដោយមានជម្រើស \"បញ្ចប់ក្រុម\" ថ្មីនៅក្នុងការកំណត់ក្រុម។ ការបញ្ចប់ក្រុមធ្វើឱ្យសមាជិកក្រុមមិនអាចផ្ញើសារ ឬចាប់ផ្តើមការហៅទូរសព្ទបានទេ ហើយក៏បិទការអញ្ជើញដែរ។ ឥឡូវនេះ អ្នកអាចធានាបានដែរថាអ្នករាល់គ្នាស្ថិតក្នុងកម្រងសារជជែកដែលត្រឹមត្រូវ ដោយបញ្ចប់ក្រុមជួបជុំចាស់កាលពីឆ្នាំមុន មុនពេលចាប់ផ្តើមក្រុមថ្មីជាមួយគ្នា។"
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "សូមណែនាំព្រឹត្តិការណ៍ហៅទូរសព្ទដែលបាត់ដោយស្វ័យប្រវត្តិ៖ ការហៅដែលខកខានមិនបានទទួល ការហៅចេញ និងការហៅដែលបានទទួល ដែលកើតឡើងបន្ទាប់ពីអ្នកដំឡើងកំណែថ្មីនេះនឹងបាត់ដោយស្វ័យប្រវត្តិនៅក្នុងការជជែកណាមួយដែលសារបាត់ដោយស្វ័យប្រវត្តិត្រូវបានបើក។"
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "ឥឡូវនេះ អ្នកអាចតម្រៀបឡើងវិញនូវកញ្ចប់ស្ទីកគ័រដែលបានដំឡើងហើយ ដូច្នេះស្ទីកគ័រដែលអ្នកចូលចិត្តថ្មីៗមិនគាំងនៅចុងក្រោយគេទេ។"
   }
 }

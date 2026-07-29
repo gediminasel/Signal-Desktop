@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Ukloni"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Dodaj u grupu"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Nepoznat kontakt"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Izbrisan račun"
   },
   "icu:unknownContactShort": {
     "messageformat": "Nepoznato"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} nepročitana poruka} few {{count,number} nepročitane poruke} many {{count,number} nepročitanih poruka} other {{count,number} nepročitanih poruka}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Označi sve kao pročitano"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Otkvači chat"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Možete prikvačiti samo 4 chata"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Možete zakačiti najviše {maxPinnedConversations,number} chat} few {Možete zakačiti najviše {maxPinnedConversations,number} chata} many {Možete zakačiti najviše {maxPinnedConversations,number} chatova} other {Možete zakačiti najviše {maxPinnedConversations,number} chata}}"
   },
   "icu:view": {
     "messageformat": "Pregled"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Sve poruke u ovom chatu će biti izbrisane sa svih vaših uređaja."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Napusti grupu"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Djelomično poslano, kliknite za detalje"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Djelomično izbrisano, kliknite da pokušate ponovo"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Djelomično izbrisano, kliknite za detalje"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "Preuzimanje nije uspjelo"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Samo administratori mogu dodavati oznake članova u ovoj grupi."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Ova je poruka izbrisana."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "Administrator {admin} je izbrisao ovu poruku"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Instaliranje paketa naljepnica nije uspjelo"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Dostupno"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Nema paketa naljepnica, dodajte naljepnice da ih pošaljete prijateljima."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Instalirano"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Nema instaliranih naljepnica"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Dodaj naljepnice"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal umjetnički serijal"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Nije dostupna nijedna naljepnica Signal umjetnika"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Primljene naljepnice"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Podijeljeno s vama"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Naljepnice iz primljenih poruka prikazat će se ovdje"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Kada primite naljepnicu od nekoga, paket naljepnica će se pojaviti ovdje."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instaliraj"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Instalirano"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Deinstaliraj"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Možda nećete moći ponovo instalirati ovaj paket naljepnica ako više nemate izvornu poruku."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Sve"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Moje naljepnice"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Dodaj"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Ukloni"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Prevucite da promijenite redoslijed paketa naljepnica"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signalovi paketi naljepnica iz umjetničke serije"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Primljeni paketi naljepnica"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Instalirani paketi naljepnica"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Paket naljepnica"
@@ -2835,10 +2865,10 @@
     "messageformat": "Naljepnica bez emoji sličice"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "Paket naljepnica od {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Prikaži paket"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji-sličice"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Dodaj naljepnicu"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Odgovori"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Pošalji"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Otkaži"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Naljepnica"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Otkaži"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Proširi"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Priložite datoteku"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Fotografije i videozapisi"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Proslijedi odabrane poruke"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Izbrisati {count,number} poruku?} few {Izbrisati {count,number} poruke?} many {Izbrisati {count,number} poruka?} other {Izbrisati {count,number} poruka?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {Izbrisati odabranu poruku?} few {Izbrisati odabrane {count,number} poruke?} many {Izbrisati odabranih {count,number} poruka?} other {Izbrisati odabranih {count,number} poruka?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Za koga želite izbrisati ovu poruku?} few {Za koga želite izbrisati ove poruke?} many {Za koga želite izbrisati ove poruke?} other {Za koga želite izbrisati ove poruke?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {S kojih uređaja želite da izbrišete ovu poruku?} few {S kojih uređaja želite da izbrišete ove poruke?} many {S kojih uređaja želite da izbrišete ove poruke?} other {S kojih uređaja želite da izbrišete ove poruke?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Ova poruka će se izbrisati sa svih vaših uređaja.} few {Ove poruke će se izbrisati sa svih vaših uređaja.} many {Ove poruke će se izbrisati sa svih vaših uređaja.} other {Ove poruke će se izbrisati sa svih vaših uređaja.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Izbriši za mene"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Izbriši s ovog uređaja"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Izbriši za svakoga"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Članovi grupe na najnovijoj verziji Signala će vidjeti da ste izbrisali ovu poruku.} few {Članovi grupe na najnovijoj verziji Signala će vidjeti da ste izbrisali ove poruke.} many {Članovi grupe na najnovijoj verziji Signala će vidjeti da ste izbrisali ove poruke.} other {Članovi grupe na najnovijoj verziji Signala će vidjeti da ste izbrisali ove poruke.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Izbriši sa svih uređaja"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Izbriši"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Tipka Enter"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Zabilježite svoj ključ za oporavak"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Ovaj ključ je potreban za oporavak vašeg računa i podataka. Čuvajte ovaj ključ na sigurnom mjestu. Ako ga izgubite, nećete moći oporaviti svoj račun. <learnMoreLink>Saznajte više.</learnMoreLink>"
+    "messageformat": "Vaš ključ za oporavak"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Ovaj ključ je potreban za oporavak vašeg računa i podataka. Pohranite ga na sigurno mjesto i nikada ga ne dijelite ni sa kim. Signal vas nikad neće kontaktirati zbog vašeg ključa za oporavak. <learnMoreLink>Saznajte više.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Ne dijelite ključ za oporavak"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Razumijem"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Dijelite ključ"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Ne dijelite ključ"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Ne dijelite ključ za oporavak ni s kim. To će omogućiti drugima da preuzmu vaš račun. <strong>Signal vas nikad neće kontaktirati</strong> zbog vašeg ključa za oporavak. Ne odgovarajte na poruke koje navodno dolaze od Signala. <learnMoreLink>Saznajte više.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Potvrdite ključ za oporavak"
@@ -6521,7 +6533,7 @@
     "messageformat": "Ovu radnju nije moguće dovršiti jer autentifikacija sistema nije uspjela. Pokušajte ponovo ili otvorite aplikaciju Signal na svom mobilnom uređaju i idite u Postavke sigurnosne kopije kako biste vidjeli svoj ključ za oporavak."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "Došlo je do greške prilikom zahtijevanja autentifikacije sistema za ovu radnju."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Prikaži ključ"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Ažuriranje je preuzeto"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Kliknite da otvorite App Store"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Kliknite da otvorite App Store"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Otvorite Signal na telefonu"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop se nije uspio ažurirati, ali je dostupna nova verzija. Idite na {downloadUrl} i ručno instalirajte novu verziju, a zatim kontaktirajte podršku ili prijavite grešku o ovom problemu."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Logotip Signala"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Natrag"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Broj telefona"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Unesite broj telefona da potvrdite svoj račun."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Mogu se primjenjivati tarife mobilnog operatera."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Pokušajte ponovo za {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Broj telefona"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Nastavi"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Je li gore navedeni broj Vašega telefona tačan?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Ispravite broj"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Da"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Potvrdite da ste čovjek kako biste nastavili"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Radi sprečavanja neželjenih poruka na Signalu, molimo dovršite proces verifikacije. Nakon potvrde možete nastaviti s registracijom."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Ponovo pokušaj provjeru"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Potvrdite u pregledniku"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Potvrdi za {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Potrebna je dodatna provjera"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Završite još jedan CAPTCHA test da nastavite registraciju."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Ponovo pokušaj provjeru"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Pokušajte ponovo kasnije"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Verifikacija trenutno nije moguća."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Pokušajte ponovo za {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Greška pri potvrdi"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Pokušajte ponovo potvrditi da biste nastavili registraciju."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Pokušajte ponovo"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Potvrdni kôd"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Unesite kōd koji smo poslali na {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Nastavi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Ponovno pošalji kod"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Ponovo pošaljite kȏd za {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Nazovi me"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Nazovi me za {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Pogrešan broj?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Imate problema s registracijom?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Pogrešan kôd"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Kȏd koji ste unijeli nije ispravan. Provjerite šestocifreni kȏd i pokušajte ponovo."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Nevažeći kod"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Kȏd koji ste unijeli nije važeći. Ponovo pošaljite kȏd i pokušajte ponovo."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Ponovno pošalji kod"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Ispravite broj"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS nije moguće poslati"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Nismo mogli da vam pošaljemo verifikacioni kôd putem SMS-a. Umjesto toga pokušajte primiti kôd putem glasovnog poziva."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Poziv"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Pokušajte ponovo kasnije"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Previše ste puta pokušali unijeti kȏd. Pokušajte ponovo za {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Previše pokušaja"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Previše ste puta pokušali unijeti kȏd. Ponovo pošaljite kȏd i pokušajte ponovo."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Ponovno pošalji kod"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Ispravite broj"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Poziv nije moguć"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Nismo mogli pozvati uneseni broj telefona. Provjerite je li broj telefona ispravan i pokušajte ponovo."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Slanje koda nije moguće"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Kȏd za verifikaciju ne može se poslati na uneseni broj telefona. Provjerite je li uneseni broj ispravan ili pokušajte s drugim brojem."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Pokušajte ponovo kasnije"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Došlo je do greške i kȏd za verifikaciju nije mogao biti poslan. Pokušajte ponovo za {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Podesite svoj profil"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Profili su vidljivi osobama kojima pošaljete poruku, kontaktima i grupama."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Saznajte više"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Dodaj fotografiju"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Ime (obavezno)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Prezime (neobavezno)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Ko vas može pronaći putem broja telefona"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Promijeni"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Uredu"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Nastavi"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Vaš avatar"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Unesite svoj PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Unesite PIN koji ste kreirali za svoj račun. Ovo se razlikuje od vašeg SMS kȏda za verifikaciju. <needHelp>Trebate li pomoć?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Unesite svoj PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "Netačan PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {Netačan PIN. Preostao je još {triesRemaining,number} pokušaj.} few {Netačan PIN. Preostala su još {triesRemaining,number} pokušaja.} many {Netačan PIN. Preostalo je još {triesRemaining,number} pokušaja.} other {Netačan PIN. Preostalo je još {triesRemaining,number} pokušaja.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Trebate li pomoć?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "Vaš PIN je kȏd od 4 ili više cifara koji ste kreirali, a može biti numerički ili alfanumerički. Ako se ne možete sjetiti PIN-a, možete kreirati novi. Moći ćete registrirati i koristiti svoj račun, ali će neke postavke računa, poput informacija o profilu, biti poništene. <learnMore>Saznajte više.</learnMore>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "Vaš PIN je kȏd od 4 ili više cifara koji ste kreirali, a može biti numerički ili alfanumerički. Ako se ne možete sjetiti PIN-a, morat ćete čekati 7 dana da ponovo registrirate račun. <learnMore>Saznajte više.</learnMore>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Preskoči i kreiraj novi PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Kontaktirajte podršku"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "Netačan PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {Imate još {triesRemaining,number} pokušaj. Ako potrošite sve pokušaje, možete kreirati novi PIN. Možete se registrirati i koristiti račun, ali ćete izgubiti neke sačuvane postavke, poput informacija o profilu. <learnMore>Saznajte više.</learnMore>} few {Imate još {triesRemaining,number} pokušaja. Ako potrošite sve pokušaje, možete kreirati novi PIN. Možete se registrirati i koristiti račun, ali ćete izgubiti neke sačuvane postavke, poput informacija o profilu. <learnMore>Saznajte više.</learnMore>} many {Imate još {triesRemaining,number} pokušaja. Ako potrošite sve pokušaje, možete kreirati novi PIN. Možete se registrirati i koristiti račun, ali ćete izgubiti neke sačuvane postavke, poput informacija o profilu. <learnMore>Saznajte više.</learnMore>} other {Imate još {triesRemaining,number} pokušaja. Ako potrošite sve pokušaje, možete kreirati novi PIN. Možete se registrirati i koristiti račun, ali ćete izgubiti neke sačuvane postavke, poput informacija o profilu. <learnMore>Saznajte više.</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {Imate još {triesRemaining,number} pokušaj. Ako potrošite sve pokušaje, vaš račun će biti zaključan na 7 dana. Nakon 7 dana neaktivnosti, možete se ponovo registrirati bez PIN-a. Sav sadržaj će biti izbrisan. <learnMore>Saznajte više.</learnMore>} few {Imate još {triesRemaining,number} pokušaja. Ako potrošite sve pokušaje, vaš račun će biti zaključan na 7 dana. Nakon 7 dana neaktivnosti, možete se ponovo registrirati bez PIN-a. Sav sadržaj će biti izbrisan. <learnMore>Saznajte više.</learnMore>} many {Imate još {triesRemaining,number} pokušaja. Ako potrošite sve pokušaje, vaš račun će biti zaključan na 7 dana. Nakon 7 dana neaktivnosti, možete se ponovo registrirati bez PIN-a. Sav sadržaj će biti izbrisan. <learnMore>Saznajte više.</learnMore>} other {Imate još {triesRemaining,number} pokušaja. Ako potrošite sve pokušaje, vaš račun će biti zaključan na 7 dana. Nakon 7 dana neaktivnosti, možete se ponovo registrirati bez PIN-a. Sav sadržaj će biti izbrisan. <learnMore>Saznajte više.</learnMore>}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "Netačan PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Potrošili ste sve pokušaje unosa PIN-a, ali još uvijek možete pristupiti svom Signal računu kreiranjem novog PIN-a. Radi vaše privatnosti i sigurnosti, račun će biti obnovljen bez sačuvanih informacija o profilu ili postavki."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Kreiraj novi PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Saznajte više o PIN-ovima"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Preskoči PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Preskočiti unošenje PIN-a?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Preskoči i kreiraj novi PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Kreirajte svoj PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN-ovi vam mogu pomoći da vratite račun i zadržite podatke šifriranim pomoću Signala. <learnMore>Saznajte više</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Kreirajte svoj PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN mora sadržavati najmanje 4 znaka"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Nastavi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Otvaranje menija"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Više o PIN-ovima"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Isključi PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Upozorenje"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Ako onemogućite PIN, izgubit ćete sve podatke kada se ponovo registrirate na Signal, osim ako ih ne prenesete s drugog iOS uređaja. Ne možete uključiti Zaključavanje registracije dok je PIN onemogućen."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Isključi PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "O Signal PIN-ovima"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN-ovi čuvaju vaše podatke pohranjene na Signalu šifriranim tako da im samo vi možete pristupiti. Vaš profil, postavke i kontakti bit će vraćeni kada ponovo instalirate aplikaciju."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Saznajte više"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Potvrdite svoj PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Ponovo unesite PIN koji ste upravo kreirali."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Unesite svoj PIN"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Račun je zaključan"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Račun je zaključan radi zaštite vaše privatnosti i sigurnosti. Nakon 7 dana neaktivnosti na računu, moći ćete ponovo registrirati ovaj broj telefona bez potrebe za PIN-om. Sav sadržaj će biti izbrisan."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Koristite drugi broj"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Saznajte više o zaključanim računima"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Potrebno je ažuriranje"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Da nastavite s registracijom, ažurirajte Signal na najnoviju verziju."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Ažuriraj"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Otkaži"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Provjerite vezu"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Da nastavite, provjerite internetsku vezu na računaru i pokušajte ponovo."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Registracija se ne može završiti"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Došlo je do greške i registracija se ne može završiti. Ako se ovaj problem nastavi, kontaktirajte podršku."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Pokušajte ponovo"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Kontaktirajte podršku"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal se ne može zatvoriti",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Vaši kontakti mogu vidjeti vaše ime i fotografiju kao i sadržaj koji objavite u \"Moje priče\" osim ako ih ne sakrijete od tih osoba"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Brisanje se sinhronizuje na svim vašim uređajima"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Kada izbrišete poruke ili razgovore, oni će biti izbrisani sa svih vaših uređaja."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Razumijem"
   },
   "icu:Stories__title": {
     "messageformat": "Priče"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Vaše informacije su privatne"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal ne prikuplja niti pohranjuje vaše lične podatke kada izvršite donaciju.</paragraph><paragraph>Koristimo Stripe kao našeg obrađivača plaćanja za primanje vaših donacija. Ne pristupamo, ne pohranjujemo niti čuvamo bilo koju informaciju koju im dostavite.</paragraph><paragraph>Signal ne povezuje i ne može povezati vašu donaciju s vašim Signal računom.</paragraph><paragraph>Hvala vam na podršci!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Kao nezavisna neprofitna organizacija,  Signal je posvećen privatnim porukama i pozivima. Bez oglasa, bez praćenja, bez nadziranja. Donirajte danas da biste podržali Signal."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Hvala što podržavate Signal! Vaš doprinos pomaže u ostvarivanju misije zaštite slobode izražavanja i omogućavanja sigurne globalne komunikacije za milione širom svijeta, putem tehnologije privatnosti otvorenog koda. Ako ste stanovnik Sjedinjenih Američkih Država, sačuvajte ovaj račun za svoju poreznu evidenciju. Fondacija Signal Technology je neprofitna organizacija oslobođena poreza u Sjedinjenim Američkim Državama prema članu 501c3 Zakona o unutrašnjim prihodima. Naš federalni poreski identifikacioni broj je 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Trenutno ste van mreže. Povežite se s internetom da biste dovršili donaciju."
@@ -8259,10 +8673,16 @@
     "messageformat": "Mala podešavanja, otklanjanje grešaka i poboljšanja performansi. Hvala vam što koristite Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "Ankete se sada mogu kreirati i u individualnim chatovima."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Administratori grupe sada mogu privesti razgovore kraju pomoću nove opcije „Okončaj grupu” u postavkama grupe. Okončavanje grupe sprječava članove grupe da šalju poruke ili pokreću pozive, a također onemogućava pozivnice."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Predstavljamo nestajuće aktivnosti vezane za pozive: propušteni, odlazni i primljeni pozivi koji se dogode nakon što instalirate ovo ažuriranje automatski će nestati u svakom razgovoru u kojem su omogućene poruke koje nestaju."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Sada možete promijeniti redoslijed instaliranih paketa naljepnica, tako da vam vaši novi favoriti uvijek budu nadohvat ruke."
   }
 }

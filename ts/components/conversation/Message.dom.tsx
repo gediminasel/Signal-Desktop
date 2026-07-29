@@ -1084,6 +1084,7 @@ export class Message extends PureComponent<Props, State> {
       isPinned,
       isSMS,
       isSticker,
+      quote,
       retryDeleteForEveryone,
       retryMessageSend,
       pushPanelForConversation,
@@ -1115,6 +1116,7 @@ export class Message extends PureComponent<Props, State> {
         }
         isShowingImage={this.isShowingImage()}
         isSticker={isStickerLike}
+        isStickerReply={isStickerLike && Boolean(quote)}
         onWidthMeasured={isInline ? this.#updateMetadataWidth : undefined}
         pushPanelForConversation={pushPanelForConversation}
         ref={this.#metadataRef}
@@ -1243,8 +1245,10 @@ export class Message extends PureComponent<Props, State> {
     const firstAttachment = attachments[0];
 
     // For attachments which aren't full-frame
+    const isStickerReply = Boolean(isSticker && quote);
     const withContentBelow = Boolean(text || attachmentDroppedDueToSize);
-    const withContentAbove = Boolean(quote) || this.#shouldRenderAuthor();
+    const withContentAbove =
+      !isStickerReply && (Boolean(quote) || this.#shouldRenderAuthor());
     const displayImage = canDisplayImage(attachments);
 
     // attachmentDroppedDueToSize is handled in renderAttachmentTooBig
@@ -1776,19 +1780,17 @@ export class Message extends PureComponent<Props, State> {
             <div>
               <div
                 className={tw(
-                  'mbs-1 mbe-0.5 type-body-medium font-semibold text-label-primary'
+                  'mbs-1 mbe-0.5 type-body-medium font-semibold text-primary'
                 )}
               >
                 {title}
               </div>
               {description && (
-                <div
-                  className={tw('mbe-0.5 type-body-medium text-label-primary')}
-                >
+                <div className={tw('mbe-0.5 type-body-medium text-primary')}>
                   {unescape(description)}
                 </div>
               )}
-              <div className={tw('type-body-small text-label-secondary')}>
+              <div className={tw('type-body-small text-secondary')}>
                 {first.domain}
               </div>
             </div>
@@ -2672,8 +2674,8 @@ export class Message extends PureComponent<Props, State> {
           <AxoButton.Root
             variant={
               direction === 'outgoing'
-                ? 'message-outgoing-secondary'
-                : 'message-incoming-secondary'
+                ? 'message-outgoing-primary'
+                : 'message-incoming-primary'
             }
             size="lg"
             width="full"
@@ -3414,6 +3416,7 @@ export class Message extends PureComponent<Props, State> {
       isSelectMode,
       isSticker,
       isTapToView,
+      quote,
       renderMessageContextMenu,
       text,
       textDirection,
@@ -3427,7 +3430,8 @@ export class Message extends PureComponent<Props, State> {
       (isSticker &&
         attachments &&
         attachments[0] &&
-        !attachments[0].isPermanentlyUndownloadable);
+        !attachments[0].isPermanentlyUndownloadable &&
+        !quote);
 
     // If it's a mostly-normal gray incoming text box, we don't want to darken it as much
     const lighterSelect =
@@ -3463,7 +3467,7 @@ export class Message extends PureComponent<Props, State> {
       this.props.isSignalConversation
         ? tw(
             // oxlint-disable-next-line better-tailwindcss/no-restricted-classes
-            'bg-legacy-signal-chat-message-bg! **:text-label-primary-on-color!'
+            'bg-(--axo-color-legacy-signal-chat-message-bg)! **:text-primary-oncolor!'
           )
         : null
     );

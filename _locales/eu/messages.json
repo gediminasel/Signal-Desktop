@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Garbitu"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Gehitu taldera"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Kontaktu ezezaguna"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Ezabatu kontua"
   },
   "icu:unknownContactShort": {
     "messageformat": "Ezezaguna"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} mezu irakurri gabe} other {{count,number} mezu irakurri gabe}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Irakurritako gisa markatu guztiak"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Kendu aingura txatari"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Gehienez 4 txat aingura ditzakezu"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Gehienez {maxPinnedConversations,number} txat aingura dezakezu} other {Gehienez {maxPinnedConversations,number} txat aingura ditzakezu}}"
   },
   "icu:view": {
     "messageformat": "Ikusi"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Txat honetako mezuak gailu guztietatik ezabatuko dira."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Irten taldetik"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Partzialki bidalia, ukitu xehetasunetarako"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Partzialki ezabatu da. Egin klik berriro saiatzeko."
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Partzialki ezabatuta; sakatu xehetasunak ikusteko"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "Ezin izan da deskargatu"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Adminek bakarrik ezar ditzakete kide-etiketak talde honetan."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Mezu hau ezabatu egin da."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "{admin} adminak mezu hau ezabatu du"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Eranskailuen paketea ezin izan da instalatu"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Eskuragarri"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Ez dago eranskailu-paketerik; lagunei eranskailuak bidaltzeko, gehi itzazu."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Instalatua"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Ez dago eranskailurik instalatuta"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Gehitu eranskailuak"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal artisten serieak"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Ez dago Signal Artista eranskailurik eskugarrari."
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Jaso dituzun eranskailuak"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Zurekin partekatua"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Jasotako mezuetako eranskailuak hemen agertuko dira"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Norbaitek eranskailu bat bidaltzen dizunean, eranskailu-paketea hemen agertuko da."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Instalatu"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Instalatua"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Desinstalatu"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Agian ezingo duzu eranskailu pakete hau berrinstalatu ez baduzu jatorrizko mezua."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Denak"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Nire eranskailuak"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Gehitu"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Kendu"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Arrastatu eranskailu-paketea tokiz aldatzeko"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal-en artisten serieko eranskailu-paketeak"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Jasotako eranskailu-paketeak"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Instalatutako eranskailu-paketeak"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Eranskailuen Paketea"
@@ -2835,10 +2865,10 @@
     "messageformat": "Emojirik gabeko eranskailua"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "Eranskailu-paketearen egilea: {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Ikusi paketea"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Gehitu eranskailu bat"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Erantzun"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Bidali"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Utzi"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Eranskailua"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Utzi"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Zabaldu"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Erantsi fitxategia"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Argazki eta bideoak"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Birbidali hautatutako mezuak"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Mezua ezabatu nahi duzu?} other {{count,number} mezu ezabatu nahi dituzu?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {Hautatutako mezua ezabatu nahi duzu?} other {Hautatutako {count,number} mezuak ezabatu nahi dituzu?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Norentzat ezabatu nahi duzu mezu hau?} other {Norentzat ezabatu nahi dituzu mezu hauek?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {Zein gailutatik ezabatu nahi duzu mezu hau?} other {Zein gailutatik ezabatu nahi dituzu mezu hauek?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Mezu hau gailu guztietatik ezabatu da.} other {Mezu hauek gailu guztietatik ezabatuko dira.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Ezabatu niretzat"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Ezabatu gailu honetatik"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Ezabatu guztientzat"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Signal-eko azken bertsioetako taldeko kideek mezu hau ezabatu duzula ikusiko dute.} other {Signal-eko azken bertsioetako taldeko kideek mezu hauek ezabatu dituzula ikusiko dute.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Ezabatu gailu guztietatik"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Ezabatu"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Idatzi gakoa"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Gorde berreskuratze-gakoa"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Zure kontua eta datuak berreskuratzeko behar da gako hori. Gorde gakoa toki seguru batean. Galduz gero, ezingo duzu berreskuratu kontua.<learnMoreLink>Gehiago ikasi.</learnMoreLink>"
+    "messageformat": "Zure berreskuratze-gakoa"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Zure kontua eta datuak berreskuratzeko behar da gako hori. Gorde ezazu toki seguru batean, eta ez ezazu inorekin partekatu. Signal-ek ez dizu inoiz mezurik bidaliko berreskuratze-gakoa eskatzeko. <learnMoreLink>Lortu informazio gehiago</learnMoreLink>."
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Ez partekatu berreskuratze-gakoa"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Ulertu dut"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Partekatu gakoa"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Ez partekatu gakoa"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Ez partekatu berreskuratze-gakoa inorekin. Partekatuz gero, kontua lapurtu ahalko dizute. <strong>Signal-ek ez dizu inoiz mezurik bidaliko</strong> berreskuratze-gakoa eskatzeko. Ez erantzun Signal izatearen plantak egiten dituzten txatei. <learnMoreLink>Lortu informazio gehiago</learnMoreLink>."
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Berretsi berreskuratze-gakoa"
@@ -6521,7 +6533,7 @@
     "messageformat": "Ezin izan da osatu ekintza, sistemaren autentifikazioak huts egin baitu. Saiatu berriro, edo ireki Signal aplikazioa gailu mugikorrean eta joan babeskopien ezarpenetara berreskuratze-gakoa ikusteko."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "Errore bat gertatu da ekintza honetarako sistemaren autentifikazioa eskatzean."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Ikusi gakoa"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Deskargatu da eguneraketa"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Egin klik aplikazio-dendara joateko"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Egin klik aplikazio-dendara joateko"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Ireki Signal telefonoan"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Ezin izan da eguneratu Signal Desktop, baina bertsio berri bat dago eskuragarri. Joan {downloadUrl} atalera eta instalatu bertsio berria eskuz. Ondoren, jarri harremanetan laguntza-zerbitzuarekin edo jakinarazi arazo honi buruzko akats bat."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal-en logoa"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Atzera"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Telefono-zenbakia"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Idatzi telefono-zenbakia kontua egiaztatzeko."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Baliteke operadorearen tarifak aplikatzea."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Saiatu berriro {duration} barru"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Telefono-zenbakia"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Jarraitu"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Zure telefono zenbaki hori zuzena da?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Zenbakia editatu"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Bai"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Jarraitzeko, egiaztatu gizakia zarela"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal-en spama ekiditeko, osatu egiaztapena. Egiaztatu ondoren, erregistroarekin jarraitu ahalko duzu."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Saiatu berriro egiaztatzen"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Egiaztatu arakatzailean"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Egiaztatu {duration} barru"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Egiaztapen gehigarri bat egin behar da"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Erregistroarekin jarraitzeko, osatu beste captcha bat."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Saiatu berriro egiaztatzen"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Saiatu berriro geroago"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Une honetan ezin da osatu egiaztapena."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Saiatu berriro {duration} barru"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Egiaztapen-errorea"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Erregistroarekin jarraitzeko, saiatu berriro egiaztatzen."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Saiatu berriro"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Egiaztapen-kodea"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Sartu {phoneNumber} telefonora bidali dugun kodea."
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Jarraitu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Bidali kodea berriro"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Bidali berriro kodea {duration} barru"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Dei iezadazue"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Dei iezadazue {duration} barru"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Zenbaki okerra?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Erregistratzeko arazoak dituzu?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Kodea ez da zuzena"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Idatzi duzun kodea okerra da. Egiaztatu 6 digituko kodea eta saiatu berriro."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Kode baliogabea"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Idatzi duzun kodeak ez du balio. Bidali kodea berriro eta saiatu berriro."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Bidali kodea berriro"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Zenbakia editatu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Ezin da bidali SMSa"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Ezin izan dizugu egiaztapen-koderik bidali SMS bidez. Horren ordez, saiatu kodea ahots-dei bidez jasotzen."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Ahots-deia"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Saiatu berriro geroago"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Kodea idazteko saiakera gehiegi egin dituzu. Saiatu berriro {duration} barru."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Saikera gehiegi"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Kodea idazteko saiakera gehiegi egin dituzu. Bidali kodea berriro eta saiatu berriro."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Bidali kodea berriro"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Zenbakia editatu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Ezin da deitu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Ezin izan dugu deitu idatzi duzun telefono-zenbakira. Ziurtatu telefono-zenbakia zuzena dela eta saiatu berriro."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Ezin da bidali kodea"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Ezin da bidali egiaztapen-koderik idatzi duzun telefono-zenbakira. Ziurtatu idatzi duzun zenbakia zuzena dela, edo saiatu beste zenbaki batekin."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Saiatu berriro geroago"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Errore bat gertatu da eta ezin izan da bidali egiaztapen-kodea. Saiatu berriro {duration} barru."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Ezarri zure profila"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Zure kontaktuek, taldeek eta zure mezuak jasotzen dituzten guztiek ikusi ahal izango dituzte profilak."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Informazio gehiago"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Gehitu argazki bat"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Izena (beharrezkoa)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Abizena (aukerazkoa)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Nork aurki nazake telefono-zenbakiaren bidez?"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Aldatu"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Eginda"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Jarraitu"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Zure abatarra"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Idatzi zure PINa"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Idatzi zure konturako sortu duzun PINa. Ez da SMS bidezko egiaztapen-kodea. <needHelp>Laguntza behar duzu?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Idatzi zure PINa"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "PIN okerra"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {PIN okerra. Saiakera {triesRemaining,number} falta da.} other {PIN okerra. {triesRemaining,number} saiakera dauzkazu.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Laguntza behar duzu?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PINa zeuk sortutako kode bat da, 4 digitu edo gehiagokoa, eta zenbakizkoa nahiz alfanumerikoa izan daiteke. PINa gogoratzen ez baduzu, beste bat sor dezakezu. Kontua erregistratu eta erabil dezakezu, baina gordetako ezarpen batzuk galduko dituzu, hala nola profileko informazioa. <learnMore>Lortu informazio gehiago</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PINa zeuk sortutako kode bat da, 4 digitu edo gehiagokoa, eta zenbakizkoa nahiz alfanumerikoa izan daiteke. PINa gogoratu ezin baduzu, 7 egun itxaron beharko dituzu kontua berriro erregistratzeko. <learnMore>Lortu informazio gehiago</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Saltatu eta sortu beste PIN bat"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Harremanetan jarri laguntza-zerbitzuarekin"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "PIN okerra"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} saiakera geratzen zaizu. Saiakerarik gabe geratuz gero, beste PIN bat sor dezakezu. Erregistratu eta zure kontua erabili ahalko duzu, baina gordetako ezarpenak galdu egingo dira, hala nola profileko informazioa. <learnMore>Informazio gehiago</learnMore>.} other {{triesRemaining,number} saiakera geratzen zaizkizu. Saiakerarik gabe geratuz gero, beste PIN bat sor dezakezu. Erregistratu eta zure kontua erabili ahalko duzu, baina gordetako ezarpenak galdu egingo dira, hala nola profileko informazioa. <learnMore>Informazio gehiago</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} saiakera geratzen zaizu. Saiakerarik gabe geratuz gero, kontua 7 egunez blokeatuko zaizu. 7 egunez jarduerarik gabe egon ondoren, berriro erregistratu ahalko zara, PINaren beharrik gabe. Eduki guztia ezabatuko da. <learnMore>Informazio gehiago</learnMore>.} other {{triesRemaining,number} saiakera geratzen zaizkizu. Saiakerarik gabe geratuz gero, kontua 7 egunez blokeatuko zaizu. 7 egunez jarduerarik gabe egon ondoren, berriro erregistratu ahalko zara, PINaren beharrik gabe. Eduki guztia ezabatuko da. <learnMore>Informazio gehiago</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "PIN okerra"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "PINa idazteko saiakerak agortu zaizkizu, baina, beste PIN bat sortzen baduzu, oraindik ere Signal-eko kontuan sar zaitezke. Zure pribatutasuna eta segurtasuna babesteko, profilean gordetako informazioa eta ezarpenak gabe leheneratuko da kontua."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Sortu PIN berria"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Gehiago ikasi PINei buruz"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Saltatu PINa"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Saltatu nahi duzu PIN-a sartzeko urratsa?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Saltatu eta sortu beste PIN bat"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Sortu zure PINa"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PINei esker, kontua leheneratu, eta Signal-eko informazioa enkriptatuta mantendu ahalko duzu. <learnMore>Informazio gehiago</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Sortu zure PINa"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PINak gutxienez 4 karaktere izan behar ditu"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Jarraitu"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Ireki menua"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PINei buruzko informazio gehiago"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Desaktibatu PINa"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Markatutako zenbakia ez dago Signalen erregistratuta. SMS bidez gonbidatu nahiko zenuke?"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "PINa desgaitzen baduzu, datu guztiak galduko dituzu Signal berriro erregistratzen duzunean, salbu eta iOS-eko beste gailu batetik transferitzen baduzu. PINa desgaituta dagoen bitartean, ezin duzu aktibatu erregistro-blokeoa."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Desaktibatu PINa"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal-eko PINei buruz"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PINekin, Signal-en gordetako informazioa enkriptatzen da, zuk bakarrik atzitu ahal izan dezazun. Appa berriro instalatzean, profila, ezarpenak eta kontaktuak leheneratu egingo dira."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Informazio gehiago"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Baieztatu zure PINa"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Idatzi berriro sortu berri duzun PINa."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Idatzi zure PINa"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Kontua blokeatuta"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Zure pribatutasuna eta segurtasuna babesteko, zure kontua blokeatu egin da. Kontua 7 egunez jarduerarik gabe egon ondoren, telefono-zenbaki hau berriro erregistratu ahalko duzu, PINaren beharrik gabe. Eduki guztia ezabatu egingo da."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Erabili beste zenbaki bat"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Lortu kontu blokeatuei buruzko informazio gehiago"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Eguneratu behar da"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Erregistroarekin jarraitzeko, eguneratu Signal azken bertsiora."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Eguneratu"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Utzi"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Egiaztatu konexioa"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Jarraitzeko, egiaztatu ordenagailuaren Interneteko konexioa eta saiatu berriro."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "Ados"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Ezin da osatu erregistroa"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Errore bat gertatu da, eta ezin da osatu erregistroa. Arazoak bere horretan badirau, jarri harremanetan laguntza-zerbitzuarekin."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Saiatu berriro"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Jarri harremanetan laguntza-zerbitzuarekin"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Ezin da Signal itxi",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Konexioek zure izena eta argazkia ikus ditzakete, bai eta \"Nire istorioa\" ataleko argitalpenak ere, zuk eskuz ezkutatu ezean."
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Ezabatzea zure gailu guztietan sinkronizatuta dago"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Mezu edo txatak ezabatzean, gailu guztietan ezabatuko dira."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Ulertu dut"
   },
   "icu:Stories__title": {
     "messageformat": "Istorioak"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Zure informazioa pribatua da"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal-ek ez du zure informazio pertsonalik biltzen edo gordetzen dohaintza bat egiten duzunean.</paragraph><paragraph>Stripe erabiltzen dugu ordainketa-prozesadore gisa zure dohaintzak jasotzeko. Ez dugu ematen diezun informaziorik atzitzen edo gordetzen.</paragraph><paragraph>Signal-ek ez du zure dohaintza zure Signal kontuarekin lotzen eta ezin du lotu.</paragraph><paragraph>Eskerrik asko zure babesagatik!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Irabazi asmorik gabeko erakunde independente gisa, Signal-ek konpromisoa du mezu pribatuekiko. Iragarkirik gabe, jarraipen-tresnarik gabe, zaintzarik gabe. Egin dohaintza bat gaur Signal-i laguntzeko."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Eskerrik asko Signal-i laguntzeagatik. Zure ekarpenarekin, kode irekiko pribatutasun-teknologiaren bidez adierazpen-askatasuna babesteko eta mundu osoko milioika pertsonarentzako komunikazio segurua ahalbidetzeko dugun misioa bultzatuko duzu. Ameriketako Estatu Batuetan bizi bazara, gorde ordainagiri hau, zerga-aitorpenetarako. Signal Technology Foundation zergak ordaintzetik salbuetsita dagoen AEBko erakunde bat da, Internal Revenue Code-ko 501c3 sekzioari jarraikiz. Gure IFZa federala 82-4506840 da."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Lineaz kanpo zaude. Konketatu Internetera dohaintza osatzeko."
@@ -8259,10 +8673,16 @@
     "messageformat": "Doikuntza txikiak, akats-konponketak eta errendimendu-hobekuntzak. Eskerrik asko Signal erabiltzeagatik!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "Orain, galdeketak banako txatetan ere sor daitezke."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Orain, taldeko adminek txatak amaitzeko aukera dute, taldeen ezarpenetako \"Amaitu taldea\" aukera berriarekin. Talde bat amaituta, taldeko kideek ezingo dituzte bidali mezuak, ezta deiak hasi ere. Halaber, gonbidapenak desgaitu egingo dira."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Desagertzen diren deiekin lotutako gertaerak: Eguneratze hau instalatu ondoren gertatzen diren dei galduak, irteerako deiak eta jasotako deiak automatikoki desagertuko dira desagertzen den mezuak gaituta dauzkaten txatetan."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Orain, instalatutako eranskailu-paketeak berrantola ditzakezu, gogokoen dituzunak behean geratu ez daitezen."
   }
 }

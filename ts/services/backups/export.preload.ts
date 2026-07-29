@@ -735,6 +735,26 @@ export class BackupExportStream extends Readable {
       this.#stats.adHocCalls += 1;
     }
 
+    const callHistory = await DataReader.getAllCallHistory();
+    const callHistoryByCallId = makeLookup(callHistory, 'callId');
+
+    const pinnedMessages = await DataReader.getAllPinnedMessages();
+    const pinnedMessagesByMessageId = makeLookup(pinnedMessages, 'messageId');
+
+    const me = window.ConversationController.getOurConversationOrThrow();
+    const serviceId = me.get('serviceId');
+    const aci = isAciString(serviceId) ? serviceId : undefined;
+    strictAssert(aci, 'We must have our own ACI');
+    const aboutMe = {
+      aci,
+      pni: me.get('pni'),
+    };
+
+    const selfRecipientId = this.#getRecipientByServiceId(
+      aboutMe.aci,
+      'getting self'
+    );
+
     const allNotificationProfiles =
       await DataReader.getAllNotificationProfiles();
 
@@ -761,7 +781,14 @@ export class BackupExportStream extends Readable {
             'notificationProfile.allowedMembers'
           )
         )
-        .filter(isNotNil);
+        .filter(isNotNil)
+        .filter(recipientId => {
+          if (recipientId === selfRecipientId) {
+            log.warn('Excluding self from notification profile');
+            return false;
+          }
+          return true;
+        });
 
       this.#pushFrame({
         notificationProfile: {
@@ -830,21 +857,6 @@ export class BackupExportStream extends Readable {
       await this.#flush();
       this.#stats.chatFolders += 1;
     }
-
-    const callHistory = await DataReader.getAllCallHistory();
-    const callHistoryByCallId = makeLookup(callHistory, 'callId');
-
-    const pinnedMessages = await DataReader.getAllPinnedMessages();
-    const pinnedMessagesByMessageId = makeLookup(pinnedMessages, 'messageId');
-
-    const me = window.ConversationController.getOurConversationOrThrow();
-    const serviceId = me.get('serviceId');
-    const aci = isAciString(serviceId) ? serviceId : undefined;
-    strictAssert(aci, 'We must have our own ACI');
-    const aboutMe = {
-      aci,
-      pni: me.get('pni'),
-    };
 
     const FLUSH_EVERY = 10000;
 
@@ -1826,19 +1838,32 @@ export class BackupExportStream extends Readable {
     } else if (contact && contact[0]) {
       const [contactDetails] = contact;
 
+      const { name } = contactDetails;
+      const hasName =
+        name != null &&
+        Boolean(
+          name.givenName ||
+          name.familyName ||
+          name.prefix ||
+          name.suffix ||
+          name.middleName ||
+          name.nickname
+        );
+
       item = {
         contactMessage: {
           contact: {
-            name: contactDetails.name
-              ? {
-                  givenName: contactDetails.name.givenName ?? null,
-                  familyName: contactDetails.name.familyName ?? null,
-                  prefix: contactDetails.name.prefix ?? null,
-                  suffix: contactDetails.name.suffix ?? null,
-                  middleName: contactDetails.name.middleName ?? null,
-                  nickname: contactDetails.name.nickname ?? null,
-                }
-              : null,
+            name:
+              hasName && name != null
+                ? {
+                    givenName: name.givenName ?? null,
+                    familyName: name.familyName ?? null,
+                    prefix: name.prefix ?? null,
+                    suffix: name.suffix ?? null,
+                    middleName: name.middleName ?? null,
+                    nickname: name.nickname ?? null,
+                  }
+                : null,
             number:
               contactDetails.number?.map(number => ({
                 value: number.value,
@@ -2499,16 +2524,17 @@ export class BackupExportStream extends Readable {
             previousName: { e164: BigInt(renderInfo.e164) },
           },
         };
-      } else {
-        strictAssert(
-          renderInfo.username,
-          'Title transition must have username or e164'
-        );
+      } else if (renderInfo.username) {
         updateMessage.update = {
           learnedProfileChange: {
             previousName: { username: renderInfo.username },
           },
         };
+      } else {
+        log.warn(
+          `${logId}: Dropping title transition without username or e164`
+        );
+        return { kind: NonBubbleResultKind.Drop };
       }
 
       return { kind: NonBubbleResultKind.Directionless, patch };

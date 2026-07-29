@@ -75,7 +75,7 @@ const config = {
       ],
       ignoreFiles: [
         'ts/components/Profiler.dom.tsx',
-        ...(PROD_ONLY ? ['ts/axo/*.dom.tsx'] : []),
+        ...(PROD_ONLY ? ['ts/axo/**/*.dom.tsx'] : []),
       ],
       ignoreBinaries: PROD_ONLY ? ['electron'] : [],
       storybook: {
@@ -109,6 +109,9 @@ const config = {
     },
     'packages/mute-state-change': {
       ignoreBinaries: ['xcrun'],
+      ignoreDependencies: ['node-addon-api'],
+    },
+    'packages/windows-ucv': {
       ignoreDependencies: ['node-addon-api'],
     },
     'sticker-creator': {

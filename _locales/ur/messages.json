@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "صاف"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "کسی گروپ میں شامل کریں"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "نامعلوم رابطہ"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "حذف شدہ اکاؤنٹ"
   },
   "icu:unknownContactShort": {
     "messageformat": "نامعلوم"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number}نہ پڑھے ہوئے پیغامات} other {{count,number}نہ پڑھے ہوئے پیغامات}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "تمام پڑھنے پر نشان لگائیں"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "چیٹ اَن پِن کریں"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "آپ صرف 4 چیٹس تک پن کر سکتے ہیں"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {آپ صرف {maxPinnedConversations,number} تک چیٹ کو پن کر سکتے ہیں} other {آپ صرف {maxPinnedConversations,number} تک چیٹس کو پن کر سکتے ہیں}}"
   },
   "icu:view": {
     "messageformat": "ویو"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "اس چیٹ میں موجود تمام میسجز کو آپ کی تمام ڈیوائسز سے حذف کر دیا جائے گا۔"
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "گروپ چھوڑ دیں"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "جزوی طور پر بھیجا گیا ہے ، تفصیلات کے لئے کلک کریں"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "جزوی طور پر حذف کر دیا گیا، دوبارہ کوشش کرنے کے لیے کلک کریں"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "جزوی طور پر حذف کیا گیا، تفصیلات کے لیے کلک کریں"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "ڈاؤن لوڈ ناکام ہو گیا"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "اس گروپ میں صرف ایڈمنز ہی ممبر لیبلز شامل کر سکتے ہیں۔"
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "گِف"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "یہ پیغام حذف کردیا گیا تھا۔"
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "ایڈمن {admin} نے یہ میسج حذف کر دیا"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "اسٹیکر پیک انسٹال نہیں ہو سکتا"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "دستیاب ہے"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "کوئی اسٹیکر پیکس نہیں ہیں، اپنے دوستوں کو بھیجنے کے لیے اسٹیکرز شامل کریں۔"
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "انسٹال ہو گیا"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "اسٹیکر انسٹال نہیں ہوئے"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "اسٹیکرز شامل کریں"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal آرٹسٹ سیریز"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal آرٹسٹ اسٹیکر دستیاب نہیں"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "اسٹیکرز جو آپ کو ملے ہیں"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "آپ کے ساتھ شیئر کردہ"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "آنے والے پیغامات سے اسٹیکرز یہاں ظاہر ہونگے"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "جب آپ کو کسی کی جانب سے اسٹیکر موصول ہوتا ہے، تو اسٹیکر پیک یہاں ظاہر ہو گا۔"
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "انسٹال"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "انسٹال ہو گیا"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "ان انسٹال"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "اگر آپ کے پاس پیغام کا ذریعہ نہیں ہے تو آپ اس اسٹیکر پیک کو دوبارہ انسٹال نہیں کرسکتے ہیں۔"
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "تمام"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "میرے اسٹیکرز"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "شامل کریں"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "ہٹا دیں"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "اسٹیکر پیک کو دوبارہ ترتیب دینے کے لیے ڈریگ کریں"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal آرٹسٹ سیریز کے اسٹیکر پیکس"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "موصول شدہ اسٹیکر پیکس"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "انسٹال کردہ اسٹیکر پیکس"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "اسٹیکر پیک"
@@ -2835,10 +2865,10 @@
     "messageformat": "ایموجی کے بغیر اسٹیکر"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "اسٹیکر پیک منجانب {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "پیک دیکھیں"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "ایموجی"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "اسٹیکر شامل کریں"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "جواب دیں"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "بھیجیں"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "اسٹیکر"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "منسوخ کریں"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "پھیلائیں"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "فائل منسلک"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "تصاویر اور ویڈیوز"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "منتخب کردہ میسجز فارورڈ کریں"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {میسج حذف کریں؟} other {{count,number} میسجز حذف کریں؟}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {منتخب شدہ میسج کو حذف کریں؟} other {منتخب شدہ {count,number} میسجز کو حذف کریں؟}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {آپ یہ میسج کس کے لیے حذف کرنا چاہتے ہیں؟} other {آپ یہ میسجز کس کے لیے حذف کرنا چاہتے ہیں؟}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {آپ کون سی ڈیوائسز سے یہ میسج حذف کرنا چاہتے ہیں؟} other {آپ کون سی ڈیوائسز سے یہ میسجز حذف کرنا چاہتے ہیں؟}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {یہ میسج آپ کی تمام ڈیوائسز سے حذف کر دیا جائے گا۔} other {یہ میسجز آپ کی تمام ڈیوائسز سے حذف کر دیے جائیں گے۔}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "میرے لیے حذف کریں"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "اس ڈیوائس سے حذف کریں"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "سب کے لیے حذف کریں"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Signal کے تازہ ترین ورژنز پر موجود گروپ ممبرز دیکھ سکیں گے کہ آپ نے یہ میسج حذف کر دیا ہے۔} other {Signal کے تازہ ترین ورژنز پر موجود گروپ ممبرز دیکھ سکیں گے کہ آپ نے یہ میسجز حذف کر دیے ہیں۔}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "تمام ڈیوائسز سے حذف کریں"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "حذف کریں"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "کیی درج کریں"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "اپنی ریکوری کیی کو ریکارڈ کریں"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "یہ کیی آپ کے اکاؤنٹ اور ڈیٹا کو بحال کرنے کے لیے درکار ہوتی ہے۔ اس کیی کو کسی محفوظ جگہ پر اسٹور کریں۔ اگر آپ اسے کھو دیتے ہیں، تو آپ اپنا اکاؤنٹ بحال نہیں کر سکیں گے۔ <learnMoreLink>مزید جانیں۔</learnMoreLink>"
+    "messageformat": "آپ کی ریکوری کیی"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "یہ کیی آپ کے اکاؤنٹ اور ڈیٹا کو بحال کرنے کے لیے درکار ہے۔ اسے کسی محفوظ جگہ پر اسٹور کریں اور کبھی کسی کے ساتھ شیئر نہ کریں۔ Signal آپ کو آپ کی بحالی کی کیی کے لیے کبھی میسج نہیں کرے گا۔ <learnMoreLink>مزید جانیں۔</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "بحالی کی کیی شیئر مت کریں"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "سمجھ گیا"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "کیی شیئر کریں"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "کیی شیئر مت کریں"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "اپنی بحالی کی کیی کسی کے ساتھ شیئر نہ کریں۔ اس سے وہ آپ کا اکاؤنٹ اپنے قبضے میں لے سکتے ہیں۔ <strong>Signal آپ کو آپ کی بحالی کی کیی کے لیے کبھی میسج نہیں</strong> کرے گا۔ ایسی چیٹ کا کبھی جواب نہ دیں جو Signal بننے کا ڈھونگ کر رہی ہو۔ <learnMoreLink>مزید جانیں۔</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "اپنی ریکوری کیی کی تصدیق کریں"
@@ -6521,7 +6533,7 @@
     "messageformat": "یہ کارروائی مکمل نہیں ہو سکی کیونکہ سسٹم کی توثیق ناکام ہو گئی ہے۔ براہ کرم دوبارہ کوشش کریں یا اپنی موبائل ڈیوائس پر Signal ایپ کھولیں اور اپنی بحالی کی کیی دیکھنے کے لیے بیک اپ سیٹنگز پر جائیں۔"
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "اس عمل کے لیے سسٹم کی توثیق کی درخواست کرتے وقت ایک خرابی پیش آئی۔"
   },
   "icu:Preferences__view-key": {
     "messageformat": "کیی دیکھیں"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "اپ ڈیٹ ڈاؤن لوڈ ہو گئی ہے"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "ایپ اسٹور پر جانے کے لیے کلک کریں"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "ایپ اسٹور پر جانے کے لیے کلک کریں"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "اپنے فون پر Signal کھولیں"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal ڈیسک ٹاپ اپ ڈیٹ ہونے میں ناکام، تاہم ایک نیا ورژن دستیاب ہے۔ {downloadUrl} پر جائیں اور دستی طور پر نیا ورژن انسٹال کریں، پھر یا تو سپورٹ سے رابطہ کریں یا اس مسئلے سے متعلق نقص فائل کریں۔"
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal لوگو"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "واپس جائیں"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "فون نمبر"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "اپنے اکاؤنٹ کی تصدیق کے لیے اپنا فون نمبر درج کریں۔"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "کیریئر ریٹس کا اطلاق ہو سکتا ہے۔"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "براہ کرم {duration} میں دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "فون نمبر"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "جاری رکھیں"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "کیا آپ کا مذکورہ بالا فون نمبر درست ہے؟"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "نمبر ترتیب کرے"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "جی ہاں"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "جاری رکھنے کے لیے تصدیق کریں کہ آپ انسان ہیں"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal پر اسپام کو روکنے میں مدد کے لئے ، براہ کرم تصدیق مکمل کریں۔ تصدیق کے بعد، آپ رجسٹریشن کے ساتھ جاری رکھ سکتے ہیں۔"
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "تصدیق کی دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "براؤزر میں تصدیق کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} میں تصدیق کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "اضافی تصدیق درکار ہے"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "براہ کرم رجسٹریشن جاری رکھنے کے لیے ایک اور کیپچا مکمل کریں۔"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "تصدیق کی دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "بعد میں دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "ابھی تصدیق مکمل نہیں ہو سکتی۔"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} میں دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "تصدیق میں خرابی"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "رجسٹریشن جاری رکھنے کے لیے دوبارہ تصدیق کرنے کی کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "تصدیقی کوڈ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "ہم نے جو کوڈ بھیجا ہے{phoneNumber}داخل کریں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "جاری رکھیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "کوڈ دوبارہ بھیجیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "{duration} میں کوڈ دوبارہ بھیجیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "مجھے فون کرنا"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "مجھے {duration} میں کال کریں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "غلط نمبر؟"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "رجسٹر کرنے میں دشواری کا سامنا ہے؟"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "غلط کوڈ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "آپ کا درج کردہ کوڈ غلط ہے۔ براہ کرم 6 ہندسوں پر مشتمل کوڈ کا جائزہ لیں اور دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "کوڈ غلط ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "آپ کا درج کردہ کوڈ درست نہیں ہے۔ براہ کرم کوڈ دوبارہ بھیجیں اور دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "کوڈ دوبارہ بھیجیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "نمبر ترتیب کرے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS بھیجنے سے قاصر ہیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "ہم آپ کو SMS کے ذریعے تصدیقی کوڈ بھیجنے سے قاصر ہیں۔ اس کے بجائے وائس کال کے ذریعے اپنا کوڈ حاصل کرنے کی کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "وائس کال"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "بعد میں دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "آپ کوڈ کو درج کرنے کے لیے بہت مرتبہ کوششیں کر چکے ہیں۔ {duration} میں دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "بہت زیادہ کوششیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "آپ کوڈ کو درج کرنے کے لیے بہت مرتبہ کوششیں کر چکے ہیں۔ براہ کرم کوڈ دوبارہ بھیجیں اور دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "کوڈ دوبارہ بھیجیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "نمبر ترتیب کرے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "کال کرنے سے قاصر ہیں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "ہم آپ کے درج کردہ فون نمبر پر کال نہیں کر سکے۔ یقینی بنائیں کہ فون نمبر درست ہو اور دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "کوڈ نہیں بھیجا جا سکتا"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "آپ کے درج کردہ فون نمبر پر تصدیقی کوڈ نہیں بھیجا جا سکتا۔ یقینی بنائیں کہ آپ کا درج کردہ نمبر درست ہو، یا ایک مختلف نمبر سے کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "بعد میں دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "ایک خرابی پیش آ گئی اور تصدیقی کوڈ نہیں بھیجا جا سکا۔ {duration} میں دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "اپنی پروفائل کو ترتیب دیں"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "پروفائلز آپ کا میسج موصول کرنے والے افراد، رابطوں، اور گروپس کو نظر آتی ہیں۔"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "مزید جانیں"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "تصویر لگاو"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "پہلا نام (ضروری)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "آخری نام (اختیاری)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "مجھے فون نمبر کے ذریعے کون تلاش کر سکتا ہے"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "تبدیل کریں"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "ہو گیا"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "جاری رکھیں"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "آپ کا اوتار"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "اپنا پن داخل کریں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "وہ پن درج کریں جو آپ نے اپنے اکاؤنٹ کے لیے تخلیق کی تھی۔ یہ آپ کے SMS کے تصدیقی کوڈ سے مختلف ہے۔ <needHelp>مدد درکار ہے؟</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "اپنا پن داخل کریں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "غلط پن"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {غلط PIN باقی{triesRemaining,number} کوشش} other {غلط PIN باقی {triesRemaining,number}کوششیں}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "مدد چاہیے؟"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "آپ کی پِن آپ کی طرف سے تخلیق کردہ 4+ ہندسوں کا کوڈ ہے جو کہ عددی یا حرفی عددی ہو سکتا ہے۔ اگر آپ اپنی پِن یاد کرنے سے قاصر ہیں، تو آپ ایک نیا تخلیق کر سکتے ہیں۔ آپ اپنا اکاؤنٹ رجسٹر اور استعمال کر سکتے ہیں تاہم آپ کچھ محفوظ کردہ سیٹنگز جیسے کہ اپنی پروفائل کی معلومات سے محروم ہو جائیں گے۔ <learnMore>مزید جانیں</learnMore>۔"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "آپ کی پِن آپ کی طرف سے تخلیق کردہ 4+ ہندسوں کا کوڈ ہے جو کہ عددی یا حرفی عددی ہو سکتا ہے۔ اگر آپ اپنی پِن یاد کرنے سے قاصر ہیں، تو آپ کو اپنا اکاؤنٹ دوبارہ رجسٹر کروانے کے لیے 7 دن تک انتظار کرنا ہو گا۔ <learnMore>مزید جانیں</learnMore>۔"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "چھوڑیں اور نیا پن بنائیں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "سپورٹ سے رابطہ کریں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "غلط پن"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {آپ کی {triesRemaining,number} کوشش باقی ہے۔ اگر آپ کی کوششیں ختم ہو جاتی ہیں، تو آپ نئی پن تخلیق کر سکتے ہیں۔ آپ رجسٹر کر سکتے ہیں اور اپنا اکاؤنٹ استعمال کر سکتے ہیں لیکن آپ اپنی کچھ محفوظ کردہ سیٹنگز جیسے اپنی پروفائل کی معلومات سے محروم ہو جائیں گے۔ <learnMore>مزید جانیں</learnMore>۔} other {آپ کی {triesRemaining,number} کوششیں باقی ہیں۔ اگر آپ کی کوششیں ختم ہو جاتی ہیں، تو آپ نئی پن تخلیق کر سکتے ہیں۔ آپ رجسٹر کر سکتے ہیں اور اپنا اکاؤنٹ استعمال کر سکتے ہیں لیکن آپ اپنی کچھ محفوظ کردہ سیٹنگز جیسے اپنی پروفائل کی معلومات سے محروم ہو جائیں گے۔ <learnMore>مزید جانیں</learnMore>۔}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {آپ کی {triesRemaining,number} کوشش باقی ہے۔ اگر آپ کی کوششیں ختم ہو جاتی ہیں، تو آپ کا اکاؤنٹ 7 دنوں کے لیے لاک ہو جائے گا۔ غیر فعالیت کے 7 دنوں بعد، آپ اپنی پن کے بغیر دوبارہ رجسٹر کر سکتے ہیں۔ تمام مواد حذف کر دیا جائے گا۔ <learnMore>مزید جانیں</learnMore>۔} other {آپ کی {triesRemaining,number} کوششیں باقی ہیں۔ اگر آپ کی کوششیں ختم ہو جاتی ہیں، تو آپ کا اکاؤنٹ 7 دنوں کے لیے لاک ہو جائے گا۔ غیر فعالیت کے 7 دنوں بعد، آپ اپنی پن کے بغیر دوبارہ رجسٹر کر سکتے ہیں۔ تمام مواد حذف کر دیا جائے گا۔ <learnMore>مزید جانیں</learnMore>۔}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "غلط پن"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "آپ کے پاس PIN کے اندازے ختم ہوچکے ہیں ، لیکن آپ پھر بھی نیا پن بنا کر اپنے Signal اکاؤنٹ تک رسائی حاصل کرسکتے ہیں۔ آپ کی رازداری اور حفاظت کے لئے آپ کا کھاتہ کسی بھی محفوظ شدہ معلومات یا ترتیبات کے بغیر بحال کیا جائے گا۔"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "نیا PIN بنائیں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "پن ز کے بارے میں مزید پڑھیں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "پِن چھوڑ دیں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "PIN اندراج چھوڑ دیں؟"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "چھوڑیں اور نیا پن بنائیں"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "اپنا پن بنائیں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "پِنز آپ کو اپنا اکاؤنٹ بحال کرنے اور Signal کے ساتھ آپ کی معلومات کو انکرپٹ کردہ رکھنے میں مدد کرتے ہیں۔ <learnMore>مزید جانیں</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "اپنا پن بنائیں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "پن کم از کم 4 حروف کا ہونا ضروری ہے"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "جاری رکھیں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "مینو کھولیں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "پِنز سے متعلق مزید"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "PIN کو غیر فعال کریں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "انتباہ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "اگر آپ PIN کو غیر فعال کردیتے ہیں تو ، آپ جب تک Signal کو دوبارہ رجسٹر کرتے ہیں تو آپ تمام ڈیٹا کو کھو دیں گے جب تک کہ آپ اسے کسی دوسرے iOS آلہ سے منتقل نہ کریں۔ جب PIN غیر فعال ہو تو آپ رجسٹریشن لاک آن نہیں کرسکتے ہیں۔"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "PIN کو غیر فعال کریں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal کے پِنز سے متعلق"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "پِنز آپ کی معلومات کو انکرپٹ کردہ Signal کے ساتھ اسٹور رکھتے ہیں تاکہ ان تک صرف آپ رسائی حاصل کر سکیں۔ جب آپ دوبارہ انسٹال کرتے ہیں تو آپ کی پروفائل، سیٹنگز اور رابطے بحال ہو جائیں گے۔"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "مزید جانیں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "اپنے پِن کی تصدیق کریں"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "اپنا حالیہ تخلیق کردہ پِن دوبارہ درج کریں۔"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "اپنا پن داخل کریں"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "اکاؤنٹ مقفل ہے"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "آپ کی پرائیویسی اور سکیورٹی کی حفاظت کے لیے آپ کا اکاؤنٹ لاک کر دیا گیا ہے۔ آپ کا اکاؤنٹ 7 دن تک غیر فعال رہنے کے بعد آپ اپنی پن کے بغیر یہ فون نمبر دوبارہ رجسٹر کر سکیں گے۔ تمام مواد حذف کر دیا جائے گا۔"
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "مختلف نمبر استعمال کریں"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "لاک شدہ اکاؤنٹس کے بارے میں جانیں"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "اپ ڈیٹ درکار ہے"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "رجسٹریشن جاری رکھنے کے لیے، براہ کرم Signal کے تازہ ترین ورژن پر اپ ڈیٹ کریں۔"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "اَپ ڈیٹ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "منسوخ کریں"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "اپنا کنیکشن چیک کریں"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "جاری رکھنے کے لیے، اپنے کمپیوٹر کا انٹرنیٹ کنیکشن چیک کریں اور دوبارہ کوشش کریں۔"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "ٹھیک ہے"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "رجسٹریشن مکمل نہیں ہو سکی"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "ایک خرابی واقع ہوئی ہے اور رجسٹریشن مکمل نہیں ہو سکتی۔ اگر یہ مسئلہ برقرار رہتا ہے، تو براہ کرم سپورٹ سے رابطہ کریں۔"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "دوبارہ کوشش کریں"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "سپورٹ سے رابطہ کریں"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal بند نہیں کی جا سکتی۔",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "آپ کے کنکشنز آپ کا نام اور تصویر دیکھ سکتے ہیں، اور \"میری سٹوری\" پر موجود تصاویر دیکھ سکتے ہیں تاوقتیکہ آپ اسے ان سے چھپائیں"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "حذف کرنا آپ کی ڈیوائسز پر سنک کر دیا گیا ہے"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "جب آپ میسیجز یا چیٹس حذف کرتے ہیں، تو وہ آپ کی تمام ڈیوائسز سے حذف کر دیے جائیں گے۔"
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "سمجھ گیا"
   },
   "icu:Stories__title": {
     "messageformat": "سٹوریز"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "آپ کی معلومات پرائیویٹ ہے"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>جب آپ عطیہ کرتے ہیں تو Signal آپ کی کوئی بھی ذاتی معلومات جمع یا محفوظ نہیں کرتا۔</paragraph><paragraph>ہم آپ کے عطیات موصول کرنے کے لیے Stripe کو اپنی پیمنٹس کے پروسیسر کے طور پر استعمال کرتے ہیں۔ آپ وہاں جو بھی معلومات فراہم کرتے ہیں ہم ان تک رسائی نہیں رکھتے، اسٹور، یا محفوظ نہیں کرتے۔</paragraph><paragraph>Signal آپ کے عطیے کو آپ کے Signal کے اکاؤنٹ کے ساتھ منسلک نہیں کرتا اور نہ ہی کر سکتا ہے۔</paragraph><paragraph>آپ کی سپورٹ کے لیے آپ کا شکریہ!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "ایک خود مختار غیر منافع بخش ایپ کے طور پر، Signal نجی میسجنگ اور کالز کی فراہمی کے لیے پُرعزم ہے۔ کوئی اشتہارات، کوئی ٹریکرز، کوئی نگرانی نہیں۔ Signal کو سپورٹ کرنے کے لیے ابھی عطیہ کریں۔"
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Signal کو سپورٹ کرنے کے لیے آپ کا شکریہ۔ آپ کی شراکت دنیا بھر کے لاکھوں افراد کے لیے آزاد اظہارِ رائے کے تحفظ اور محفوظ عالمی کمیونیکیشن کے مشن کو تقویت دیتی ہے اور یہ سب اوپن سورس پرائیویسی ٹیکنالوجی کے ذریعے ممکن ہوتا ہے۔ اگر آپ امریکہ کے رہائشی ہیں، تو براہ کرم اس رسید کو اپنے ٹیکس ریکارڈز کے لیے محفوظ رکھیں۔ Signal ٹیکنالوجی فاؤنڈیشن امریکہ میں انٹرنل ریوینیو کوڈ کے سیکشن 501c3 کے تحت ٹیکس سے مستثنیٰ غیر منفعتی تنظیم ہے۔ ہماری فیڈرل ٹیکس کی ID 82-4506840 ہے۔"
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "آپ آف لائن ہیں۔ براہ کرم عطیہ مکمل کرنے کے لیے انٹرنیٹ سے کنیکٹ کریں۔"
@@ -8259,10 +8673,16 @@
     "messageformat": "معمولی تبدیلیاں کی گئیں، بگ ٹھیک کیے گئے، اور کارکردگی اور بھی بہتر بنائی گئی ہے۔ Signal استعمال کرنے کے لیے شکریہ!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "اب رائے شماری انفرادی چیٹس میں بھی تخلیق کی جا سکتی ہے۔"
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "• گروپ ایڈمنز اب گروپ سیٹنگز میں \"گروپ ختم کریں\" کے نئے آپشن کے ساتھ چیٹس کو ختم کر سکتے ہیں۔ گروپ ختم کرنا گروپ ممبرز کو میسجز بھیجنے یا کالز کا آغاز کرنے سے روکتا ہے، اور اس کے علاوہ مدعو کرنے کو بھی غیر فعال کرتا ہے۔ اب آپ یقینی بنا سکتے ہیں کہ سب لوگ صحیح تھریڈ میں رہیں اور آپ پچھلے سال کا سلائی کڑھائی والا گروپ ختم کر کے نیا گروپ بنائیں۔"
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "غائب ہونے والے کال ایونٹس متعارف کروائے جا رہے ہیں: اس اپ ڈیٹ کو انسٹال کرنے کے بعد چھوٹ جانے والی، کی جانے والی، اور موصول ہونے والی کالز اب خود کار طور پر کسی بھی ایسی چیٹ سے غائب ہو جائیں گی جہاں غائب ہونے والے میسجز فعال ہوں گے۔"
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "اب آپ انسٹال کردہ اسٹیکر پیکس کو دوبارہ ترتیب دے سکتے ہیں تاکہ آپ کے نئے پسندیدہ اسٹیکرز فہرست میں پیچھے نہ رہ جائیں۔"
   }
 }

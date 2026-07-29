@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "გასუფთავება"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "ჯგუფში დამატება"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "უცნობი კონტაქტი"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "წაშლილი მონაცემები"
   },
   "icu:unknownContactShort": {
     "messageformat": "უცნობი"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} წაუკითხავი შეტყობინება} other {{count,number} წაუკითხავი შეტყობინება}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "ყველას წაკითხულად მონიშვნა"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "ჩატისთვის პინის გაუქმება"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "მაქსიმუმ 4 ჩატის აპინვა შეგიძლია"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {მაქსიმუმ {maxPinnedConversations,number} ჩატის აპინვა შეგიძლია} other {მაქსიმუმ {maxPinnedConversations,number} ჩატის აპინვა შეგიძლია}}"
   },
   "icu:view": {
     "messageformat": "ნახვა"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "ამ ჩატის ყველა შეტყობინება შენი ყველა მოწყობილობიდან წაიშლება."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "ჯგუფის დატოვება"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "ნაწილობრივ გაიგზავნა, დააჭირე დეტალებისთვის"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "ნაწილობრივ წაიშალა, დააჭირე თავიდან საცდელად"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "ნაწილობრივ წაიშალა, დეტალებისთვის დააჭირე"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "ჩამოტვირთვა ვერ მოხერხდა"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "ამ ჯგუფში წევრის იარლიყების დაყენება მხოლოდ ადმინისტრატორებს შეუძლიათ."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "ეს შეტყობინება იქნა წაშლილი."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "ადმინისტრატორმა {admin} წაშალა ეს წერილი"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "სტიკერების ნაკრების გადმოწერა ვერ მოხერხდა"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "ხელმისაწვდომი"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "სტიკერების ნაკრები ვერ მოიძებნა, დაამატე სტიკერები, რომ მეგობრებს გაუგზავნო."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "დაყენებული"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "გადმოწერილი სტიკერები ვერ მოიძებნა"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "დაამატე სტიკერები"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal-ის მხატვრების სტიკერების სერიები"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal-ის მხატვრების სტიკერები არაა ხელმისაწვდომი"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "მიღებული სტიკერები"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "შენთან გაზიარებული"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "სტიკერები შემომავალი შეტყობინებებიდან აქ გამოჩნდება"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "როცა ვინმესგან სტიკერს მიიღებ, სტიკერების ნაკრები აქ გამოჩნდება."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "გადმოწერა"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "დაყენებული"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "წაშლა"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "ამ სტიკერების ნაკრების ხელახლა გადმოწერა შეიძლება ვერ შეძლო, თუ მათი შემცველი შეტყობინება აღარ გაქვს."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "ყველა"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "ჩემი სტიკერები"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "დამატება"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "გათიშვა"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "გადაიტანე სტიკერების ნაკრების დასაორგანიზებლად"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal-ის მხატვრების სერიების სტიკერების ნაკრებები"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "მიღებული სტიკერების ნაკრებები"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "გადმოწერილი სტიკერების ნაკრებები"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "სტიკერების ნაკრები"
@@ -2835,10 +2865,10 @@
     "messageformat": "სტიკერი ემოჯის გარეშე"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "სტიკერების ნაკრები {author}-(ი)სგან"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "ნაკრების ნახვა"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "სტიკერის დამატება"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "პასუხი"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "გაგზავნა"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "სტიკერი"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "გაუქმება"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "გაფართოება"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "ფაილის მიმაგრება"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "ფოტოები & ვიდეოები"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "არჩეული შეტყობინების გადაგზავნა"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {წავშალოთ შეტყობინება?} other {წავშალოთ {count,number} შეტყობინება?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {გსურს, არჩეული წერილი წაშალო?} other {გსურს, არჩეული {count,number} წერილი წაშალო?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {ვისთვის გსურს ამ შეტყობინების წაშლა?} other {ვისთვის გსურს ამ წერილების წაშლა?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {რომელი მოწყობილობებიდან გსურს ამ წერილის წაშლა?} other {რომელი მოწყობილობებიდან გსურს ამ წერილების წაშლა?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {ეს წერილი შენი ყველა მოწყობილობიდან წაიშლება.} other {ეს წერილები შენი ყველა მოწყობილობიდან წაიშლება.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "ჩემთან წაშლა"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "წაშლა ამ მოწყობილობიდან"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "ყველასთან წაშლა"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Signal-ის ბოლო ვერსიის მქონე ჯგუფის წევრები ნახავენ, რომ ეს წერილი წაშალე.} other {Signal-ის ბოლო ვერსიის მქონე ჯგუფის წევრები ნახავენ, რომ ეს წერილები წაშალე.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "ყველა მოწყობილობიდან წაშლა"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "წაშლა"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "შეიყვანე გასაღები"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "ჩაიწერე შენი აღდგენის გასაღები"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "ეს გასაღები საჭიროა შენი ანგარიშისა და მონაცემების აღსადგენად. შეინახე გასაღები უსაფრთხო ადგილას. თუ მას დაკარგავ, შენი ანგარიშის აღდგენას ვეღარ შეძლებ. <learnMoreLink>გაიგე მეტი.</learnMoreLink>"
+    "messageformat": "შენი აღდგენის გასაღები"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "ეს გასაღები საჭიროა შენი ანგარიშისა და მონაცემების აღსადგენად. სადმე უსაფრთხო ადგილას შეინახე და არავის გაუზიარო. Signal-ი არასდროს მოგწერს შენი აღდგენის გასაღების მოთხოვნით. <learnMoreLink>გაიგე მეტი.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "არ გააზიარო აღდგენის გასაღები"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "გასაგებია"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "გასაღების გაზიარება"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "არ გააზიარო გასაღები"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "არავის გაუზიარო აღდგენის გასაღები. ეს მათ საშუალებას მისცემს შენი ანგარიში დაისაკუთრონ. <strong>Signal-ი არასდროს მოგწერს</strong> შენი აღდგენის გასაღების მოთხოვნით. არასდროს უპასუხო ჩატს, რომელიც თავს Signal-ად ასაღებს. <learnMoreLink>გაიგე მეტი.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "დაადასტურე შენი აღდგენის გასაღები"
@@ -6521,7 +6533,7 @@
     "messageformat": "ამ ქმედების დასრულება ვერ შევძელით, რადგან სისტემის ავტორიზაცია ვერ მოხერხდა. გთხოვთ, თავიდან სცადო, ან შენს მობილურზე Signal-ის აპში სათადარიგო ასლების პარამეტრებში შეხვიდე და აღდგენის გასაღები ნახო."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "ამ მოქმედებისთვის სისტემის ავტორიზაციის მოთხოვნისას ხარვეზი დაფიქსირდა."
   },
   "icu:Preferences__view-key": {
     "messageformat": "გასაღების ნახვა"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "განახლება გადმოწერილია"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "დააწკაპუნე App Store-ზე გადასასვლელად"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "დააწკაპუნე App Store-ზე გადასასვლელად"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "გახსენი Signal-ი შენს ტელეფონში"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop-ის განახლება ვერ მოხერხდა, მაგრამ ახალი ვერსია ხელმისაწვდომია. გადადი {downloadUrl}-ზე და ახალი ვერსია ხელით გადმოწერე, შემდეგ ან მხარდაჭერის გუნდს დაუკავშირდი, ან ამ პრობლემის შესახებ განაცხადე."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal-ის ლოგო"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "უკან"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "ტელეფონის ნომერი"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "შენი ანგარიშის ვერიფიკაციისთვის შენი მობილურის ნომერი შეიყვანე."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "შეიძლება საფასური დაგეკისროს."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "გთხოვთ, {duration}-ში თავიდან სცადო"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "ტელეფონის ნომერი"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "გაგრძელება"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "სწორია თუ არა თქვენი ზემოთ მოცემული ტელეფონის ნომერი?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "ნომრის რედაქტირება"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "დიახ"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "გასაგრძელებლად დაადასტურე, რომ ადამიანი ხარ"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal-ზე სპამის თავიდან ასაცილებლად, გთხოვთ, დაასრულო ვერიფიკაცია. ვერიფიკაციის შემდეგ რეგისტრაციის გაგრძელებას შეძლებ."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "ვერიფიკაციის თავიდან ცდა"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "ბრაუზერში ვერიფიკაცია"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "გაიარე ვერიფიკაცია {duration}-ში"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "საჭიროა დამატებითი ვერიფიკაცია"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "გთხოვთ, კიდევ ერთხელ გაიარო captcha, რათა რეგისტრაცია განაგრძო."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "სცადე ვერიფიკაცია თავიდან"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "მოგვიანებით სცადე"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "რეგისტრაციის დასრულება ახლა შეუძლებელია."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "დაელოდე {duration} და თავიდან სცადე"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "ვერიფიკაციის ხარვეზი"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "რეგისტრაციის გასაგრძელებლად ვერიფიკაცია თავიდან სცადე."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "სცადეთ ახლიდან"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "ვერიფიკაციის კოდი"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "შეიყვანეთ კოდი, რომელიც გამოვგზავნეთ {phoneNumber}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "გაგრძელება"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "კოდის თავიდან გაგზავნა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "კოდის თავიდან გაგზავნა {duration}-ში"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "დამირეკეთ"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "დამირეკეთ {duration}-ში"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "ნომერი არასწორია?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "ვერ რეგისტრირდები?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "არასწორი კოდი"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "შეყვანილი კოდი არასწორია. გთხოვთ, 6-ნიშნა კოდი გადაამოწმო და ისევ სცადო."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "კოდი არასწორია"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "შენ მიერ შეყვანილი კოდი მოქმედი არაა. გთხოვთ, კოდი თავიდან გაიგზავნო და ისევ სცადო."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "კოდის თავიდან გაგზავნა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "ნომრის რედაქტირება"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS-ის გაგზავნა ვერ მოხერხდა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "SMS-ით ვერიფიკაციის კოდი ვერ გამოგიგზავნეთ. სცადე კოდი ხმოვანი ზარით მიიღო."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "ხმოვანი ზარი"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "მოგვიანებით სცადე"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "კოდის შეყვანა ზედმეტად ბევრჯერ სცადე. დაელოდე {duration} და თავიდან სცადე."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "ძალიან ბევრი მცდელობა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "კოდის შეყვანა ზედმეტად ბევრჯერ სცადე. გთხოვთ, კოდი თავიდან გაიგზავნო და ისევ სცადო."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "კოდის თავიდან გაგზავნა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "ნომრის რედაქტირება"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "ზარის განხორციელება ვერ მოხერხდა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "შეყვანილ მობილურის ნომერზე ვერ დავრეკეთ. დარწმუნდი, რომ მობილურის ნომერი სწორია და ისევ სცადე."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "კოდის გაგზავნა ვერ მოხერხდა"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "შეყვანილ მობილურის ნომერზე ვერიფიკაციის კოდის გაგზავნა ვერ მოვახერხეთ. დარწმუნდი, რომ მობილურის ნომერი სწორია ან სხვა ნომერი სცადე."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "მოგვიანებით სცადე"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "ხარვეზი დაფიქსირდა და ვერიფიკაციის კოდის გამოგზავნა ვერ მოხერხდა. დაელოდე {duration} და თავიდან სცადე."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "შექმენი შენი პროფილი"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "შენს პროფილს ხედავენ შენი კონტაქტები, ჯგუფები და ის ადამიანები, ვისთანაც მიმოწერა გაქვს."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "გაიგე მეტი"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "ფოტოს დამატება"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "სახელი (სავალდებულო)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "გვარი (არასავალდებულო)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "ვის შეუძლია მობილურის ნომრით მიპოვოს"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "შეცვლა"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "შესრულებულია"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "გაგრძელება"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "შენი ავატარი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "შეიყვანე შენი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "შეიყვანე შენი ანგარიშისთვის შექმნილი პინ-კოდი. ის განსხვავდება შენი SMS ვერიფიკაციის კოდისგან. <needHelp>დახმარება გჭირდება?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "შეიყვანე შენი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "არასწორი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {არასწორი პინ-კოდი. დაგრჩა {triesRemaining,number} მცდელობა.} other {არასწორი პინ-კოდი. დაგრჩა {triesRemaining,number} მცდელობა.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "დახმარება გჭირდება?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "შენი პინ-კოდი 4+ ციფრიანი კოდია, რომელიც შეიძლება იყოს ციფრული ან ანბანურ-ციფრული. თუ შენს პინ-კოდს ვერ იხსენებ, შეგიძლია ახალი შექმნა. შეგიძლია დარეგისტრირდე და გამოიყენო შენი ანგარიში, მაგრამ დაკარგავ ზოგიერთ შენახულ პარამეტრს, მაგალითად, შენი პროფილის ინფორმაციას. <learnMore>გაიგე მეტი</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "შენი პინ-კოდი 4+ ციფრიანი კოდია, რომელიც შეიძლება იყოს ციფრული ან ანბანურ-ციფრული. თუ შენს პინ-კოდს ვერ იხსენებ, შენი ანგარიშის თავიდან დასარეგისტრირებლად 7 დღით მოცდა მოგიწევს. <learnMore>გაიგე მეტი</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "გამოტოვება და ახალი პინ-კოდის შექმნა"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "მხარდაჭერის გუნდთან დაკავშირება"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "არასწორი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {დაგრჩა {triesRemaining,number} მცდელობა. თუ მცდელობები ამოგეწურება, შეგიძლია ახალი პინ-კოდი შექმნა. შეგიძლია დარეგისტრირდე და გამოიყენო შენი ანგარიში, მაგრამ დაკარგავ ზოგიერთ შენახულ პარამეტრს, მაგალითად, შენი პროფილის ინფორმაციას. <learnMore>გაიგე მეტი</learnMore>.} other {დაგრჩა {triesRemaining,number} მცდელობა. თუ მცდელობები ამოგეწურება, შეგიძლია ახალი პინ-კოდი შექმნა. შეგიძლია დარეგისტრირდე და გამოიყენო შენი ანგარიში, მაგრამ დაკარგავ ზოგიერთ შენახულ პარამეტრს, მაგალითად, შენი პროფილის ინფორმაციას. <learnMore>გაიგე მეტი</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} ცდა დაგრჩა. თუ ცდები გამოგელევა, შენს ანგარიშს 7 დღით დავბლოკავთ. 7 დღის უმოქმედობის შემდეგ, პინ-კოდის გარეშე, თავიდან დარეგისტრირებას შეძლებ. კონტენტი სრულად წაიშლება. <learnMore>გაიგე მეტი</learnMore>.} other {{triesRemaining,number}ცდა დაგრჩა. თუ ცდები გამოგელევა, შენს ანგარიშს 7 დღით დავბლოკავთ. 7 დღის უმოქმედობის შემდეგ, პინ-კოდის გარეშე, თავიდან დარეგისტრირებას შეძლებ. კონტენტი სრულად წაიშლება. <learnMore>გაიგე მეტი</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "არასწორი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "პინ-კოდის გამოცნობის ცდები ამოგეწურა, მაგრამ შენი Signal-ის მონაცემებზე წვდომა მაინც გექნება ახალი პინ-კოდის შექმნით. კონფიდენციალურობისა და უსაფრთხოებისთვის, შენი მონაცემები აღდგება შენახული პროფილის ინფორმაციის ან პარამეტრების გარეშე."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "შექმენი ახალი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "გაიგე მეტი პინ-კოდებზე"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "პინ-კოდის გამოტოვება"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "გამოტოვოთ პინ-კოდის შეყვანა?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "გამოტოვება და ახალი პინ-კოდის შექმნა"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "შექმენი შენი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "პინ-კოდები დაგეხმარება აღადგინო შენი ანგარიში და Signal-მა შენი ინფორმაცია დაშიფრულად შეინახოს. <learnMore>გაიგე მეტი</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "შექმენი შენი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "პინ-კოდი მინიმუმ 4 სიმბოლოსგან უნდა შედგებოდეს"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "გაგრძელება"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "მენიუს გახსნა"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "მეტი ინფორმაცია პინ-კოდების შესახებ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "პინ-კოდის გამორთვა"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "გაფრთხილება"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "თუ პინ-კოდს გამორთავ, Signal-ზე ხელახლა დარეგისტრირებისას ყველა მონაცემს დაკარგავ, თუ მას სხვა iOS მოწყობილობიდან არ გადმოიტან. რეგისტრაციის დაბლოკვას ვერ ჩართავ, სანამ პინ-კოდი გამორთულია."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "პინ-კოდის გამორთვა"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal-ის პინ-კოდების შესახებ"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "პინ-კოდები Signal-ით შენახულ ინფორმაციას დაშიფრულად ინახავენ, რათა მხოლოდ შენ გქონდეს მასზე წვდომა. შენი პროფილი, პარამეტრები და კონტაქტები Signal-ის ხელახლა ინსტალაციისას აღდგება."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "გაიგე მეტი"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "დაადასტურე შენი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "თავიდან ჩაწერე პინ-კოდი, რომელიც ახლახანს შექმენი."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "შეიყვანე შენი პინ-კოდი"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "მონაცემები დაბლოკილია"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "შენი მონაცემები დაიბლოკა მათი კონფიდენციალურობისა და უსაფრთხოების დასაცავად. შენს პროფილზე 7-დღიანი უმოქმედობის შემდეგ, პინ-კოდის გარეშე შეძლებ ხელახლა დარეგისტრირებას, ამ ტელეფონის ნომრით. კონტენტი მთლიანად წაიშლება."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "სხვა ნომერი გამოიყენე"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "გაიგე მეტი დალუქული ანგარიშების შესახებ"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "საჭიროა განახლება"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "გთხოვთ, რეგისტრაციის გასაგრძელებლად Signal-ი უახლეს ვერსიამდე განაახლო."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "განახლება"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "გაუქმება"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "შეამოწმე ინტერნეტ კავშირი"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "გასაგრძელებლად, შეამოწმე შენი კომპიუტერის ინტერნეტ კავშირი და თავიდან სცადე."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "რეგისტრაცია ვერ დასრულდა"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "ხარვეზი დაფიქსირდა და რეგისტრაცია ვერ დასრულდა. თუ პრობლემა არ მოგვარდა, გთხოვთ, მხარდაჭერის გუნდს დაუკავშირდე."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "სცადეთ ახლიდან"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "მხარდაჭერის გუნდთან დაკავშირება"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal-ის დახურვა შეუძლებელია.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "შენს კონტაქტებს შეუძლიათ ნახონ შენი სახელი და ფოტო, და “ჩემი Story-ი”-ს პოსტები მანამ, სანამ ამას მათთვის არ დამალავ"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "წაშლა შენს ყველა მოწყობილობაზეა დასინქრონიზებული"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "როცა შეტყობინებებს ან ჩატებს შლი, ისინი შენს ყველა მოწყობილობაზე იშლება."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "გასაგებია"
   },
   "icu:Stories__title": {
     "messageformat": "Stories-ები"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "შენი ინფორმაცია კონფიდენციალურია"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal-ი არ აგროვებს და არ ინახავს შენს პირად ინფორმაციას, როცა დონაციას აკეთებ.</paragraph><paragraph>შენი დონაციების მისაღებად Stripe-ს ვიყენებთ, როგორც გადახდის დამმუშავებელს. ჩვენ არ გვაქვს წვდომა შენ მიერ მათთვის მიწოდებულ ინფორმაციაზე და მას არ ვინახავთ.</paragraph><paragraph>Signal-ი არ და ვერ აკავშირებს შენს დონაციას შენს Signal-ის ანგარიშთან.</paragraph><paragraph>მადლობა მხარდაჭერისთვის!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "როგორც დამოუკიდებელი არაკომერციული ორგანიზაცია, Signal-ი კონფიდენციალურ მიმოწერასა და ზარებს უზრუნველყოფს. არანაირი რეკლამა, არანაირი ტრეკერები, არანაირი თვალთვალი. გააკეთე დონაცია დღეს, რომ Signal-ს მხარი დაუჭირო."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "მადლობა Signal-ის მხარდაჭერისთვის. შენი წვლილი ხელს უწყობს გამოხატვის თავისუფლების დაცვისა და მთელ მსოფლიოში მილიონობით ადამიანისთვის უსაფრთხო გლობალური კომუნიკაციის უზრუნველყოფის მისიის განხორციელებას ღია კოდის კონფიდენციალურობის ტექნოლოგიების მეშვეობით. თუ შეერთებული შტატების რეზიდენტი ხარ, გთხოვთ, ეს ქვითარი შენი საგადასახადო ჩანაწერებისთვის შეინახო. Signal-ის ტექნოლოგიების ფონდი არის გადასახადებისგან გათავისუფლებული არაკომერციული ორგანიზაცია შეერთებულ შტატებში, Internal Revenue Code-ის 501c3 მუხლის შესაბამისად. ჩვენი ფედერალური საგადასახადო ID არის 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "ონლაინ არ ხარ. გთხოვთ, დონაციის შესასრულებლად ინტერნეტს დაუკავშირდე."
@@ -8259,10 +8673,16 @@
     "messageformat": "მცირე შესწორებები, ბაგების გამოსწორება და წარმადობის გაუმჯობესება. მადლობას გიხდით სიგნალის გამოყენებისთვის!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "ახლა გამოკითხვების შექმნა ინდივიდუალურ ჩატებშიც შეიძლება. გაუგზავნე ვარიანტების ჩამონათვალი მეგობარს, რომელიც ორჭოფობს ან ჰკითხე ქრაშს, მოსწონხარ თუ არა."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "ჯგუფის ადმინისტრატორებს ახლა უკვე შეუძლიათ ჯგუფის პარამეტრებიდან ახალი \"ჯგუფის გაუქმების\" ოფციით ჩატი დაასრულონ. ჯგუფის გაუქმების შემდეგ წევრები წერილებს ვეღარ გაგზავნიან, ზარებს ვეღარ წამოიწყებენ და ვერც ახალი წევრების მოწვევას შეძლებენ. ახლა შეგიძლია დარწმუნებული იყო, რომ წინა წლის ჩატები გაუქმებული იქნება, სანამ ამ წლისთვის ახალს შექმნი."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "წარმოგიდგენთ გაქრობად ზარის აქტივობებს: გამოტოვებული, გამავალი და შემომავალი ზარები, რომლებიც ამ განახლების გადმოწერის შემდეგ განხორციელდება, ავტომატურად გაქრება ყველა ჩატში, რომელშიც გაქრობადი შეტყობინებებია ჩართული."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "ახლა შეგიძლია სტიკერების ნაკრებები დააორგანიზო, რომ შენი ფავორიტები სიის ბოლოში არ მოხვდეს."
   }
 }

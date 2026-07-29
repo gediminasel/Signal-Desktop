@@ -160,7 +160,7 @@
 
     &--missing {
       @include mixins.color-svg(
-        '../images/full-screen-flow/alert-outline.svg',
+        '../images/alert-outline.svg',
         variables.$color-gray-25
       );
     }
@@ -332,9 +332,10 @@
       width: 100%;
     }
 
-    @include mixins.keyboard-mode {
-      &:focus {
-        outline: 4px solid variables.$color-ultramarine;
+    &:focus {
+      outline: none;
+      @include mixins.keyboard-mode {
+        @include mixins.axo-focus-ring;
       }
     }
 

@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "அழி"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "ஒரு குழுவில் சேர்க்கவும்"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "தெரியாத தொடர்பு"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "அழிக்கப்பட்ட கணக்கு"
   },
   "icu:unknownContactShort": {
     "messageformat": "முன் தெரிந்திராத"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} படிக்காத செய்தி} other {{count,number} படிக்காத செய்திகள்}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "அனைத்தையும் படித்தாக குறியிடு"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "சாட்டின் பின்னை அகற்று"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "4 சாட்ஸ் வரை மட்டுமே பின் செய்ய முடியும்"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {நீங்கள் அதிகபட்சம் {maxPinnedConversations,number} உரையாடல் வரை பின் செய்யலாம்} other {நீங்கள் அதிகபட்சம் {maxPinnedConversations,number} உரையாடல்கள் வரை பின் செய்யலாம்}}"
   },
   "icu:view": {
     "messageformat": "காண்க"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "இந்தச் சாட்டில் உள்ள அனைத்து மெசேஜ்களும் உங்கள் எல்லா சாதனங்களிலிருந்தும் அழிக்கப்படும்."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "குழுவிலுருந்து விலகு"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "சிலருக்கு அனுப்பப்பட்டது, விவரங்களுக்கு இங்கே தட்டவும்"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "ஓரளவு நீக்கப்பட்டது, மீண்டும் முயற்சிக்க கிளிக் செய்யவும்"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "பகுதியளவு நீக்கப்பட்டது, விவரங்களுக்குக் கிளிக் செய்யவும்"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "பதிவிறக்க முடியவில்லை"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "இந்தத் தொகுப்பில் நிர்வாகிகள் மட்டுமே உறுப்பினரின் பதவி நிலையைச் சேர்க்க முடியும்."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "இந்த மெசேஜ் நீக்கப்பட்டது."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "நிர்வாகி {admin} இந்த மெசேஜை நீக்கினார்"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "ஸ்டிக்கர் பேக் நிறுவ முடியவில்லை"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "கிடைப்பவை"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "ஸ்டிக்கர் பேக்குகள் இல்லை, உங்கள் நண்பர்களுக்கு அனுப்ப ஸ்டிக்கர்களைச் சேர்க்கவும்."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "நிறுவப்பட்டவை"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "ஸ்டிக்கர்கள் எதுவும் நிறுவப்படவில்லை"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "ஸ்டிக்கர்களைச் சேர்"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "சிக்னல் கலைஞர் தொடர்"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal ஆர்ட்டிஸ்ட் ஸ்டிக்கர்கள் கிடைக்கும் வசதி இல்லை "
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "நீங்கள் பெற்ற ஸ்டிக்கர்கள்"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "உங்களிடன் பகிரப்பட்டவை"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "உள்வரும் செய்திகளின் ஸ்டிக்கர்கள் இங்கே தோன்றும்"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "நீங்கள் ஒருவரிடமிருந்து ஸ்டிக்கரைப் பெற்றால், ஸ்டிக்கர் பேக் இங்கே தோன்றும்."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "நிறுவு"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "நிறுவப்பட்டவை"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "நீக்குதல்"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "உங்களிடம் இனி மூல செய்தி இல்லையென்றால் இந்த ஸ்டிக்கர் பேக்கை மீண்டும் நிறுவ முடியாது."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "அனைத்து"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "எனது ஸ்டிக்கர்கள்"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "சேர்க்கவும்"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "அகற்று"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "ஸ்டிக்கர் பேக்கை மறுவரிசைப்படுத்த இழுக்கவும்"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "சிக்னல் ஆர்ட்டிஸ்ட் சீரிஸ் ஸ்டிக்கர் பேக்குகள்"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "பெறப்பட்ட ஸ்டிக்கர் பேக்குகள்"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "நிறுவப்பட்ட ஸ்டிக்கர் பேக்குகள்"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "ஸ்டிக்கர் பேக்"
@@ -2835,10 +2865,10 @@
     "messageformat": "எமோஜி அல்லாத ஸ்டிக்கர்"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "{author}இன் ஸ்டிக்கர் பேக்"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "பேக்கைக் காண்க"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "உணர்வு படங்கள்"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "ஒரு ஸ்டிக்கரைச் சேர்க்கவும்"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "பதில்"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "அனுப்புக"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "ஒட்டிப்படம்"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "ரத்துசெய்"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "விரிவாக்கு"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "கோப்பினை இணைக்கவும்"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "படங்கள் & காணொளிகள்"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "தேர்ந்தெடுக்கப்பட்ட மெசேஜ்களை முன்னனுப்பு"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {{count,number} மெசேஜை நீக்க வேண்டுமா?} other {{count,number} மெசேஜ்களை நீக்க வேண்டுமா?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {தேர்ந்தெடுக்கப்பட்ட மெசேஜை நீக்கவா?} other {தேர்ந்தெடுக்கப்பட்ட {count,number} மெசேஜ்களை நீக்கவா?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {இந்த மெசேஜை யாருக்காக நீக்க விரும்புகிறீர்கள்?} other {இந்த மெசேஜ்களை யாருக்காக நீக்க விரும்புகிறீர்கள்?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {எந்த டிவைஸ்களிலிருந்து இந்த மெசேஜை நீக்க விரும்புகிறீர்கள்?} other {எந்த டிவைஸ்களிலிருந்து இந்த மெசேஜ்களை நீக்க விரும்புகிறீர்கள்?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {இந்த மெசேஜ் உங்களின் அனைத்து சாதனங்களிலிருந்தும் அழிக்கப்படும்.} other {இந்த மெசேஜ்கள் உங்களின் அனைத்து சாதனத்திலிருந்தும் அழிக்கப்படும்.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "எனக்கு மட்டும் நீக்குக"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "இந்த டிவைஸிலிருந்து நீக்குக"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "அனைவருக்கும் நீக்குக"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {நீங்கள் இந்த மெசேஜை நீக்கியதை சிக்னலின் அண்மைய பதிப்புகளில் உள்ள தொகுப்பு உறுப்பினர்கள் காண்பார்கள்.} other {நீங்கள் இந்த மெசேஜ்களை நீக்கியதை சிக்னலின் அண்மைய பதிப்புகளில் உள்ள தொகுப்பு உறுப்பினர்கள் காண்பார்கள்.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "அனைத்து டிவைஸ்களிலிருந்தும் நீக்குக"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "நீக்கு"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "குறியீட்டை உள்ளிடுங்கள்"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "உங்கள் மீட்புக் குறியீட்டைப் பதிவுசெய்க"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "உங்கள் கணக்கு மற்றும் தரவை மீட்டெடுக்க இந்தக் குறியீடு தேவை. இந்தக் குறியீட்டைப் பாதுகாப்பான இடத்தில் சேமித்து வைக்கவும். நீங்கள் அதை இழந்துவிட்டால், உங்கள் கணக்கை மீட்டெடுக்க முடியாது. <learnMoreLink>மேலும் அறிக.</learnMoreLink>"
+    "messageformat": "உங்களின் மீட்புக் குறியீடு"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "உங்கள் கணக்கு மற்றும் தரவை மீட்டெடுக்க இந்தக் குறியீடு தேவை. அதனைப் பாதுகாப்பான இடத்தில் சேமித்து வைக்கவும், அதை ஒருபோதும் யாருடனும் பகிராதீர்கள். உங்கள் மீட்புக் குறியீட்டைக் கேட்டு சிக்னல் ஒருபோதும் உங்களுக்குச் செய்தி அனுப்பாது. <learnMoreLink>மேலும் அறிக.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "மீட்புக் குறியீட்டைப் பகிராதீர்கள்"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "அறிந்துகொண்டேன்"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "குறியீட்டைப் பகிர்க"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "குறியீட்டைப் பகிராதீர்கள்"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "உங்கள் மீட்புக் குறியீட்டை யாருடனும் பகிராதீர்கள். இது அவர்கள் உங்கள் கணக்கைக் கையகப்படுத்த அனுமதிக்கும். உங்கள் மீட்புக் குறியீட்டைக் கேட்டு <strong>சிக்னல் ஒருபோதும் உங்களுக்குச் செய்தி அனுப்பாது.</strong> சிக்னல் போல் ஆள்மாறாட்டம் செய்து வரும் உரையாடலுக்கு ஒருபோதும் பதிலளிக்காதீர்கள். <learnMoreLink>மேலும் அறிக.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "உங்கள் மீட்புக் குறியீட்டை உறுதிப்படுத்துக"
@@ -6521,7 +6533,7 @@
     "messageformat": "கணினி அங்கீகரிப்பு தோல்வியடைந்ததால் இந்தச் செயலை முடிக்க முடியவில்லை. மீண்டும் முயலவும் அல்லது உங்கள் மொபைல் சாதனத்தில் சிக்னல் செயலியைத் திறந்து, உங்கள் மீட்புக் குறியீட்டைப் பார்க்க காப்புப்பிரதி அமைப்புகளுக்குச் செல்லவும்."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "இந்தச் செயலுக்கான சிஸ்டம் அங்கீகாரத்தைக் கோரும் போது பிழை ஏற்பட்டது."
   },
   "icu:Preferences__view-key": {
     "messageformat": "குறியீட்டைக் காண்க"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "புதுப்பிப்பு பதிவிறக்கப்பட்டது"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "ஆப் ஸ்டோருக்குச் செல்ல கிளிக் செய்யவும்"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "ஆப் ஸ்டோருக்குச் செல்ல கிளிக் செய்யவும்"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "உங்கள் மொபைலில் சிக்னல்-ஐத் திறக்கவும்"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal டெஸ்க்டாப்பை புதுப்பிக்க முடியவில்லை, ஆனால் புதிய பதிப்பு உள்ளது. {downloadUrl} க்குச் சென்று புதிய பதிப்பை கைமுறையாக நிறுவவும், பின்னர் ஆதரவைத் தொடர்புகொள்ளவும் அல்லது இந்தச் பிரச்சனைப் பற்றிய பிழையைப் பதிவு செய்யவும்."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal லோகோ"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "மீண்டும்"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "தொலைபேசி எண்"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "உங்கள் கணக்கைச் சரிபார்க்க, தொலைபேசி எண்ணை உள்ளிடவும்."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "கேரியர் கட்டணங்கள் விதிக்கப்படலாம்."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "{duration} நேரத்தில் மீண்டும் முயலுங்கள்"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "தொலைபேசி எண்"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "தொடர்க"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "மேலே உங்கள் தொலைபேசி எண் சரியானதா?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "எண்ணை தொகுக்க"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "ஆம்"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "தொடர, நீங்கள் மனிதர் தான் என்பதைச் சரிபார்க்கவும்"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "சிக்னலில் ஸ்பேமைத் தடுக்க உதவ, சரிபார்த்தலை முடிக்கவும். சரிபார்த்த பிறகு, நீங்கள் பதிவுசெய்தலைத் தொடரலாம்."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "சரிபார்த்தலை மீண்டும் முயல்க"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "உலாவியில் சரிபார்"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} நேரத்தில் சரிபாருங்கள்"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "கூடுதல் சரிபார்ப்பு தேவை"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "பதிவைத் தொடர மற்றொரு கேப்ட்சாவை நிரப்பவும்."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "சரிபார்த்தலை மீண்டும் முயல்க"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "பின்னர் மீண்டும் முயலுங்கள்"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "இப்போது சரிபார்த்தலை நிறைவு செய்ய முடியவில்லை."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} நேரத்தில் மீண்டும் முயலுங்கள்"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "சரிபார்த்தல் பிழை"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "பதிவுசெய்தலைத் தொடர, மீண்டும் சரிபார்க்க முயலவும்."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "மீண்டும் முயற்சிக்கவும்"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "சரிபார்ப்புக் குறியீடு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "நாங்கள் அனுப்பிய குறியீட்டை {phoneNumber} க்கு உள்ளிடவும்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "தொடர்க"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "குறியீட்டை மீண்டும் அனுப்பு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "{duration} நேரத்தில் குறியீட்டை மீண்டும் அனுப்புக"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "என்னை அழைத்திடுக"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "{duration} நேரத்தில் என்னை அழைத்திடுக"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "தவறான எண்?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "பதிவு செய்வதில் சிக்கல் உள்ளதா?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "தவறான குறியீடு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "நீங்கள் உள்ளிட்ட குறியீடு தவறானது. 6 இலக்கக் குறியீட்டைச் சரிபார்த்துவிட்டு மீண்டும் முயலவும்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "தவறான குறியீடு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "நீங்கள் உள்ளிட்ட குறியீடு தவறானது. குறியீட்டை மீண்டும் அனுப்பி, மீண்டும் முயலவும்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "குறியீட்டை மீண்டும் அனுப்பு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "எண்ணை தொகுக்க"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS-ஐ அனுப்ப முடியவில்லை"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "SMS மூலம் சரிபார்ப்புக் குறியீட்டை உங்களுக்கு அனுப்ப முடியவில்லை. அதற்குப் பதிலாக குரல் அழைப்பு மூலம் உங்கள் குறியீட்டைப் பெற முயலவும்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "குரல் அழைப்பு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "பின்னர் மீண்டும் முயலுங்கள்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "குறியீட்டை உள்ளிட, நீங்கள் பல முறை முயன்றுவிட்டீர்கள். {duration} நேரத்தில் மீண்டும் முயலுங்கள்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "மிக அதிக முயற்சிகள்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "குறியீட்டை உள்ளிட, நீங்கள் பல முறை முயன்றுவிட்டீர்கள். குறியீட்டை மீண்டும் அனுப்பி, மீண்டும் முயலுங்கள்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "குறியீட்டை மீண்டும் அனுப்பு"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "எண்ணை தொகுக்க"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "அழைக்க முடியவில்லை"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "நீங்கள் உள்ளிட்ட தொலைபேசி எண்ணை எங்களால் அழைக்க முடியவில்லை. தொலைபேசி எண் சரியாக உள்ளதா எனச் சரிபார்த்துவிட்டு மீண்டும் முயலவும்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "குறியீட்டை அனுப்ப முடியவில்லை"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "நீங்கள் உள்ளிட்ட தொலைபேசி எண்ணுக்குச் சரிபார்ப்புக் குறியீட்டை அனுப்ப முடியாது. நீங்கள் உள்ளிட்ட எண் சரியாக உள்ளதா எனச் சரிபார்க்கவும் அல்லது வேறு எண்ணை முயலவும்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "பின்னர் மீண்டும் முயலுங்கள்"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "ஒரு பிழை ஏற்பட்டது மற்றும் சரிபார்ப்புக் குறியீட்டை அனுப்ப முடியவில்லை. {duration} நேரத்தில் மீண்டும் முயலுங்கள்."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "உங்கள் சுயவிவரத்தை அமைக்கவும்"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "நீங்கள் செய்தி அனுப்புபவர்களுக்கு, தொடர்புகளுக்கு மற்றும் குழுக்களுக்கு ப்ரொஃபைல்கள் தெரியும்."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "மேலும் அறிக"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "கூட்டு புகைப்படம்"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "முதல் பெயர் (தேவை)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "குடும்பப் பெயர் (விரும்பினால்)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "தொலைபேசி எண் மூலம் என்னை யார் கண்டுபிடிக்க முடியும்"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "மாற்றுக"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "முடிந்தது"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "தொடர்க"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "உங்கள் அவதாரம்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "உங்கள் பின்னை உள்ளிடவும்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "உங்கள் கணக்கிற்கு நீங்கள் உருவாக்கிய பின்னை உள்ளிடவும். இது உங்கள் SMS சரிபார்ப்புக் குறியீட்டிலிருந்து வேறுபட்டுள்ளது. <needHelp>உங்களுக்கு உதவி வேண்டுமா?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "உங்கள் பின்னை உள்ளிடவும்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "தவறான பின்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {தவறான பின். {triesRemaining,number} முயற்சிகள் மீதமுள்ளன.} other {தவறான பின். {triesRemaining,number}முயற்சிகள் மீதமுள்ளன.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "உங்களுக்கு உதவி வேண்டுமா?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "உங்கள் பின் என்பது நீங்கள் உருவாக்கிய 4-க்கும் மேற்பட்ட இலக்கங்களைக் கொண்ட குறியீடாகும், இது எண்களாகவோ அல்லது எழுத்துக்கள் மற்றும் எண்கள் கலந்ததாகவோ இருக்கலாம். உங்கள் பின்னை நினைவில் கொள்ள முடியாவிட்டால், புதிய ஒன்றை உருவாக்கலாம். நீங்கள் பதிவுசெய்து உங்கள் கணக்கைப் பயன்படுத்தலாம், ஆனால் உங்கள் சுயவிவரத் தகவல் போன்ற சேமிக்கப்பட்ட சில அமைப்புகளை இழப்பீர்கள். <learnMore>மேலும் அறிக</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "உங்கள் பின் என்பது நீங்கள் உருவாக்கிய 4-க்கும் மேற்பட்ட இலக்கங்களைக் கொண்ட குறியீடாகும், இது எண்களாகவோ அல்லது எழுத்துக்கள் மற்றும் எண்கள் கலந்ததாகவோ இருக்கலாம். உங்கள் பின் நினைவில் இல்லை எனில், உங்கள் கணக்கை மீண்டும் பதிவுசெய்ய நீங்கள் 7 நாட்கள் காத்திருக்க வேண்டும். <learnMore>மேலும் அறிக</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "தவிர்த்துவிட்டு, புதிய பின்னை உருவாக்குக"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "தொடர்பு ஆதரவு"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "தவறான பின்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {உங்களிடம் {triesRemaining,number} முயற்சி மீதமுள்ளது. உங்கள் முயற்சிகளின் வரம்பு முடிந்தால், நீங்கள் ஒரு புதிய பின்னை உருவாக்கலாம். புதிய PIN மூலம் உங்கள் கணக்கைப் பதிவுசெய்து பயன்படுத்தலாம், ஆனால் உங்கள் சுயவிவரத் தகவல் போன்ற சில சேமிக்கப்பட்ட அமைப்புகளை இழப்பீர்கள். <learnMore>மேலும் அறிக</learnMore>.} other {உங்களிடம் {triesRemaining,number} முயற்சிகள் மீதமுள்ளன. உங்கள் முயற்சிகளின் வரம்பு முடிந்தால், நீங்கள் ஒரு புதிய பின்னை உருவாக்கலாம். புதிய PIN மூலம் உங்கள் கணக்கைப் பதிவுசெய்து பயன்படுத்தலாம், ஆனால் உங்கள் சுயவிவரத் தகவல் போன்ற சில சேமிக்கப்பட்ட அமைப்புகளை இழப்பீர்கள். <learnMore>மேலும் அறிக</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {உங்களிடம் இன்னும் {triesRemaining,number} முயற்சி மட்டுமே மீதமுள்ளது. உங்கள் முயற்சிகளின் வரம்பு முடிந்தால், உங்கள் கணக்கு 7 நாட்களுக்கு பூட்டப்பட்டிருக்கும். 7 நாட்கள் செயலற்ற நிலையில் இருந்த பிறகு, பின் இல்லாமல் மீண்டும் பதிவு செய்யலாம். அனைத்து உள்ளடக்கமும் நீக்கப்படும். <learnMore>மேலும் அறிக</learnMore>.} other {உங்களிடம் இன்னும் {triesRemaining,number} முயற்சிகள் மட்டுமே மீதமுள்ளன. உங்கள் முயற்சிகளின் வரம்பு முடிந்தால், உங்கள் கணக்கு 7 நாட்களுக்கு பூட்டப்பட்டிருக்கும். 7 நாட்கள் செயலற்ற நிலையில் இருந்த பிறகு, பின் இல்லாமல் மீண்டும் பதிவு செய்யலாம். அனைத்து உள்ளடக்கமும் நீக்கப்படும். <learnMore>மேலும் அறிக</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "தவறான பின்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "பின்னை ஊகிப்பதற்கான உங்களின் முயற்சிகள் தீர்ந்துவிட்டன, ஆனால் நீங்கள் புதிய பின்னை உருவாக்குவதன் மூலம் உங்கள் சிக்னல் கணக்கை அணுகலாம். உங்கள் தனியுரிமை மற்றும் பாதுகாப்பிற்காகச் சேமிக்கப்பட்ட சுயவிவரத் தகவல் அல்லது அமைப்புகள் ஏதுமின்றி உங்கள் கணக்கு மீட்டமைக்கப்படும்."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "புதிய பின்னை உருவாக்கவும்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "பின்கள் பற்றி மேலும் அறிக"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "பின்னைத் தவிர்"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "சிக்னல் பின்னைத் தவிர்க்கவா?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "தவிர்த்துவிட்டு, புதிய பின்னை உருவாக்குக"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "உங்கள் பின்னை உருவாக்கவும்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "உங்கள் கணக்கை மீட்டெடுக்கவும், உங்கள் தகவலை சிக்னல் மூலம் குறியாக்கம் செய்து வைத்திருக்கவும் பின்கள் உதவும். <learnMore>மேலும் அறிக</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "உங்கள் பின்னை உருவாக்கவும்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "பின் குறைந்தது 4 எழுத்துக்களில் இருக்க வேண்டும்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "தொடர்க"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "மெனுவைத் திறக்கவும்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "பின்கள் குறித்து மேலும் அறிய"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "PIN-ஐ முடக்கு"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "எச்சரிக்கை"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "நீங்கள் பின்னை முடக்கினால், வேறொரு iOS சாதனத்திலிருந்து தரவை மாற்றாத வரையில், நீங்கள் சிக்னலை மீண்டும் பதிவுசெய்யும்போது அனைத்துத் தரவையும் இழப்பீர்கள். பின் முடக்கப்பட்டிருக்கும்போது பதிவு பூட்டை நீங்கள் ஆன் செய்ய முடியாது."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "PIN-ஐ முடக்கு"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "சிக்னல் பின்கள் பற்றிய தகவல்"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "நீங்கள் மட்டுமே அணுகும் வகையில் சிக்னலில் சேமிக்கப்பட்டுள்ள உங்கள் தகவல்களை பின்கள் குறியாக்கம் செய்யப்பட்டிருக்கும். நீங்கள் மீண்டும் நிறுவும்போது உங்கள் சுயவிவரம், அமைப்புகள் மற்றும் தொடர்புகள் மீட்டமைக்கப்படும்."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "மேலும் அறிக"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "உங்கள் பின்னை உறுதிப்படுத்துக"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "நீங்கள் தற்பொழுது உருவாக்கிய பின்னை மீண்டும் உள்ளிடவும்."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "உங்கள் பின்னை உள்ளிடவும்"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "கணக்கில் பூட்டப்பட்டுள்ளது"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "உங்கள் தனியுரிமை மற்றும் பாதுகாப்பைப் பாதுகாக்க உங்கள் கணக்கு பூட்டப்பட்டுள்ளது. உங்கள் கணக்கில் 7 நாட்கள் செயலற்ற நிலையில் இருந்தபின், உங்கள் பின் இல்லாமல் இந்தத் தொலைபேசி எண்ணை மீண்டும் பதிவு செய்ய முடியும். எல்லா உள்ளடக்கமும் நீக்கப்படும். அனைத்து உள்ளடக்கங்களும் நீக்கப்படும்."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "வேறு எண்ணைப் பயன்படுத்துக"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "முடக்கப்பட்ட கணக்குகளைப் பற்றி அறிந்துகொள்ளுங்கள்"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "புதுப்பித்தல் தேவை"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "பதிவுசெய்தலைத் தொடர, சிக்னலின் அண்மைய பதிப்பிற்குப் புதுப்பிக்கவும்."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "புதுப்பிக்கப்பட்டது"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "ரத்துசெய்"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "உங்கள் இணைப்பைச் சரிபார்க்கவும்"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "தொடர, உங்கள் கணினியின் இணைய இணைப்பைச் சரிபார்த்துவிட்டு மீண்டும் முயலவும்."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "சரி"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "பதிவுசெய்தலை நிறைவு செய்ய முடியாது"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "ஒரு பிழை ஏற்பட்டது மற்றும் பதிவுசெய்தலை நிறைவு செய்ய முடியாது. இந்தப் பிரச்சனை தொடர்ந்தால், ஆதரவுக் குழுவைத் தொடர்புகொள்ளவும்."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "மீண்டும் முயற்சிக்கவும்"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "ஆதரவைத் தொடர்பு கொள்க"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "சிக்னலை மூட முடியாது.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "உங்கள் இணைப்புகள் உங்கள் பெயரையும் புகைப்படத்தையும் பார்க்க முடியும், மேலும் \"மை ஸ்டோரி\"க்கான போஸ்டுகளை நீங்கள் அவர்களிடம் இருந்து மறைக்காதவரை பார்க்க முடியும்"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "உங்கள் சாதனங்களில் அழித்தல் அம்சம் ஒத்திசைக்கப்படுகிறது"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "நீங்கள் மெசேஜ்கள் அல்லது சாட்ஸை அழிக்கும்போது, அவை உங்கள் எல்லா சாதனங்களிலிருந்தும் அழிக்கப்படும்."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "அறிந்துகொண்டேன்"
   },
   "icu:Stories__title": {
     "messageformat": "ஸ்டோரீஸ்"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "உங்கள் தகவல் தனிப்பட்டது"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>நீங்கள் நன்கொடை அளிக்கும்போது உங்கள் தனிப்பட்ட தகவல்களைச் சிக்னல் சேகரிக்கவோ அல்லது சேமிக்கவோ செய்யாது.</paragraph><paragraph>உங்கள் நன்கொடைகளைப் பெற எங்கள் கட்டணச் செயலியாக நாங்கள் ஸ்ட்ரைபை பயன்படுத்துகிறோம். நீங்கள் அவற்றில் வழங்கும் எந்தவொரு தகவலையும் நாங்கள் அணுகவோ, சேமிக்கவோ அல்லது பத்திரப்படுத்தவோ மாட்டோம்.</paragraph><paragraph>சிக்னலால் உங்கள் நன்கொடையை சிக்னல் கணக்கில் இணைக்க முடியாது.</paragraph><paragraph>உங்கள் ஆதரவுக்கு நன்றி!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "சுதந்திரமான இலாப நோக்கற்ற அமைப்பாக, தனிப்பட்ட மெசேஜிங் மற்றும் அழைப்புச் சேவையை வழங்க சிக்னல் உறுதிபூண்டுள்ளது. விளம்பரங்கள் இல்லை, டிராக்கர்கள் இல்லை, கண்காணிப்பு இல்லை. சிக்னலை ஆதரிக்க இன்றே நன்கொடை அளியுங்கள்."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "சிக்னலை ஆதரித்ததற்கு நன்றி. திறந்த மூல தனியுரிமை தொழில்நுட்பத்தின் மூலம், சுதந்திரமான வெளிப்பாட்டைப் பாதுகாப்பதற்கும் உலகெங்கிலும் உள்ள மில்லியன் கணக்கானவர்களுக்குப் பாதுகாப்பான உலகளாவிய தகவல்தொடர்புக்கு உதவுவதற்கும் உங்கள் பங்களிப்பு உதவுகிறது. நீங்கள் அமெரிக்காவில் வசிப்பவராக இருந்தால், உங்கள் வரிப் பதிவுகளுக்காக இந்த ரசீதைத் தக்கவைத்துக் கொள்ளுங்கள். சிக்னல் தொழில்நுட்ப அறக்கட்டளை என்பது உள்நாட்டு வருவாய்க் குறியீட்டின் 501c3 பிரிவின் கீழ் அமெரிக்காவில் உள்ள வரிவிலக்கு பெற்ற லாப நோக்கமற்ற அமைப்பாகும். எங்களின் ஃபெடரல் வரி ID 82-4506840 ஆகும்."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். நன்கொடையை நிறைவு செய்ய தயவுசெய்து இணையத்துடன் இணைக்கவும்."
@@ -8259,10 +8673,16 @@
     "messageformat": "சிறு மாற்றங்கள், பிழை திருத்தங்கள் மற்றும் செயல்திறன் மேம்பாடுகள். சிக்னலைப் பயன்படுத்தியதற்கு நன்றி!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "இப்போது தனிப்பட்ட உரையாடல்களிலும்  வாக்கெடுப்புகளை உருவாக்கலாம்."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "தொகுப்பு நிர்வாகிகள் இப்போது தொகுப்பு அமைப்புகளில் புதிய \"தொகுப்பை முடி\" விருப்பத்துடன் உரையாடல்களை ஒரு முடிவுக்கு கொண்டு வரலாம். ஒரு தொகுப்பை முடிப்பது தொகுப்பு உறுப்பினர்கள் செய்திகளை அனுப்புவதிலிருந்தோ அல்லது அழைப்புகளை மேற்கொள்வதிலிருந்தோ தடுக்கிறது. மேலும் அழைப்புகளை முடக்குகிறது."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "மறையும் அழைப்பு நிகழ்வுகள் அறிமுகப்படுத்தப்பட்டுள்ளன: இந்தப் புதுப்பிப்பை நீங்கள் நிறுவிய பின், இனி 'மறையும் செய்திகள்' அம்சம் இயக்கப்பட்டுள்ள எந்தவொரு உரையாடலிலும் நிகழும் தவறவிட்ட, வெளிச்சென்ற மற்றும் பெறப்பட்ட அழைப்புகள் தானாகவே மறைந்துவிடும்."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "இப்போது நீங்கள் நிறுவப்பட்ட ஸ்டிக்கர் பேக்குகளை மறுவரிசைப்படுத்தலாம், எனவே உங்களுக்குப் பிடித்தவை வரியின் பின்புறத்தில் சிக்காமல் இருக்கும்."
   }
 }

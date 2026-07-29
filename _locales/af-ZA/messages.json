@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Vee uit"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Voeg toe by ’n groep"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Onbekende kontak"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Geskrapte rekening"
   },
   "icu:unknownContactShort": {
     "messageformat": "Onbekend"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} ongeleesde boodskap} other {{count,number} ongeleesde boodskappe}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Merk alles as gelees"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Verwyder klets van boaan kletsstring"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "Jy kan slegs tot 4 kletse merk met 'n speld"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Jy kan slegs {maxPinnedConversations,number} klets met 'n speld merk} other {Jy kan slegs tot soveel as {maxPinnedConversations,number} kletse met 'n speld merk}}"
   },
   "icu:view": {
     "messageformat": "Bekyk"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Al die boodskappe in hierdie klets sal van al jou toestelle af geskrap word."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Verlaat groep"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Gedeeltelik gestuur, klik vir besonderhede"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Gedeeltelik geskrap, klik om weer te probeer"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Gedeeltelik geskrap, klik hier vir besonderhede"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "Aflaai het misluk"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Slegs admins kan lidfunksie-etikette in hierdie groep byvoeg."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Hierdie boodskap is geskrap."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "Admin {admin} het hierdie boodskap geskrap"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Plakkerpakket kon nie geïnstalleer word nie"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Beskikbaar"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Geen plakkerpakkette nie, voeg plakkers by om aan jou vriende te stuur."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Geïnstalleer"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Geen plakkers geïnstalleer nie"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Voeg Plakkers by"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal Kunstenaarreeks"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Geen Signal Kunstenaar-plakkers beskikbaar nie"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Plakkers wat jy ontvang het"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Met jou gedeel"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Plakkers van inkomende boodskappe sal hier verskyn"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "As jy 'n plakker van iemand ontvang, sal die plakkerpakket hier verskyn."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Installeer"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Geïnstalleer"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Deïnstalleer"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Jy mag dalk nie in staat wees om hierdie plakkerpakket weer te installeer as jy nie meer die bronboodskap het nie."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Almal"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "My plakkers"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Voeg toe"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Verwyder"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Sleep om plakkerpakket te herrangskik"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Plakkerpakkette in die Signal-kunstenaarreeks"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Ontvangde plakkerpakkette"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Geïnstalleerde plakkerpakkette"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Plakkerpakket"
@@ -2835,10 +2865,10 @@
     "messageformat": "Plakker sonder 'n emoji"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "Plakkerpakket deur {author}"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Besigtig pakket"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Voeg ’n plakker toe"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Antwoord"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Stuur"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Plakker"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "Kanselleer"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Vou uit"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Heg lêer aan"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Foto's en video's"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Stuur geselekteerde boodskappe aan"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Skrap boodskap?} other {Delete {count,number} boodskappe?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {Skrap geselekteerde boodskap?} other {Skrap {count,number} geselekteerde boodskappe?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Vir wie wil jy hierdie boodskap skrap?} other {Vir wie wil jy hierdie boodskappe skrap?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {Van watter toestelle wil jy hierdie boodskap skrap?} other {Van watter toestelle wil jy hierdie boodskappe skrap?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Hierdie boodskap sal van al jou toestelle geskrap word.} other {Hierdie boodskappe sal van al jou toestelle geskrap word.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Skrap vir my"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Skrap van hierdie toestel"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Skrap vir almal"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Groeplede op die jongste weergawe van Signal sal sien jy het hierdie boodskap geskrap.} other {Groeplede op die jongste weergawe van Signal sal sien jy het hierdie boodskappe geskrap.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Skrap van alle toestelle"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Skrap"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Voer sleutel in"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Maak 'n aantekening van jou herwinsleutel"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Hierdie sleutel is nodig om jou rekening en data te herstel. Bewaar hierdie sleutel iewers waar dit veilig is. As jy dit verloor, sal jy nie jou rekening kan herstel nie. <learnMoreLink>Vind meer uit.</learnMoreLink>"
+    "messageformat": "Jou herwinsleutel"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Hierdie sleutel is nodig om jou rekening en data te herstel. Bêre dit iewers op ’n veilige plek en moet dit nooit met enigiemand deel nie. Signal sal nooit vir jou 'n boodskap vir jou herwinsleutel stuur nie. <learnMoreLink>Vind meer uit.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Moenie die herwinsleutel deel nie"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Ek verstaan"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Deel sleutel"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Moenie sleutel deel nie"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Moenie jou herwinsleutel met enigiemand deel nie. Dit sal hulle toelaat om jou rekening oor te neem. <strong>Signal sal nooit vir jou 'n boodskap</strong> vir jou herwinsleutel stuur nie. Moet nooit reageer op 'n klets wat voorgee dat dit van Signal af is nie. <learnMoreLink>Vind meer uit.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Bevestig jou herwinsleutel"
@@ -6521,7 +6533,7 @@
     "messageformat": "Hierdie aksie kon nie voltooi word nie, omdat stelselbevestiging misluk het. Probeer asseblief weer of maak die Signal-toepassing op jou mobiele toestel oop en gaan na Rugsteuninstellings om jou herwinsleutel te besigtig."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "'n Fout het voorgekom toe die stelsel om bevestiging vir hierdie handeling aangevra is."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Besigtig sleutel"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Bywerking afgelaai"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "Klik om na die Toepassingswinkel toe te gaan"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "Klik om na die Toepassingswinkel toe te gaan"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Maak Signal op jou foon oop"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop kon nie opdateer nie, maar daar is 'n nuwe weergawe beskikbaar. Gaan na {downloadUrl} en installeer die nuwe weergawe met die hand; kontak dan ondersteuning óf rapporteer 'n fout oor hierdie probleem."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal-logo"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Terug"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Telefoonnommer"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Voer jou telefoonnommer in om jou rekening te verifieer."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Draer-/diensverskafferstariewe kan van toepassing wees."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Probeer asseblief weer oor {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Telefoonnommer"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Gaan voort"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Is jou foonnommer hier bo korrek?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Wysig nommer"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Ja"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Verifieer dat jy 'n mens is om voort te gaan"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Om gemorspos op Signal te help voorkom, voltooi asb. verifiëring. Ná verifiëring kan jy voortgaan met registrasie."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Probeer weer verifiëring"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Verifieer in webblaaier"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "Verifieer oor {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Verdere verifiëring word vereis"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Voltooi asseblief nog 'n captcha om met registrasie voort te gaan."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Probeer weer verifiëring"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Probeer later weer"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Kan nie op hierdie oomblik verifiëring voltooi nie."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "Probeer asseblief weer oor {duration}"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Verfiëringskode"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Probeer weer verifieer om met registrasie voort te gaan."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Probeer weer"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Bevestigingskode"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "Voer die kode in wat aan {phoneNumber} gestuur is"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Gaan voort"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Stuur kode weer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Stuur kode weer oor {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Bel my"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "Bel my oor {duration}"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Verkeerde nommer?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Probleme met registrasie?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Verkeerde kode"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Die kode wat jy ingevoer het, is verkeerd. Kontroleer die 6-syfer-kode en probeer weer."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Ongeldige kode"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Die kode wat jy ingevoer het, is nie geldig nie. Stuur die kode weer en probeer weer."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Stuur kode weer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Wysig nommer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "Kan nie SMS stuur nie"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Ons kon nie vir jou 'n verifiëringskode per SMS stuur nie. Probeer om eerder jou kode per stemoproep te ontvang."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Stemoproep"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Probeer later weer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Jy het te veel keer probeer om hierdie kode in te voer. Probeer asseblief weer oor {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Te veel pogings"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Jy het te veel keer probeer om hierdie kode in te voer. Stuur die kode weer en probeer weer."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Stuur kode weer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Wysig nommer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Kon nie bel nie"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Ons kon nie die telefoonnommer bel wat jy ingevoer het nie. Maak seker die telefoonnommer is korrek en probeer weer."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Kan nie kode stuur nie"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "'n Verifiëringskode kan nie gestuur word na die telefoonnommer wat jy ingevoer het nie. Maak seker die nommer wat jy ingevoer het, is korrek, of probeer 'n ander nommer."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Probeer later weer"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "'n Fout het voorgekom en die verfiëringskode kon nie gestuur word nie. Probeer asseblief weer oor {duration}."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Stel jou profiel op"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Profiele is sigbaar vir mense aan wie jy boodskappe stuur, vir jou kontakte en vir groepe."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Vind meer uit"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Voeg foto toe"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Voornaam (vereis)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Van (opsioneel)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Wie my volgens my telefoonnommer kan vind"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Verander"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Klaar"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Gaan voort"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Jou avatar"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "Voer jou PIN in"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Sleutel die PIN in wat jy vir jou rekening geskep het. Dit verskil van jou SMS-verfiëringskode. <needHelp>Hulp nodig?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "Voer jou PIN in"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "PIN verkeerd"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {PIN verkeerd. {triesRemaining,number} poging oor.} other {PIN verkeerd. {triesRemaining,number} pogings oor.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Hulp nodig?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "Jou PIN is 'n 4+-karakterkode wat jy geskep het wat numeries of alfanumeries kan wees. As jy nie jou PIN kan onthou nie, kan jy 'n nuwe een skep. Jy kan registreer en jou rekening gebruik, maar jy sal sekere gestoorde instellings verloor, bv. jou profielinligting. <learnMore>Vind meer uit</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "Jou PIN is 'n 4+-karakterkode wat jy geskep het wat numeries of alfanumeries kan wees. As jy nie jou PIN kan onthou nie, sal jy 7 dae moet wag om jou rekening te herregistreer. <learnMore>Vind meer uit</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Slaan oor en skep nuwe PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Kontak steundiens"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "PIN verkeerd"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {Jy het {triesRemaining,number} poging oor. As jou pogings opgebruik is, kan jy ’n nuwe PIN skep. Jy kan registreer en jou rekening gebruik, maar jy sal sekere gestoorde instellings soos jou profielinligting verloor. <learnMore>Vind meer uit</learnMore>.} other {Jy het {triesRemaining,number} pogings oor. As jou pogings opgebruik is, kan jy ’n nuwe PIN skep. Jy kan registreer en jou rekening gebruik, maar jy sal sekere gestoorde instellings soos jou profielinligting verloor. <learnMore>Vind meer uit</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {Jy het {triesRemaining,number} poging oor. As jou pogings opraak, sal jou rekening vir 7 dae gesluit word. Ná 7 dae se onaktiwiteit kan jy sonder jou PIN herregistreer. Alle inhoud sal geskrap word. <learnMore>Vind meer uit</learnMore>.} other {Jy het {triesRemaining,number} pogings oor. As jou pogings opraak, sal jou rekening vir 7 dae gesluit word. Ná 7 dae se onaktiwiteit kan jy sonder jou PIN herregistreer. Alle inhoud sal geskrap word. <learnMore>Vind meer uit</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "PIN verkeerd"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "Jy het jou PIN-raaiskote opgebruik, maar jy kan steeds toegang tot jou Signal-rekening verkry deur 'n nuwe PIN te skep. Vir jou privaatheid en sekuriteit sal jou rekening sonder enige gestoorde profielinligting of instellings herwin word."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Skep nuwe PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "Vind meer uit oor PIN’s"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "Slaan PIN oor"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "Slaan PIN-invoer oor?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Slaan oor en skep nuwe PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "Skep jou PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN's kan jou help om jou rekening te herstel en jou inligting met Signal geënkripteer te hou. <learnMore>Vind meer uit</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "Skep jou PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN moet minstens 4 karakters wees"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Gaan voort"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Maak kieslys oop"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "Meer oor PIN's"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "Deaktiveer PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Waarskuwing"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "Indien jy die PIN deaktiveer sal jy alle data verloor wanneer jy Signal herregistreer, tensy jy dit van 'n ander iOS-toestel af oordra. Jy kan nie Registrasieblokkering aanskakel terwyl die PIN gedeaktiveer is nie."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "Deaktiveer PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Oor Signal-PIN's"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN’s hou jou inligting wat in Signal gestoor word, geënkripteer sodat slegs jy toegang daartoe het. Jou profiel, instellings en kontakte sal herwin word wanneer jy Signal herinstalleer."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Vind meer uit"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "Bevestig jou PIN"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Voer weer die PIN in wat jy pas geskep het."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "Voer jou PIN in"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Rekening gesluit"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Jou rekening is gesluit om jou privaatheid en sekuriteit te beskerm. Ná 7 dae van onaktiwiteit op jou rekening sal jy hierdie telefoonnommer kan herregistreer sonder dat jy jou PIN nodig het. Alle inhoud sal geskrap word."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Gebruik 'n ander nommer"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Vind meer uit oor rekeninge wat gesluit is"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Opdatering benodig"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Om voort te gaan met registrasie, doen asseblief 'n opdatering na die jongste weergawe van Signal."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Werk by"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "Kanselleer"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Kontroleer jou verbinding"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Om voort te gaan, kontroleer jou rekenaar se internetverbinding en probeer weer."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "Goed"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Kan nie registrasie voltooi nie"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "'n Fout het voorgekom en registrasie kon nie voltooi word nie. Indien hierdie probleem voortduur, kontak die steundiens."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Probeer weer"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Kontak Steundiens"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal kan nie toegemaak word nie.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Jou verbindings kan jou naam en foto sien, en kan plasings in \"My Storie\" sien, tensy jy dit vir hulle versteek."
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Skrapping is oor jou toestelle heen gesinchroniseer"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Wanneer jy boodskappe of kletse skrap, sal dit van al jou toestelle af geskrap word."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Ek verstaan"
   },
   "icu:Stories__title": {
     "messageformat": "Stories"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Jou inligting is privaat"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal versamel of stoor geen van jou persoonlike inligting wanneer jy 'n skenking maak nie.</paragraph><paragraph>Ons gebruik Stripe as ons betalingsverwerker om jou skenkings te ontvang. Ons verkry nie toegang tot, bewaar of stoor enige van die inligting wat jy aan hulle verskaf nie.</paragraph><paragraph>Signal koppel nie jou skenking aan jou Signal-rekening nie, en kan dit ook nie doen nie.</paragraph><paragraph>Dankie vir jou ondersteuning!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "As 'n onafhanklike niewinsgewende organisasie is Signal verbind tot privaat boodskappe en oproepe. Geen advertensies, geen naspoorders, geen observasie nie. Maak vandag 'n skenking om Signal te ondersteun."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Dankie vir jou ondersteuning van Signal. Jou bydrae help om deur oopbron-privaatheidstegnologie die missie van die beskerming van vryheid van uitdrukking te befonds en veilige globale kommunikasie vir miljoene mense regoor die wêreld moontlik maak. Indien jy 'n inwoner van die Verenigde State is, behou asseblief hierdie kwitansie vir jou belastingrekords. Signal Technology Foundation is 'n niewinsgewende organisasie in die Verenigde State wat van belasting vrygestel is ingevolge artikel 501c3 van die Internal Revenue Code. Ons Federale Belasting-ID is 82-4506840."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Jy is aflyn. Verbind asseblief aan die internet om 'n skenking te voltooi."
@@ -8259,10 +8673,16 @@
     "messageformat": "Klein veranderings, foutregstellings en prestasieverbeterings. Dankie dat jy Signal gebruik!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "Meningsopnames kan nou ook in individuele kletse geskep word."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Groepadmins kan nou kletse beëindig met die nuwe \"Beëindig Groep\" in die groepinstellings. Beëindiging van 'n groep verhoed dat groeplede boodskappe stuur of oproepe begin, en dit deaktiveer ook uitnodigings."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Ons stel bekend - verdwynoproepgebeurtenisse: Misgeloopte, uitgaande en ontvangde oproepe wat plaasvind nadat jy hierdie opdatering geïnstalleer het, sal nou outomaties verdwyn in enige klets waar verdwynboodskappe geaktiveer is."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Jy kan nou jou geïnstalleerde plakkerpakkette herrangskik sodat jou nuwe gunstelinge nie agter in die ry vassteek nie."
   }
 }

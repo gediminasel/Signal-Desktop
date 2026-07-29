@@ -787,7 +787,13 @@ function renderToast({
 
   if (toastType === ToastType.PinnedConversationsFull) {
     return (
-      <Toast onClose={hideToast}>{i18n('icu:pinnedConversationsFull')}</Toast>
+      <Toast onClose={hideToast}>
+        <I18n
+          i18n={i18n}
+          id="icu:pinnedConversations--max"
+          components={{ maxPinnedConversations: toast.maxPinnedConversations }}
+        />
+      </Toast>
     );
   }
 
@@ -826,7 +832,7 @@ function renderToast({
       >
         <div>
           <strong>
-            <span className={tw('text-color-fill-warning')}>
+            <span className={tw('text-warning')}>
               <AxoSymbol.InlineGlyph symbol="error-triangle" label="Change" />
             </span>
             &nbsp;Remote Config changed:

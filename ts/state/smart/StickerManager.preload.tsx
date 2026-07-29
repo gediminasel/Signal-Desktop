@@ -10,6 +10,7 @@ import {
   getInstalledStickerPacks,
   getKnownStickerPacks,
   getReceivedStickerPacks,
+  getStickerManagerTab,
 } from '../selectors/stickers.std.ts';
 import { useStickersActions } from '../ducks/stickers.preload.ts';
 import { useGlobalModalActions } from '../ducks/globalModals.preload.ts';
@@ -21,11 +22,17 @@ export const SmartStickerManager = memo(function SmartStickerManager() {
   const receivedPacks = useSelector(getReceivedStickerPacks);
   const installedPacks = useSelector(getInstalledStickerPacks);
   const knownPacks = useSelector(getKnownStickerPacks);
+  const tab = useSelector(getStickerManagerTab);
 
-  const { downloadStickerPack, installStickerPack, uninstallStickerPack } =
-    useStickersActions();
+  const {
+    downloadStickerPack,
+    installStickerPack,
+    uninstallStickerPack,
+    updateStickerPacksPositions,
+  } = useStickersActions();
   const { closeStickerPackPreview } = useGlobalModalActions();
   const { showToast } = useToastActions();
+  const { setStickerManagerTab } = useStickersActions();
 
   return (
     <StickerManager
@@ -38,7 +45,10 @@ export const SmartStickerManager = memo(function SmartStickerManager() {
       knownPacks={knownPacks}
       receivedPacks={receivedPacks}
       uninstallStickerPack={uninstallStickerPack}
+      updateStickerPacksPositions={updateStickerPacksPositions}
       showToast={showToast}
+      setTab={setStickerManagerTab}
+      tab={tab}
     />
   );
 });

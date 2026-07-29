@@ -1,12 +1,13 @@
 {
   "$schema": "./package.schema.json",
   "packageManager": "pnpm@11.5.2",
+  "private": true,
   "name": "signal-desktop",
   "productName": "Signal",
   "description": "Private messaging from your desktop",
   "desktopName": "signal.desktop",
   "repository": "https://github.com/signalapp/Signal-Desktop.git",
-  "version": "8.17.0-lel",
+  "version": "8.23.0-lel",
   "license": "AGPL-3.0-only",
   "author": {
     "name": "Signal Messenger, LLC",
@@ -27,7 +28,7 @@
     "get-strings:locales": "node scripts/build-localized-display-names.mjs locales scripts/locale-data/locale-display-names.csv build/locale-display-names.json",
     "get-strings:countries": "node scripts/build-localized-display-names.mjs countries scripts/locale-data/country-display-names.csv build/country-display-names.json",
     "get-strings:emoji": "node scripts/get-emoji-locales.mjs",
-    "push-strings": "node scripts/remove-strings.mjs && node scripts/push-strings.mjs",
+    "push-strings": "node scripts/remove-strings.mjs && node scripts/extract-info-plist-strings.mjs && node scripts/push-strings.mjs",
     "mark-unusued-strings-deleted": "node scripts/mark-unused-strings-deleted.mjs",
     "get-expire-time": "node scripts/get-expire-time.mjs",
     "build:protobuf": "protopiler --module cjs --output ts/protobuf/compiled.std.js --typedefs ts/protobuf/compiled.std.d.ts protos",
@@ -42,6 +43,7 @@
     "prepare-staging-build": "node scripts/prepare_staging_build.mjs",
     "prepare-no-delay-release": "node scripts/prepare-no-delay-release.mjs",
     "prepare-linux-build": "node scripts/prepare_linux_build.mjs",
+    "prepare-mas-build": "node scripts/prepare_mas_build.mjs",
     "test": "run-s test-node test-electron test-lint-intl test-oxlint",
     "test-electron": "node scripts/test-electron.mjs",
     "test-release": "node scripts/test-release.mjs",
@@ -104,25 +106,30 @@
     "build:styles:tailwind:prod": "pnpm run build:styles:tailwind --minify",
     "build:electron": "cross-env NODE_OPTIONS='--import=tsx' electron-builder --config.extraMetadata.environment=$SIGNAL_ENV",
     "build:release": "cross-env SIGNAL_ENV=production pnpm run build:electron --config.directories.output=release",
+    "build:release:mas": "pnpm run build:release --mac mas --universal",
     "build:mas-dev": "bash ./scripts/build-mas-dev.sh",
     "build:release-win32-all": "pnpm run build:release --arm64 --x64",
     "build:preload-cache": "node scripts/generate-preload-cache.mjs",
     "electron:install-app-deps": "electron-builder install-app-deps",
     "check-upgradeable-deps": "node scripts/check-upgradeable-deps.mjs",
     "react-devtools": "react-devtools",
-    "run-with-devtools": "cross-env REACT_DEVTOOLS=1 run-p --print-label react-devtools start"
+    "run-with-devtools": "cross-env REACT_DEVTOOLS=1 run-p --print-label react-devtools start",
+    "update-signal-symbols": "node scripts/update-signal-symbols.mjs",
+    "changeset:version": "changeset version && pnpm install --lockfile-only",
+    "changeset:publish": "changeset publish"
   },
   "optionalDependencies": {
     "fs-xattr": "0.4.0"
   },
   "dependencies": {
-    "@indutny/mac-screen-share": "1.0.13",
-    "@indutny/simple-windows-notifications": "2.0.16",
-    "@signalapp/libsignal-client": "0.95.0",
+    "@indutny/mac-screen-share": "1.2.5",
+    "@indutny/simple-windows-notifications": "2.0.21",
+    "@signalapp/libsignal-client": "0.97.3",
     "@signalapp/mute-state-change": "workspace:*",
-    "@signalapp/ringrtc": "2.69.3",
-    "@signalapp/sqlcipher": "3.3.5",
-    "@signalapp/windows-ucv": "1.0.1",
+    "@signalapp/ringrtc": "2.70.0",
+    "@signalapp/sqlcipher": "4.0.3",
+    "@signalapp/types": "workspace:*",
+    "@signalapp/windows-ucv": "workspace:*",
     "file-uri-to-path": "1.0.0",
     "google-libphonenumber": "3.2.44"
   },
@@ -133,6 +140,7 @@
     "@babel/plugin-transform-typescript": "7.28.6",
     "@babel/preset-react": "7.28.5",
     "@babel/preset-typescript": "7.28.5",
+    "@changesets/cli": "3.0.0-next.8",
     "@csstools/stylelint-formatter-github": "2.0.0",
     "@electron/asar": "3.4.1",
     "@electron/fuses": "1.5.0",
@@ -155,7 +163,7 @@
     "@react-spring/web": "10.0.3",
     "@signalapp/lame": "workspace:*",
     "@signalapp/minimask": "1.0.1",
-    "@signalapp/mock-server": "22.2.0",
+    "@signalapp/mock-server": "25.0.0",
     "@signalapp/parchment-cjs": "3.0.1",
     "@signalapp/quill-cjs": "2.1.2",
     "@storybook/addon-a11y": "8.4.4",
@@ -230,12 +238,12 @@
     "cross-env": "10.1.0",
     "css-loader": "7.1.4",
     "csv-parse": "6.2.1",
-    "danger": "13.0.7",
+    "danger": "13.0.10",
     "dashdash": "2.0.0",
     "debug": "4.4.3",
     "direction": "2.0.1",
     "dom-accessibility-api": "0.7.1",
-    "electron": "42.3.0",
+    "electron": "43.0.0",
     "electron-builder": "26.11.1",
     "electron-mocha": "13.1.0",
     "emoji-regex-xs": "2.0.1",
@@ -248,7 +256,7 @@
     "fast-glob": "3.3.3",
     "filesize": "11.0.13",
     "firstline": "2.0.2",
-    "form-data": "4.0.5",
+    "form-data": "4.0.6",
     "fs-extra": "11.3.4",
     "fuse.js": "7.1.0",
     "got": "14.6.6",
@@ -257,12 +265,11 @@
     "http-server": "14.1.1",
     "https-proxy-agent": "7.0.6",
     "humanize-duration": "3.33.2",
-    "intl-tel-input": "26.8.1",
     "is-glob": "4.0.3",
     "js-yaml": "4.1.1",
     "json-to-ast": "2.1.0",
     "knip": "6.14.0",
-    "linkify-it": "5.0.0",
+    "linkify-it": "5.0.1",
     "lodash": "4.18.1",
     "log-symbols": "7.0.1",
     "lru-cache": "11.2.7",
@@ -287,12 +294,13 @@
     "pino": "10.3.1",
     "pixelmatch": "7.1.0",
     "playwright": "1.60.0",
+    "plist": "5.0.0",
     "pngjs": "7.0.0",
     "postcss-loader": "8.2.1",
     "prettier": "3.8.3",
     "prettier-plugin-tailwindcss": "0.8.0",
     "qrcode-generator": "2.0.4",
-    "radix-ui": "1.4.3",
+    "radix-ui": "1.5.0",
     "react": "19.2.4",
     "react-aria": "3.47.0",
     "react-aria-components": "1.16.0",
@@ -328,7 +336,7 @@
     "synckit": "0.11.12",
     "tailwindcss": "4.3.0",
     "tinykeys": "3.1.0",
-    "tsx": "4.21.0",
+    "tsx": "4.23.0",
     "type-fest": "5.5.0",
     "typescript": "6.0.3",
     "url": "0.11.4",
@@ -339,7 +347,7 @@
     "zod": "4.3.6"
   },
   "engines": {
-    "node": "24.15.0"
+    "node": "24.17.0"
   },
   "build": {
     "appId": "org.whispersystems.signal-desktop",
@@ -360,12 +368,13 @@
       ],
       "mergeASARs": true,
       "sign": "scripts/sign-macos.mjs",
+      "signInstaller": "scripts/sign-mas-installer.mjs",
       "releaseInfo": {
         "vendor": {
           "minOSVersion": "21.0.1"
         }
       },
-      "singleArchFiles": "node_modules/@signalapp/{libsignal-client/prebuilds/**,ringrtc/build/**,sqlcipher/prebuilds/**}",
+      "singleArchFiles": "node_modules/{@signalapp,@indutny}/{libsignal-client/prebuilds/**,ringrtc/build/**,sqlcipher/prebuilds/**,mac-screen-share/prebuilds/**}",
       "target": [
         {
           "target": "zip",
@@ -417,9 +426,18 @@
       "entitlementsInherit": "./build/entitlements.mas-dev.inherit.plist",
       "preAutoEntitlements": false,
       "extendInfo": {
+        "ITSAppUsesNonExemptEncryption": false,
         "ElectronTeamID": "U68MSDN6DR",
         "NSCameraUsageDescription": "Signal uses your camera for video calling.",
-        "NSMicrophoneUsageDescription": "Signal uses your microphone for voice and video calling."
+        "NSMicrophoneUsageDescription": "Signal needs access to your microphone to make and receive phone calls and record voice messages."
+      }
+    },
+    "mas": {
+      "extendInfo": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "ElectronTeamID": "U68MSDN6DR",
+        "NSCameraUsageDescription": "Signal uses your camera for video calling.",
+        "NSMicrophoneUsageDescription": "Signal needs access to your microphone to make and receive phone calls and record voice messages."
       }
     },
     "win": {
@@ -607,13 +625,13 @@
       "node_modules/@signalapp/windows-ucv/build/Release/*.node",
       "node_modules/@signalapp/mute-state-change/build/Release/*.node",
       "node_modules/@indutny/simple-windows-notifications/prebuilds/${platform}-${arch}/*.node",
-      "node_modules/@indutny/mac-screen-share/build/Release/*.node",
+      "node_modules/@indutny/mac-screen-share/prebuilds/${platform}-${arch}/*.node",
       "node_modules/fs-xattr/build/Release/*.node",
       "!node_modules/tar",
       "sticker-creator/dist/**"
     ]
   },
   "volta": {
-    "node": "24.15.0"
+    "node": "24.17.0"
   }
 }

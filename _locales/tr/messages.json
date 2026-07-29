@@ -14,6 +14,9 @@
   "icu:AxoTextField.Clear": {
     "messageformat": "Kaldır"
   },
+  "icu:AxoBadge.MaxOverflow": {
+    "messageformat": "{max,number}+"
+  },
   "icu:AddUserToAnotherGroupModal__title": {
     "messageformat": "Bir gruba ekle"
   },
@@ -85,6 +88,9 @@
   },
   "icu:unknownContact": {
     "messageformat": "Bilinmeyen kişi"
+  },
+  "icu:deletedAccount": {
+    "messageformat": "Silinmiş Hesap"
   },
   "icu:unknownContactShort": {
     "messageformat": "Bilinmeyen"
@@ -314,6 +320,9 @@
   "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
     "messageformat": "{maxCount,number}+"
   },
+  "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
+    "messageformat": "{count, plural, one {{count,number} okunmamış ileti} other {{count,number} okunmamış ileti}}"
+  },
   "icu:LeftPaneChatFolders__Item__ContextMenu__MarkAllRead": {
     "messageformat": "Tümünü okundu olarak işaretle"
   },
@@ -449,8 +458,8 @@
   "icu:unpinConversation": {
     "messageformat": "Sohbetin sabitlemesini kaldır"
   },
-  "icu:pinnedConversationsFull": {
-    "messageformat": "En fazla 4 sohbet sabitleyebilirsin"
+  "icu:pinnedConversations--max": {
+    "messageformat": "{maxPinnedConversations, plural, one {Yalnızca {maxPinnedConversations,number} sohbet sabitleyebilirsin} other {Yalnızca {maxPinnedConversations,number} sohbet sabitleyebilirsin}}"
   },
   "icu:view": {
     "messageformat": "Görüntüle"
@@ -1252,6 +1261,9 @@
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync": {
     "messageformat": "Bu sohbetteki tüm mesajlar tüm cihazlardan silinecektir."
+  },
+  "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
+    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Gruptan ayrıl"
@@ -2261,9 +2273,6 @@
   "icu:partiallySent": {
     "messageformat": "Kısmen gönderildi, ayrıntılar için tıklayın"
   },
-  "icu:partiallyDeleted": {
-    "messageformat": "Kısmen silindi, tekrar denemek için tıkla"
-  },
   "icu:partiallyDeleted--clickForDetails": {
     "messageformat": "Kısmen silindi, ayrıntılar için tıkla"
   },
@@ -2466,7 +2475,7 @@
     "messageformat": "İndirme başarısız oldu"
   },
   "icu:Toast--unable-download-from-backup-tier": {
-    "messageformat": "Attachment missing from backup CDN"
+    "messageformat": "Attachment missing from backup CDN, please share desktop & primary logs"
   },
   "icu:ToastManager__CannotAddMemberLabel": {
     "messageformat": "Bu gruptaki üye etiketlerini yalnızca yöneticiler ekleyebilir."
@@ -2687,9 +2696,6 @@
   "icu:message--getDescription--gif": {
     "messageformat": "GIF"
   },
-  "icu:message--deletedForEveryone": {
-    "messageformat": "Bu ileti silindi."
-  },
   "icu:message--deletedByAdmin": {
     "messageformat": "Yönetici {admin} bu mesajı sildi"
   },
@@ -2780,14 +2786,11 @@
   "icu:stickers--toast--InstallFailed": {
     "messageformat": "Çıkartma paketi yüklenemedi"
   },
-  "icu:stickers--StickerManager--Available": {
-    "messageformat": "Mevcut"
+  "icu:stickers--StickerManager--MyStickers--None": {
+    "messageformat": "Çıkartma paketi yok. Arkadaşlarına göndermek için çıkartma ekle."
   },
-  "icu:stickers--StickerManager--InstalledPacks": {
-    "messageformat": "Yüklendi"
-  },
-  "icu:stickers--StickerManager--InstalledPacks--Empty": {
-    "messageformat": "Yüklü çıkartma yok"
+  "icu:stickers--StickerManager--AddStickers": {
+    "messageformat": "Çıkartma ekle"
   },
   "icu:stickers--StickerManager--BlessedPacks": {
     "messageformat": "Signal Tarafından"
@@ -2795,20 +2798,47 @@
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
     "messageformat": "Signal çıkartmaları mevcut değil"
   },
-  "icu:stickers--StickerManager--ReceivedPacks": {
-    "messageformat": "Aldığınız Çıkartmalar"
+  "icu:stickers--StickerManager--ReceivedPacks2": {
+    "messageformat": "Seninle Paylaşıldı"
   },
-  "icu:stickers--StickerManager--ReceivedPacks--Empty": {
-    "messageformat": "Gelen iletilerden aldığınız çıkartmalar burada gözükecektir"
+  "icu:stickers--StickerManager--ReceivedPacksDescription": {
+    "messageformat": "Birisinden bir çıkartma aldığında, çıkartma paketi burada görünecektir."
   },
   "icu:stickers--StickerManager--Install": {
     "messageformat": "Yükle"
+  },
+  "icu:stickers--StickerManager--Installed": {
+    "messageformat": "Yüklendi"
   },
   "icu:stickers--StickerManager--Uninstall": {
     "messageformat": "Kaldır"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Eğer iletinin aslı mevcut değil ise bu çıkartma paketini tekrar yükleyemeyebilirsiniz."
+  },
+  "icu:stickers--StickerManagerHeader--All": {
+    "messageformat": "Tümü"
+  },
+  "icu:stickers--StickerManagerHeader--MyStickers": {
+    "messageformat": "Çıkartmalarım"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Add": {
+    "messageformat": "Ekle"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Remove": {
+    "messageformat": "Kaldır"
+  },
+  "icu:stickers--StickerManagerPackDragHandle--Label": {
+    "messageformat": "Çıkartma paketini yeniden sipariş etmek için sürükle"
+  },
+  "icu:stickers--StickerManagerBlessedPacksList--Label": {
+    "messageformat": "Signal Sanatçı Serisi çıkartma paketleri"
+  },
+  "icu:stickers--StickerManagerReceivedPacksList--Label": {
+    "messageformat": "Çıkartma paketleri alındı"
+  },
+  "icu:stickers--StickerManagerInstalledPacksList--Label": {
+    "messageformat": "Çıkartma paketleri yüklendi"
   },
   "icu:stickers--StickerPreview--Title": {
     "messageformat": "Çıkartma Paketi"
@@ -2835,10 +2865,10 @@
     "messageformat": "Emojisiz çıkartma"
   },
   "icu:stickers--StickerPackLinkPreviewDescription": {
-    "messageformat": "Sticker Pack by {author}"
+    "messageformat": "{author} kişisinden Çıkartma Paketi"
   },
   "icu:stickers--ViewPack": {
-    "messageformat": "View Pack"
+    "messageformat": "Paketi Görüntüle"
   },
   "icu:FunPicker__Tab--Emojis": {
     "messageformat": "Emoji"
@@ -3052,6 +3082,18 @@
   },
   "icu:FunButton__Label--StickerPicker": {
     "messageformat": "Sticker ekleme"
+  },
+  "icu:FunPicker__Label--StickerReply": {
+    "messageformat": "Cevapla"
+  },
+  "icu:FunPicker__Label--SendStickerReply": {
+    "messageformat": "Gönder"
+  },
+  "icu:FunPicker__Label--CancelStickerReply": {
+    "messageformat": "İptal"
+  },
+  "icu:FunPicker__Label--Sticker": {
+    "messageformat": "Çıkartma"
   },
   "icu:confirmation-dialog--Cancel": {
     "messageformat": "İptal"
@@ -4724,9 +4766,6 @@
   "icu:CompositionArea--expand": {
     "messageformat": "Genişlet"
   },
-  "icu:CompositionArea--attach-file": {
-    "messageformat": "Dosya ekle"
-  },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "Fotoğraflar ve videolar"
   },
@@ -5177,26 +5216,17 @@
   "icu:SelectModeActions--forwardSelectedMessages": {
     "messageformat": "Seçili mesajları ilet"
   },
-  "icu:DeleteMessagesModal--title": {
-    "messageformat": "{count, plural, one {Mesaj silinsin mi?} other {{count,number} mesaj silinsin mi?}}"
-  },
   "icu:DeleteMessagesModal--title-2": {
     "messageformat": "{count, plural, one {Seçilen mesaj silinsin mi?} other {Seçilen {count,number} mesaj silinsin mi?}}"
   },
   "icu:DeleteMessagesModal--description": {
     "messageformat": "{count, plural, one {Bu mesajı kimin cihazından silmek istiyorsun?} other {Bu mesajları kimin cihazından silmek istiyorsun?}}"
   },
-  "icu:DeleteMessagesModal--description--noteToSelf": {
-    "messageformat": "{count, plural, one {Bu mesajı hangi cihazlardan silmek istiyorsun?} other {Bu mesajları hangi cihazlardan silmek istiyorsun?}}"
-  },
   "icu:DeleteMessagesModal--description--noteToSelf--deleteSync": {
     "messageformat": "{count, plural, one {Bu mesaj tüm cihazlarından silinecektir.} other {Bu mesajlar tüm cihazlarından silinecektir.}}"
   },
   "icu:DeleteMessagesModal--deleteForMe": {
     "messageformat": "Benden sil"
-  },
-  "icu:DeleteMessagesModal--deleteFromThisDevice": {
-    "messageformat": "Bu cihazdan sil"
   },
   "icu:DeleteMessagesModal--deleteForEveryone": {
     "messageformat": "Herkesten sil"
@@ -5210,9 +5240,6 @@
   },
   "icu:DeleteMessagesModal--adminDeleteConfirmation--description__rollout": {
     "messageformat": "{count, plural, one {Signal'ın en güncel sürümlerinde grup üyeleri, bu mesajı senin sildiğini görecektir.} other {Signal'ın en güncel sürümlerinde grup üyeleri, bu mesajları senin sildiğini görecektir.}}"
-  },
-  "icu:DeleteMessagesModal--deleteFromAllDevices": {
-    "messageformat": "Tüm cihazlardan sil"
   },
   "icu:DeleteMessagesModal--noteToSelf--deleteSync": {
     "messageformat": "Sil"
@@ -6421,41 +6448,26 @@
   "icu:Preferences--local-backups-enter-backup-key": {
     "messageformat": "Enter tuşu"
   },
-  "icu:Preferences--local-backups-record-recovery-key": {
-    "messageformat": "Kurtarma anahtarını kaydet"
-  },
   "icu:Preferences--local-backups-recovery-key--title": {
-    "messageformat": "Your recovery key"
-  },
-  "icu:Preferences--local-backups-record-backup-key-description": {
-    "messageformat": "Hesabını ve verilerini kurtarmak için bu anahtar gereklidir. Bu anahtarı güvenli bir yerde sakla. Kaybedersen, hesabını kurtarmanız mümkün olmaz. <learnMoreLink>Dahasını öğren.</learnMoreLink>"
+    "messageformat": "Kurtarma anahtarın"
   },
   "icu:Preferences--local-backups-recovery-key--description": {
-    "messageformat": "This key is required to recover your account and data. Store it somewhere safe and never share it with anyone. Signal will never message you for your recovery key. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Hesabını ve verilerini kurtarmak için bu anahtar gereklidir. Güvenli bir yerde sakla ve hiçbir zaman kimseyle paylaşma. Signal kurtarma anahtarın için sana hiçbir zaman mesaj atmaz. <learnMoreLink>Dahasını öğren.</learnMoreLink>"
   },
   "icu:Preferences__recovery-key__do-not-share-title": {
-    "messageformat": "Do not share recovery key"
-  },
-  "icu:Preferences__recovery-key__do-not-share-description": {
-    "messageformat": "<strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal. Store your recovery key somewhere safe and never share it with anyone. <learnMoreLink>Learn more.</learnMoreLink>"
+    "messageformat": "Kurtarma anahtarı paylaşma"
   },
   "icu:Preferences__recovery-key__do-not-share-confirm": {
-    "messageformat": "Got it"
+    "messageformat": "Anladım"
   },
   "icu:CompositionInput__recovery-key-paste__share-key": {
-    "messageformat": "Share key"
+    "messageformat": "Anahtarı paylaş"
   },
   "icu:CompositionInput__recovery-key-paste__do-not-share-key": {
-    "messageformat": "Do not share key"
+    "messageformat": "Anahtarı paylaşma"
   },
-  "icu:CompositionInput__recovery-key-paste__confirm-description": {
-    "messageformat": "Do not share your recovery key with anyone. This will let them take over your account. <strong>Signal will never message you</strong> for your recovery key. Never respond to a chat pretending to be Signal."
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-dont-share": {
-    "messageformat": "Don't share"
-  },
-  "icu:CompositionInput__recovery-key-paste__confirm-paste": {
-    "messageformat": "Paste key"
+  "icu:CompositionInput__recovery-key-warning--description": {
+    "messageformat": "Kurtarma anahtarını kimseyle paylaşma. Hesabını ele geçirmelerine izin verme. Signal kurtarma anahtarın için <strong>sana hiçbir zaman mesaj atmaz</strong>. Signal olduğunu iddia eden bir sohbeti hiçbir zaman yanıtlama. <learnMoreLink>Dahasını öğren.</learnMoreLink>"
   },
   "icu:Preferences--local-backups-confirm-recovery-key": {
     "messageformat": "Kurtarma anahtarını onayla"
@@ -6521,7 +6533,7 @@
     "messageformat": "Bu eylem tamamlanamadı çünkü sistem doğrulaması başarısız oldu. Lütfen tekrar dene ya da mobil cihazındaki Signal uygulamasını açıp kurtarma anahtarını görüntülemek için Yedekleme Ayarları'na git."
   },
   "icu:Preferences__local-backups-auth-error--unknown-error": {
-    "messageformat": "An error occurred while requesting system authentication for this action."
+    "messageformat": "Bu işlem için sistem kimlik doğrulaması istenirken bir hata oluştu."
   },
   "icu:Preferences__view-key": {
     "messageformat": "Anahtarı görüntüle"
@@ -6688,6 +6700,12 @@
   "icu:DialogUpdate__downloaded": {
     "messageformat": "Güncelleme İndirildi"
   },
+  "icu:DialogUpdate__upgrade-mas": {
+    "messageformat": "App Store'a gitmek için tıkla"
+  },
+  "icu:DialogExpiredBuild__upgrade-mas": {
+    "messageformat": "App Store'a gitmek için tıkla"
+  },
   "icu:CriticalIdlePrimaryDevice__title": {
     "messageformat": "Signal'ı telefonunda aç"
   },
@@ -6726,6 +6744,411 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop güncellenemedi ancak yeni bir sürümü mevcuttur. {downloadUrl} adresine giderek yeni sürümü manuel olarak kur, ardından destekle iletişime geç ya da bu sorunla ilgili bir hata bildir."
+  },
+  "icu:StandaloneRegistration--signal-logo": {
+    "messageformat": "Signal Logosu"
+  },
+  "icu:StandaloneRegistration--back": {
+    "messageformat": "Geri"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--header": {
+    "messageformat": "Telefon numarası"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-1": {
+    "messageformat": "Hesabını doğrulamak için telefon numaranı gir."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--description--line-2": {
+    "messageformat": "Telefon operatörü ücretleri uygulanabilir."
+  },
+  "icu:StandaloneRegistration--PhoneNumber--waiting": {
+    "messageformat": "Lütfen {duration} içinde tekrar dene"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--placeholder": {
+    "messageformat": "Telefon numarası"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--button": {
+    "messageformat": "Devam"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--description": {
+    "messageformat": "Yukarıdaki telefon numaran doğru mu?"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--cancel": {
+    "messageformat": "Numarayı düzenle"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--Confirmation--confirm": {
+    "messageformat": "Evet"
+  },
+  "icu:StandaloneRegistration--Captcha--header": {
+    "messageformat": "Devam etmek için insan olduğunu doğrula"
+  },
+  "icu:StandaloneRegistration--Captcha--description": {
+    "messageformat": "Signal'da istenmeyen mesajları önlemek için lütfen doğrulamayı tamamla. Doğrulama sonrasında kayıt işlemine devam edebilirsin."
+  },
+  "icu:StandaloneRegistration--Captcha--retry-button": {
+    "messageformat": "Yeniden doğrulamayı dene"
+  },
+  "icu:StandaloneRegistration--Captcha--button": {
+    "messageformat": "Tarayıcıda doğrula"
+  },
+  "icu:StandaloneRegistration--Captcha--button--wait": {
+    "messageformat": "{duration} içinde doğrula"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--header": {
+    "messageformat": "Ek doğrulama gerekli"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--description": {
+    "messageformat": "Kayıt işlemine devam etmek için, lütfen başka bir captcha'yı tamamla."
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--Captcha--NeedAnother--retry": {
+    "messageformat": "Yeniden doğrulamayı dene"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--aria-title": {
+    "messageformat": "Daha sonra tekrar dene"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-1": {
+    "messageformat": "Şu anda doğrulama tamamlanamıyor."
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--line-2": {
+    "messageformat": "{duration} içinde tekrar dene"
+  },
+  "icu:StandaloneRegistration--Captcha--MustWait--button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--header": {
+    "messageformat": "Doğrulama hatası"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--description": {
+    "messageformat": "Kayıt işlemine devam etmek için tekrar doğrulamayı dene."
+  },
+  "icu:StandaloneRegistration--Captcha--Error--try-again": {
+    "messageformat": "Tekrar dene"
+  },
+  "icu:StandaloneRegistration--Captcha--Error--cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--VerificationCode--header": {
+    "messageformat": "Doğrulama kodu"
+  },
+  "icu:StandaloneRegistration--VerificationCode--description": {
+    "messageformat": "{phoneNumber} numarasına gönderdiğimiz kodu gir"
+  },
+  "icu:StandaloneRegistration--VerificationCode--button": {
+    "messageformat": "Devam"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms": {
+    "messageformat": "Kodu yeniden gönder"
+  },
+  "icu:StandaloneRegistration--VerificationCode--send-sms--duration": {
+    "messageformat": "Kodu {duration} içerisinde yeniden gönder"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me": {
+    "messageformat": "Beni Ara"
+  },
+  "icu:StandaloneRegistration--VerificationCode--call-me--duration": {
+    "messageformat": "{duration} içerisinde beni ara"
+  },
+  "icu:StandaloneRegistration--VerificationCode--wrong-number": {
+    "messageformat": "Numara hatalı mı?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--having-trouble": {
+    "messageformat": "Kaydolurken sorun mu yaşıyorsun?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--aria-title": {
+    "messageformat": "Hatalı kod"
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--description": {
+    "messageformat": "Girdiğin kod hatalı. Lütfen 6 basamaklı kodu gözden geçir ve tekrar dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--IncorrectCode--button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--aria-title": {
+    "messageformat": "Geçersiz kod"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--description": {
+    "messageformat": "Girdiğin kod geçerli değildir. Lütfen kodu tekrar gönder ve tekrar dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--resend-button": {
+    "messageformat": "Kodu yeniden gönder"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CodeInvalid--edit-number-button": {
+    "messageformat": "Numarayı düzenle"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--aria-title": {
+    "messageformat": "SMS gönderilemiyor"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--description": {
+    "messageformat": "Sana SMS yoluyla bir doğrulama kodu gönderemedik. Bunun yerine kodunu sesli aramayla almayı dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--confirm": {
+    "messageformat": "Sesli arama"
+  },
+  "icu:StandaloneRegistration--VerificationCode--SMSFailed--cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--aria-title": {
+    "messageformat": "Daha sonra tekrar dene"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--description": {
+    "messageformat": "Kodu girmek için çok fazla girişimde bulundun. {duration} içinde tekrar dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MustWait--button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--aria-title": {
+    "messageformat": "Çok fazla deneme yapıldı."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--description": {
+    "messageformat": "Kodu girmek için çok fazla girişimde bulundun. Lütfen kodu tekrar gönder ve tekrar dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--resend-button": {
+    "messageformat": "Kodu yeniden gönder"
+  },
+  "icu:StandaloneRegistration--VerificationCode--MaximumAttempts--edit-number-button": {
+    "messageformat": "Numarayı düzenle"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--aria-title": {
+    "messageformat": "Arama yapılamıyor"
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--description": {
+    "messageformat": "Girdiğin telefon numarasına ulaşamadık. Telefon numarasının doğru olduğundan emin ol ve tekrar dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--FailedToCall--ok-button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--aria-title": {
+    "messageformat": "Kod gönderilemiyor"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--description": {
+    "messageformat": "Girmiş olduğun telefon numarasına doğrulama kodu gönderilemiyor. Girdiğin numaranın doğru olduğundan emin ol veya farklı bir numara dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodePermanent--ok-button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--aria-title": {
+    "messageformat": "Daha sonra tekrar dene"
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--description": {
+    "messageformat": "Bir hata oluştu ve doğrulama kodu gönderilemedi. {duration} içinde tekrar dene."
+  },
+  "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--header": {
+    "messageformat": "Profilini ayarla"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--description": {
+    "messageformat": "Profiller, mesaj gönderdiğin kişiler, kişi listendekiler ve grupların tarafından görüntülenebilir."
+  },
+  "icu:StandaloneRegistration--ProfileEntry--learn-more": {
+    "messageformat": "Daha fazla bilgi"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--add-photo": {
+    "messageformat": "Fotoğraf ekle"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--first-name": {
+    "messageformat": "Ad (gerekli)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--last-name": {
+    "messageformat": "Soyadı (isteğe bağlı)"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability": {
+    "messageformat": "Beni telefon numaramdan kimler bulabilir"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--change-button": {
+    "messageformat": "Değiştir"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--discoverability--done-button": {
+    "messageformat": "Tamam"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--continue": {
+    "messageformat": "Devam"
+  },
+  "icu:StandaloneRegistration--ProfileEntry--AvatarModal--header": {
+    "messageformat": "Avatarın"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--header": {
+    "messageformat": "PIN'ini gir"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--description": {
+    "messageformat": "Hesabın için oluşturduğun PIN'i gir. Bu, SMS doğrulama kodundan farklıdır. <needHelp>Yardıma mı ihtiyacın var?</needHelp>"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--placeholder": {
+    "messageformat": "PIN'ini gir"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
+    "messageformat": "Hatalı PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--incorrect-pin--with-count": {
+    "messageformat": "{triesRemaining, plural, one {Hatalı PIN. {triesRemaining,number} deneme hakkın kaldı.} other {Hatalı PIN. {triesRemaining,number} deneme hakkın kaldı.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--just-count": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
+    "messageformat": "Yardıma mı ihtiyacın var?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--no-reglock": {
+    "messageformat": "PIN'in, sayısal veya alfanümerik karakterler kullanarak oluşturduğun 4+ haneli bir koddur. PIN'ini hatırlayamıyorsan, yeni bir tane oluşturabilirsin. Hesabına yeniden kaydolup kullanmaya devam edebilirsin, ancak profil bilgilerin gibi bazı kayıtlı ayarlarını kaybedersin. <learnMore>Daha fazlasını öğren</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--description--reglock": {
+    "messageformat": "PIN'in, sayısal veya alfanümerik karakterler kullanarak oluşturduğun 4+ haneli bir koddur. PIN kodunu hatırlamıyorsan, hesabına yeniden kaydolabilmek için 7 gün beklemen gerekir. <learnMore>Dahasını öğren</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--skip-button--no-reglock": {
+    "messageformat": "Geç ve yeni PIN oluştur"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--contact-support-button": {
+    "messageformat": "Destek ile İletişime Geç"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NeedHelp--cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--header": {
+    "messageformat": "Hatalı PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--no-reglock": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} deneme hakkın kaldı. Eğer deneme hakkın biterse, yeni bir PIN oluşturabilirsin. Hesabına kaydolabilir ve kullanabilirsin, ancak profil bilgilerin gibi bazı kayıtlı ayarları kaybedersin. <learnMore>Daha fazla bilgi edin</learnMore>.} other {{triesRemaining,number} deneme hakkın kaldı. Eğer deneme hakkın biterse, yeni bir PIN oluşturabilirsin. Hesabına kaydolabilir ve kullanabilirsin, ancak profil bilgilerin gibi bazı kayıtlı ayarları kaybedersin. <learnMore>Daha fazla bilgi edin</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--description--reglock": {
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} deneme hakkın kaldı. Eğer deneme hakkın biterse, hesabın 7 gün süreyle kilitlenir. 7 gün işlem yapılmadığında, PIN kodun olmadan yeniden kaydolabilirsin. Tüm içerik silinecektir. <learnMore>Daha fazla bilgi edin</learnMore>.} other {{triesRemaining,number} deneme hakkın kaldı. Eğer deneme hakkın biterse, hesabın 7 gün süreyle kilitlenir. 7 gün işlem yapılmadığında, PIN kodun olmadan yeniden kaydolabilirsin. Tüm içerik silinecektir. <learnMore>Daha fazla bilgi edin</learnMore>.}}"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--FewRemainingTries--button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--header": {
+    "messageformat": "Hatalı PIN"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--description": {
+    "messageformat": "PIN deneme hakkın bitti, ancak yeni bir PIN oluşturarak Signal hesabına erişebilirsin. Gizliliğini ve güvenliğini korumak için hesabın, kayıtlı profil bilgilerin ve ayarların olmadan geri yüklenir."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--create-new-pin": {
+    "messageformat": "Yeni PIN oluştur"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--NoRemainingTries--learn-more": {
+    "messageformat": "PIN'ler hakkında dahasını öğrenin"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--open-menu": {
+    "messageformat": "Open menu"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
+    "messageformat": "PIN'i atla"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--header": {
+    "messageformat": "PIN girişi atlansın mı?"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
+    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
+    "messageformat": "Geç ve yeni PIN oluştur"
+  },
+  "icu:StandaloneRegistration--VerifyPIN--SkipPIN--cancel-button": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--CreatePIN--header": {
+    "messageformat": "PIN'ini oluştur"
+  },
+  "icu:StandaloneRegistration--CreatePIN--description": {
+    "messageformat": "PIN'ler, hesabını geri yüklemene ve bilgilerini Signal ile şifrelenmiş hâlde tutmana yardımcı olabilir. <learnMore>Daha Fazlasını Öğren</learnMore>"
+  },
+  "icu:StandaloneRegistration--CreatePIN--placeholder": {
+    "messageformat": "PIN'ini oluştur"
+  },
+  "icu:StandaloneRegistration--CreatePIN--helper-text": {
+    "messageformat": "PIN en az 4 karakterli olmalı"
+  },
+  "icu:StandaloneRegistration--CreatePIN--continue": {
+    "messageformat": "Devam"
+  },
+  "icu:StandaloneRegistration--CreatePIN--open-menu": {
+    "messageformat": "Menüyü aç"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--more-about": {
+    "messageformat": "PIN'ler hakkında daha fazla bilgi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--menu--disable": {
+    "messageformat": "PIN'i devre dışı bırak"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--header": {
+    "messageformat": "Uyarı"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
+    "messageformat": "PIN'i devre dışı bırakırsan, verilerini başka bir iOS cihazından aktarmadığın sürece Signal'a yeniden kaydolduğunda tüm verilerini kaybedersin. PIN devre dışıyken Kayıt Kilidi'ni etkinleştiremezsin."
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
+    "messageformat": "PIN'i devre dışı bırak"
+  },
+  "icu:StandaloneRegistration--CreatePIN--DisableWarning--cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--header": {
+    "messageformat": "Signal PIN'leri Hakkında"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
+    "messageformat": "PIN'ler, yalnızca senin erişebilmen için bilgilerini Signal ile şifrelenmiş olarak saklar. Yeniden yüklediğinde profilin, ayarların ve kişilerin geri yüklenir."
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
+    "messageformat": "Daha fazla bilgi"
+  },
+  "icu:StandaloneRegistration--CreatePIN--AboutPINs--ok-button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--header": {
+    "messageformat": "PIN'ini onayla"
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--description": {
+    "messageformat": "Az önce oluşturduğun PIN'i tekrar gir."
+  },
+  "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
+    "messageformat": "PIN'ini gir"
+  },
+  "icu:StandaloneRegistration--AccountLocked--header": {
+    "messageformat": "Hesap kilitlendi"
+  },
+  "icu:StandaloneRegistration--AccountLocked--description": {
+    "messageformat": "Gizliliğini ve güvenliğini korumak için hesabın kilitlendi. 7 gün boyunca hesabında hareket olmazsa, PIN'e ihtiyaç duymadan bu telefon numarasını yeniden kaydedebilirsin. Tüm içerik silinecektir."
+  },
+  "icu:StandaloneRegistration--AccountLocked--start-over-button": {
+    "messageformat": "Farklı bir numara kullan"
+  },
+  "icu:StandaloneRegistration--AccountLocked--help-button": {
+    "messageformat": "Kilitli hesaplar hakkında bilgi edin"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--header": {
+    "messageformat": "Güncelleme gerekli"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--description": {
+    "messageformat": "Kayıt işlemine devam etmek için lütfen Signal'ın en son sürümüne güncelle."
+  },
+  "icu:StandaloneRegistration--UpdateRequired--update": {
+    "messageformat": "Güncelle"
+  },
+  "icu:StandaloneRegistration--UpdateRequired--cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--header": {
+    "messageformat": "Bağlantını kontrol et"
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--description": {
+    "messageformat": "Devam etmek için bilgisayarının internet bağlantısını kontrol et ve yeniden dene."
+  },
+  "icu:StandaloneRegistration--ConnectionProblem--button": {
+    "messageformat": "TAMAM"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--header": {
+    "messageformat": "Kayıt tamamlanamıyor"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--description": {
+    "messageformat": "Bir hata oluştu ve kaydın tamamlanamadı. Sorun devam ederse, lütfen Destek ile iletişime geç."
+  },
+  "icu:StandaloneRegistration--UnexpectedError--try-again-button": {
+    "messageformat": "Tekrar dene"
+  },
+  "icu:StandaloneRegistration--UnexpectedError--contact-support-button": {
+    "messageformat": "Destek ile iletişime geç"
   },
   "icu:NSIS__retry-dialog--first-line": {
     "messageformat": "Signal kapatılamaz.",
@@ -6972,15 +7395,6 @@
   },
   "icu:SignalConnectionsModal__footer": {
     "messageformat": "Bağlantıların, adını ve fotoğrafını görebilir ve onlardan gizlemediğin sürece \"Hikayem\"deki gönderileri görüntüleyebilirler"
-  },
-  "icu:LocalDeleteWarningModal__header": {
-    "messageformat": "Silme işlemi cihazlarında senkronize edilir"
-  },
-  "icu:LocalDeleteWarningModal__description": {
-    "messageformat": "Mesajları veya sohbetleri sildiğinde, bunlar tüm cihazlarından silinecektir."
-  },
-  "icu:LocalDeleteWarningModal__confirm": {
-    "messageformat": "Anladım"
   },
   "icu:Stories__title": {
     "messageformat": "Hikayeler"
@@ -7814,9 +8228,6 @@
   "icu:PreferencesDonations__privacy-modal-title": {
     "messageformat": "Bilgilerin gizlidir"
   },
-  "icu:PreferencesDonations__privacy-modal-content": {
-    "messageformat": "<paragraph>Signal, bağış yaptığında kişisel bilgilerini toplamaz veya saklamaz.</paragraph><paragraph>Bağışlarını almak için, ödeme işlemcimiz olarak Stripe'ı kullanıyoruz. Onlara sağladığın bilgilerin hiçbirine erişmiyoruz. Bilgilerini saklamıyor veya kaydetmiyoruz.</paragraph><paragraph>Signal, yaptığın bağışı ve buna dair bilgileri Signal hesabın ile bağlamaz, bağlayamaz.</paragraph><paragraph>Desteğin için teşekkürler!</paragraph>"
-  },
   "icu:PreferencesDonations__privacy-modal-intro": {
     "messageformat": "Kâr amacı gütmeyen, bağımsız bir kuruluş olan Signal, özel mesajlaşma ve aramalara önem verir. Reklam yok, takip yok, gözetleme yok. Signal'ı desteklemek için bugün bağış yap."
   },
@@ -7951,6 +8362,9 @@
   },
   "icu:DonationReceipt__footer-text": {
     "messageformat": "Signal'ı desteklediğin için teşekkürler. Katkın açık kaynak gizlilik teknolojisi aracılığıyla, ifade özgürlüğünü koruma ve dünya çapında milyonlarca kişi için güvenli küresel iletişim sağlama misyonunu desteklemeye yardımcı olur. Amerika Birleşik Devletleri'nde ikamet ediyorsan, lütfen bu makbuzu vergi kayıtların için sakla. Signal Technology Foundation, Amerika Birleşik Devletleri'nde İç Gelir Yasası'nın 501c3 numaralı bölümü kapsamında vergiden muaf, kar amacı gütmeyen bir kuruluştur. Federal Vergi Kimlik Numaramız 82-4506840'tır."
+  },
+  "icu:DonationReceipt__footer-text-v2": {
+    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Çevrim dışısın. Lütfen bağış işlemini tamamlamak için internete bağlan."
@@ -8259,10 +8673,16 @@
     "messageformat": "Küçük ince ayarlar, hata düzeltmeleri ve performans geliştirmeleri yaptık. Signal'i kullandığın için teşekkürler!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.15--0": {
-    "messageformat": "\"This extra E is vexing me,\" said the cries and pleas of the people displeased that their favorite file extension was four letters instead of three. We're happy to appease (the change was a breeze) and now you will see that the default filename when saving a JPEG will end as it should in dot jpg."
+  "icu:WhatsNew__8.18--0": {
+    "messageformat": "Anketler artık bireysel sohbetlerde de oluşturulabiliyor. Kararsız bir arkadaşına seçenek listesi sunabilir veya hoşlandığın kişiyi \"Beni beğeniyor musun? Evet/Hayır/Belki\" şeklinde bir anketle şaşırtabilirsin."
   },
-  "icu:WhatsNew__8.15--1": {
-    "messageformat": "If you want to embrace your inner goth, we also added support for the dark icon style in macOS."
+  "icu:WhatsNew__8.19--0": {
+    "messageformat": "Grup yöneticileri artık grup ayarlarındaki yeni \"Grubu sonlandır\" seçeneğiyle sohbetleri sona erdirebiliyor. Bir grubun sonlandırılmasıyla, grup üyelerinin mesaj göndermeleri veya arama başlatmaları engellenir ve davetler de devre dışı kalır. Artık kullanılmayan grubu sonlandırıp, herkesin yeni grupta devam etmesini sağlayabilirsin."
+  },
+  "icu:WhatsNew__8.20--0": {
+    "messageformat": "Kaybolan arama etkinlikleri: Bu güncellemeyi yükledikten sonra gerçekleşen cevapsız, yapılan ve gelen arama kayıtları, kaybolan mesajların etkinleştirildiği sohbetlerde otomatik olarak kaybolur."
+  },
+  "icu:WhatsNew__8.20--1": {
+    "messageformat": "Bundan sonra yüklenen çıkartma paketlerini yeniden sipariş edebilirsin böylece yeni favorilerin sıranın gerisine düşmez."
   }
 }
