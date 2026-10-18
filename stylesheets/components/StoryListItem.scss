@@ -5,7 +5,8 @@
 @use '../variables';
 
 .StoryListItem {
-  &__button {
+  &__button,
+  .ContextMenu__button {
     @include mixins.button-reset;
     & {
       align-items: center;
@@ -27,8 +28,7 @@
     }
   }
 
-  &--active-opacity,
-  &--active-opacity__button {
+  &--active-opacity {
     &:active {
       opacity: 0.3;
     }
@@ -40,11 +40,8 @@
     height: 100%;
     width: 100%;
 
-    &:focus {
-      outline: none;
-      @include mixins.keyboard-mode {
-        @include mixins.axo-focus-ring;
-      }
+    &:focus-visible {
+      @include mixins.axo-focus-ring;
     }
   }
 

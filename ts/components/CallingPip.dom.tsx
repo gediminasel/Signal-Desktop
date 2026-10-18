@@ -307,6 +307,7 @@ export function CallingPip({
     const existingPortraitAspectRatio = height / width;
 
     if (isWindowLarge) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setWidth(PIP_WIDTH_LARGE);
       setHeight(PIP_WIDTH_LARGE * existingPortraitAspectRatio);
     } else {
@@ -330,6 +331,7 @@ export function CallingPip({
     height,
     isWindowLarge,
     localVideoHeight,
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
     localVideoWidth,
     previousIsWindowLarge,
     setHeight,
@@ -538,7 +540,7 @@ export function CallingPip({
           </>
         ) : (
           <CallBackgroundBlur avatarUrl={me.avatarUrl}>
-            <div className="module-calling-pip__video--avatar">
+            <div>
               <Avatar
                 avatarPlaceholderGradient={me.avatarPlaceholderGradient}
                 avatarUrl={me.avatarUrl}

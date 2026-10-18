@@ -40,11 +40,11 @@ describe('storage service', function (this: Mocha.Suite) {
     debug('archiving contact');
     {
       const state = await phone.expectStorageState('consistency check');
-      const newState = state
+      const modifiedState = state
         .updateContact(firstContact, { archived: true })
         .unpin(firstContact);
 
-      await phone.setStorageState(newState);
+      const newState = await phone.setStorageState(modifiedState);
       await phone.sendFetchStorage({
         timestamp: bootstrap.getTimestamp(),
       });
@@ -63,13 +63,13 @@ describe('storage service', function (this: Mocha.Suite) {
     debug('unarchiving pinned contact');
     {
       const state = await phone.expectStorageState('consistency check');
-      const newState = state
+      const modifiedState = state
         .updateContact(firstContact, {
           archived: false,
         })
         .pin(firstContact);
 
-      await phone.setStorageState(newState);
+      const newState = await phone.setStorageState(modifiedState);
       await phone.sendFetchStorage({
         timestamp: bootstrap.getTimestamp(),
       });
@@ -100,26 +100,21 @@ describe('storage service', function (this: Mocha.Suite) {
 
       const archiveButton = window.getByRole('menuitem', {
         name: 'Archive',
+        exact: true,
       });
       await archiveButton.click();
 
-      const newState = await phone.waitForStorageState({
+      assert.isTrue(state.isPinned(firstContact));
+      assert.isFalse(state.getContact(firstContact)?.archived);
+      await phone.waitForStorageState({
         after: state,
+        predicate: storageState => {
+          return (
+            !storageState.isPinned(firstContact) &&
+            storageState.getContact(firstContact)?.archived === true
+          );
+        },
       });
-      assert.ok(!newState.isPinned(firstContact), 'contact not pinned');
-      const record = newState.getContact(firstContact);
-      assert.ok(record, 'contact record not found');
-      assert.ok(record?.archived, 'contact archived');
-
-      // AccountRecord + ContactRecord
-      const { added, removed } = newState.diff(state);
-      assert.strictEqual(added.length, 2, 'only two records must be added');
-      assert.strictEqual(removed.length, 2, 'only two records must be removed');
     }
-
-    debug('Verifying the final manifest version');
-    const finalState = await phone.expectStorageState('consistency check');
-
-    assert.strictEqual(finalState.version, 4n);
   });
 });

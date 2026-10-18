@@ -6,7 +6,6 @@ import { type JSX, type ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { AxoDialog } from '../axo/AxoDialog.dom.tsx';
 import { tw } from '../axo/tw.dom.tsx';
-import { type AxoSymbolIconName } from '../axo/_internal/AxoSymbolDefs.generated.std.ts';
 import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
 import { I18n } from './I18n.dom.tsx';
 import { AxoAlertDialog } from '../axo/AxoAlertDialog.dom.tsx';
@@ -38,10 +37,15 @@ export function MaybeTransferModal({
       }}
     >
       <AxoDialog.Content
-        size="sm"
+        size="md"
         escape="cancel-is-noop"
         disableMissingAriaDescriptionWarning
       >
+        <AxoDialog.Header floating>
+          <AxoDialog.Title>
+            {i18n('icu:MaybeTransferModal__title')}
+          </AxoDialog.Title>
+        </AxoDialog.Header>
         <AxoDialog.Body maxHeight={600}>
           <div className={tw('mt-8 flex flex-col items-center')}>
             <img
@@ -50,9 +54,7 @@ export function MaybeTransferModal({
               width="100"
               alt=""
             />
-            <AxoDialog.Title screenReaderOnly>
-              {i18n('icu:MaybeTransferModal__title')}
-            </AxoDialog.Title>
+
             <div className={tw('mt-4 text-center type-title-medium')}>
               {i18n('icu:MaybeTransferModal__title')}
             </div>
@@ -113,7 +115,7 @@ function ListItemWithIcon({
   iconName,
   content,
 }: {
-  iconName: AxoSymbolIconName;
+  iconName: AxoSymbol.Name;
   content: ReactNode;
 }): ReactNode {
   return (

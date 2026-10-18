@@ -11,6 +11,9 @@
   "icu:AxoDialog.Close": {
     "messageformat": "Sulje"
   },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "Näytä salasana"
+  },
   "icu:AxoTextField.Clear": {
     "messageformat": "Tyhjennä"
   },
@@ -61,6 +64,21 @@
   },
   "icu:Preferences__DonateTitle": {
     "messageformat": "Lahjoita Signalille"
+  },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "<bold>Yhdistetyt laitteet</bold> mahdollistaa pääsyn Signal-tilille ja -viesteihin turvallisesti myös muilta laitteilta."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "Voit yhdistää pöytäkoneen, tabletin tai toisen puhelimen."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "Yhdistettyjä laitteita voi olla korkeintaan viisi, ja niitä hallinnoidaan ensisijaiselta laitteelta."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
+    "messageformat": "Tilin asetuksia ja varmuuskopioita voi hallinnoida vain ensisijaisella laitteella."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "Tilin asetuksia ja Signal Secure -varmuuskopioita voi hallinnoida vain ensisijaisella laitteella."
   },
   "icu:sentMediaQualityStandard": {
     "messageformat": "Vakio"
@@ -317,9 +335,6 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "Kaikki keskustelut"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
-  },
   "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
     "messageformat": "{count, plural, one {{count,number} lukematon viesti} other {{count,number} lukematonta viestiä}}"
   },
@@ -364,9 +379,6 @@
   },
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "{count,number} lukematonta"
-  },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "Merkitty lukemattomaksi"
   },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "Keskustelut"
@@ -635,20 +647,23 @@
   "icu:SafetyNumberNotReady__learn-more": {
     "messageformat": "Lue lisää"
   },
-  "icu:KeyTransparencyErrorDialog__Title": {
-    "messageformat": "Automaattinen avaimen vahvistus ei ole tällä hetkellä käytettävissä laitteellasi. Lähetetäänkö vianetsintäloki?"
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "Automaattinen avaimen vahvistus ei ole tällä hetkellä käytettävissä laitteellasi. Haluatko lähettää vikailmoituksen ja auttaa meitä kehittämään sovellusta?"
   },
-  "icu:KeyTransparencyErrorDialog__Description": {
-    "messageformat": "Vianetsintälokit auttavat meitä diagnosoimaan ja korjaamaan ongelman, eivätkä ne sisällä tunnistetietoja."
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "Virheenkorjauslokien lähettäminen auttaa meitä diagnosoimaan ja korjaamaan ongelman, eivätkä ne sisällä tunnistetietoja. Jakaminen on vapaaehtoista."
   },
-  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label": {
-    "messageformat": "Jaa vianetsintäloki"
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "Liitä virheenkorjausloki"
   },
   "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
     "messageformat": "Näytä"
   },
   "icu:KeyTransparencyErrorDialog__Submit": {
     "messageformat": "Lähetä"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "Ei kiitos"
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal voi nyt tarkistaa avaimen salauksen automaattisesti."
@@ -746,11 +761,11 @@
   "icu:maximumAttachments": {
     "messageformat": "Tähän viestiin ei voida liittää enempää liitetiedostoja."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "Tiedosto ylittää viestin kokorajoituksen. {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "Lähetys ei onnistu, koska tiedosto on liian suuri. Suurin sallittu koko on {limit,number}{units}."
   },
-  "icu:videoFileSizeWarning": {
-    "messageformat": "Pahoittelut. Valittu videotiedosto ylittää viestin kokorajoituksen. {limit,number}{units}"
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "Videon lähettäminen ei onnistu, koska tiedosto on liian suuri. Suurin sallittu koko on {limit,number}{units}."
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Valittua liitettä ei voitu ladata."
@@ -772,6 +787,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "Tarkista verkkoyhteys."
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "Laitteella oleva päivämäärä on virheellinen. Säädä kellonaikaa ja yritä uudelleen. Laitteesi päiväys ja kellonaika ovat:"
   },
   "icu:submitDebugLog": {
     "messageformat": "Vianetsintäloki"
@@ -994,6 +1012,9 @@
   },
   "icu:mute": {
     "messageformat": "Mykistä"
+  },
+  "icu:muted": {
+    "messageformat": "Mykistetty"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Signalin päivitys ei onnistunut. <retryUpdateButton>Yritä päivittää uudelleen</retryUpdateButton> tai käy osoitteessa {url} ja suorita asennus manuaalisesti. <contactSupportLink>Ota sitten yhteyttä tukeen</contactSupportLink> ongelmaan liittyen"
@@ -1263,7 +1284,7 @@
     "messageformat": "Kaikki tämän keskustelun viestit poistetaan kaikista laitteistasi."
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
-    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
+    "messageformat": "Kaikki tämän keskustelun viestit poistetaan kaikista laitteistasi. Pysyt silti ryhmän jäsenenä."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Poistu ryhmästä"
@@ -1457,6 +1478,9 @@
   "icu:ConversationMerge--learn-more": {
     "messageformat": "Lue lisää"
   },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Message history merged"
+  },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "Lähetettyäsi viestin keskusteluun {obsoleteConversationTitle} sinulle selvisi, että tämä numero kuuluu keskusteluun {conversationTitle}. Puhelinnumero on yksityinen."
   },
@@ -1613,9 +1637,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "Emojin ihonväri"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "Keskustelukansiot"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "Lisää keskustelukansio"
   },
@@ -1627,12 +1648,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, one {{chatFoldersCount,number} kansio} other {{chatFoldersCount,number} kansiota}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "Määritä"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "Hallinnoi"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "Muokkaa kansiota"
@@ -2386,9 +2401,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "Varmenna turvanumero"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "Turvanumero on vaihtunut"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "Turvanumeroiden vaihdot"
@@ -3875,20 +3887,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "Pienennä esikatselu"
   },
-  "icu:calling__change-view": {
-    "messageformat": "Vaihda näkymää"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "Ruudukkonäkymä"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "Sivupalkin näkymä"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "Aktiivisen puhujan näkymä"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "Näkymä päivitetty"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "Vaihda asettelua"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "Ruudukko"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "Sivupalkki"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "Äänessä"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "Jaa näyttösi"
@@ -3953,23 +3965,47 @@
   "icu:notMuted": {
     "messageformat": "Ei mykistetty"
   },
-  "icu:muteHour": {
-    "messageformat": "Mykistä yhdeksi tunniksi"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "Mykistä 8 tunniksi"
-  },
-  "icu:muteDay": {
-    "messageformat": "Mykistä yhdeksi päiväksi"
-  },
-  "icu:muteWeek": {
-    "messageformat": "Mykistä yhdeksi viikoksi"
-  },
-  "icu:muteAlways": {
-    "messageformat": "Mykistä aina"
-  },
   "icu:unmute": {
     "messageformat": "Poista mykistys"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "Mykistä tämä keskustelu, kesto…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 tunniksi"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 tunniksi"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 päiväksi"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 viikoksi"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "Päättyy…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "Toistaiseksi"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "Valitse päivämäärä"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "Valitse kellonaika"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "Mykistä tämä keskustelu, mykistys päättyy…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "Päiväys"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "Aika"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "Kaikki ajat: {timeZone}"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "Mykistetty aina"
@@ -4877,9 +4913,6 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "Keskusteluasetukset"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "Poistetaanko tämän keskustelun mykistys?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "Ryhmälinkki"
   },
@@ -5075,6 +5108,9 @@
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "Näytä kaikki"
   },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "Hae"
+  },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, one {{count,number} yhteinen ryhmä} other {{count,number} yhteistä ryhmää}}"
   },
@@ -5111,17 +5147,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "Huomautus"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "Kun mykistetty"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "Valitse näytettävät ilmoitukset, kun keskustelu on mykistetty."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "Puhelut"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "Soita tai ilmoita puhelun alkamisesta, kun keskustelu on mykistetty."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "Maininnat"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "Vastaanota ilmoituksia, kun sinut mainitaan mykistetyissä keskusteluissa"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "Ilmoita, kun sinut mainitaan, kun keskustelu on mykistetty."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "Ilmoita aina"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "Vastaukset"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "Älä ilmoita, jos mykistetty"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "Ilmoita, kun joku vastaa viestiisi, kun keskustelu on mykistetty."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "Ei mitään"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "Puhelut"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "Maininnat"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "Vastaukset"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "Puhelut, maininnat"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "Puhelut, vastaukset"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "Maininnat, vastaukset"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "Puhelut, maininnat, vastaukset"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "Näytä ilmoitukset mykistetyistä keskusteluista."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "Soita tai ilmoita, kun mykistetyssä keskustelussa aloitetaan puhelu."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "Ilmoita, kun sinut mainitaan mykistetyssä keskustelussa."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "Ilmoita, kun joku vastaa viestiisi mykistetyssä keskustelussa."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "Lukemattomat muistutukset"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "Ilmoita silloin tällöin lukemattomista viesteistä, kun keskustelu on mykistetty."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "Ilmoita silloin tällöin lukemattomista viesteistä mykistetyissä keskusteluissa."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, one {Sinulla on {messageCount,number} lukematon viesti henkilöltä {person1}.} other {Sinulla on {messageCount,number} lukematonta viestiä henkilöltä {person1}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, one {Sinulla on {messageCount,number} lukematon viesti henkilöiltä {person1} ja {person2}.} other {Sinulla on {messageCount,number} lukematonta viestiä henkilöiltä {person1} ja {person2}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, one {Sinulla on {messageCount,number} lukematon viesti henkilöiltä {person1}, {person2} sekä muilta.} other {Sinulla on {messageCount,number} lukematonta viestiä henkilöiltä {person1}, {person2} sekä muilta.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, one {Sinulla on {messageCount,number} lukematon viesti, jossa on {mentionSummary}.} other {Sinulla on {messageCount,number} lukematonta viestiä, joissa on {mentionSummary}.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, one {Sinulla on {messageCount,number} lukematon viesti, jossa on {replySummary}.} other {Sinulla on {messageCount,number} lukematonta viestiä, joissa on {replySummary}.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, one {Sinulla on {messageCount,number} lukematon viesti.} other {Sinulla on {messageCount,number} lukematonta viestiä.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, one {maininta sinusta henkilöltä {person1}} other {{mentionCount,number} mainintaa sinusta henkilöltä {person1}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, one {{mentionCount,number} maininta sinusta käyttäjiltä {person1} ja {person2}} other {{mentionCount,number} mainintaa sinusta käyttäjiltä {person1} ja {person2}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, one {{mentionCount,number} maininta sinusta käyttäjältä {person1} ja muilta} other {{mentionCount,number} mainintaa sinusta käyttäjältä {person1} ja muilta}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, one {vastaus käyttäjältä {person1}} other {{replyCount,number} vastausta käyttäjältä {person1}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, one {{replyCount,number} vastaus käyttäjiltä {person1} ja {person2}} other {{replyCount,number} vastausta käyttäjiltä {person1} ja {person2}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, one {{replyCount,number} vastaus käyttäjiltä {person1} ja muilta} other {{replyCount,number} vastausta käyttäjiltä {person1} ja muilta}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "Ryhmälinkki kopioitu"
@@ -5143,6 +5272,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "Kopioi signal.group-linkki leikepöydälle"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "Hae jäseniä"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "Hae"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "Etsi ylläpitäjiä"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "Etsi yhteystietoja"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "Suodata:"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "Kaikki jäsenet"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "Ylläpitäjät"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "Yhteystiedot"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "Ei hakutuloksia"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "Ei tuloksia haulle \"{searchQuery}\""
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "Ylläpitäjä"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "Hakutulokset"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "Lisää jäseniä"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "Kutsu ryhmälinkillä"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "Pyynnöt ({count,number})"
@@ -5429,6 +5600,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "Voit jatkaa viestintää vahvistamisen jälkeen. Kaikki odottavat viestit lähetetään automaattisesti."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "Jatka"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "Jatketaanko tarkistamatta?"
@@ -5896,6 +6070,15 @@
   "icu:Preferences__message-audio-description": {
     "messageformat": "Toistaa ilmoitusäänen lähetetyistä ja vastaanotetuista viesteistä keskustelussa ollessasi."
   },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "Reaktioiden ilmoitukset"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "Ilmoita, kun joku reagoi viestiisi"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "Tili"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Yleiset"
   },
@@ -5965,6 +6148,42 @@
   "icu:Preferences--system": {
     "messageformat": "Järjestelmäasetus"
   },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "Signal Login -kirjautumisen avulla voit palauttaa tilisi. Säilytä näitä avaimia turvallisesti salasananhallintaohjelmassa, johon luotat. <learnMoreLink>Lue lisää</learnMoreLink>."
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "Lue lisää"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "Tili ja palautus"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "Kaksi avainta"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "Signal Login -kirjautuminen"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "Talleta tieto turvallisesti. Kirjautumistietoa tarvitaan, jos tilisi ja tietosi täytyy palauttaa. Älä jaa sitä kenellekään."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "Tilin tunniste"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "Palautusavain"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "Tallenna"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "Tämä on yhdistetty laite"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "Avaa Signal ensisijaisella laitteellasi, niin pääset hallinnoimaan tiliasetuksia."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "Suurennustaso"
   },
@@ -5995,8 +6214,116 @@
   "icu:Preferences--advanced": {
     "messageformat": "Lisäasetukset"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "Ilmoituksen sisältö"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "Vaihda tunnusluku"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "Vaihda"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "Luo tunnusluku"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "Luo"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "Signal-tunnusluku"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "PIN-koodin avulla salataan Signaliin tallennetut tiedot, jotta vain sinulla on pääsy niihin. PIN-koodia ei voi palauttaa. Profiili, asetukset ja yhteystiedot palautetaan, jos Signal asennetaan uudelleen. <learnMoreLink>Lue lisää</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "Tunnusluvun lisäasetukset"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "Poista tunnusluku käytöstä"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "Poista käytöstä"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "Jos poistat tunnusluvun käytöstä, menetät kaikki tietosi rekisteröityessäsi Signaliin uudelleen, ellet varmuuskopioi tietojasi käsin. Et voi myöskään ottaa rekisteröintiestoa käyttöön, jos tunnusluku on pois päältä."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "PIN-koodin poiskytkeminen epäonnistui rekisteröintiestosta johtuen"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "Sinun on poistettava rekisteröintiesto käytöstä ennen PIN-koodin poistamista käytöstä."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "OK"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "PIN-koodin poiskytkeminen epäonnistui varmuuskopioinnista johtuen"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "Sinun on poistettava varmuuskopiointi käytöstä ennen PIN-koodin poistamista käytöstä."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "Ota tunnusluku käyttöön"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "Laita päälle"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "Tunnuslukumuistutukset"
+  },
+  "icu:Preferences--pin-reminders--description": {
+    "messageformat": "Kysymme harvemmin ajan kuluessa"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "Rekisteröintiesto"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "Vaadi Signal-tunnuslukua aina, kun tällä puhelinnumerolla rekisteröidytään Signaliin."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "Tekstin syöttö"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "Keskustelukansiot"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "Näytä"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "Äänet"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title": {
+    "messageformat": "Sovelluksen merkki"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "Lukemattomien viestien merkki"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "Palauta ilmoitusten asetukset oletusarvoihin, mukaan lukien keskusteluiden muokatut asetukset."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "Palauta alkuasetuksiin"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "Palautetaanko kaikki ilmoitusten asetukset oletusasetuksiin kaikissa keskusteluissa?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "Palauta alkuasetuksiin"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "Ilmoitusten lukumäärä"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "Valitse, näyttääkö ilmoitusten laskin lukemattomat viestit vai lukemattomat keskustelut"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "Lukemattomat viestit"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "Lukemattomat keskustelut"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "Sisällytä mykistetyt keskustelut lukemattomien viestien merkkiin"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "Keskustelukansioiden merkit näyttävät aina myös mykistetyt keskustelut"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "Vie keskusteluhistoria"
@@ -6148,9 +6475,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "Ilmoitusprofiilit"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "Määritä"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "Ilmoitusprofiilit"
   },
@@ -6162,9 +6486,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "Lisää ilmoitusprofiili tai muokkaa sitä"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, one {Yksi profiili} other {{profileCount,number} profiilia}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "Luo profiili"
@@ -6354,6 +6675,9 @@
   },
   "icu:Preferences--blocked-groups": {
     "messageformat": "Estetyt ryhmät"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "Estetty {blockedAt}"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Signal Secure -varmuuskopiointi"
@@ -6562,9 +6886,6 @@
   "icu:Preferences__pnp__row--body": {
     "messageformat": "Valitse, kuka voi nähdä puhelinnumerosi ja kuka voi ottaa sinuun yhteyttä Signalissa sen avulla."
   },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "Muuta…"
-  },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "Kuka voi nähdä numeroni"
   },
@@ -6613,14 +6934,11 @@
   "icu:Preferences--read-receipts": {
     "messageformat": "Lukukuittaukset"
   },
-  "icu:Preferences--read-receipts--description": {
-    "messageformat": "Jos tämä on pois käytöstä, et näe muiden käyttäjien lukukuittauksia."
-  },
   "icu:Preferences--typing-indicators": {
     "messageformat": "Kirjoitusilmaisimet"
   },
-  "icu:Preferences--typing-indicators--description": {
-    "messageformat": "Jos tämä on pois käytöstä, et näe muiden käyttäjien kirjoittamisen ilmaisinta."
+  "icu:Preferences--messaging-help": {
+    "messageformat": "Näytä, milloin muut ovat lukemassa tai kirjoittamassa viestiä. Jos asetus on pois päältä, et näe muiden käyttäjien lukukuittauksia tai kirjoittamisen ilmaisinta."
   },
   "icu:Preferences--updates": {
     "messageformat": "Päivitykset"
@@ -6724,11 +7042,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "Päivitys vaaditaan"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "Tarkistetaan päivityksiä"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Päivitetään Signalia"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "Ladataan {currentBytes} / {totalBytes} ({percentage,number,percent})..."
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Viimeistele viestien synkronointi päivittämällä Signal Desktop nyt."
+    "messageformat": "Voit jatkaa päivittämällä Signal Desktop -sovelluksen."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Päivitä"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "Siirry App Storeen"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "Päivitys vaaditaan"
@@ -6762,6 +7092,9 @@
   },
   "icu:StandaloneRegistration--PhoneNumber--waiting": {
     "messageformat": "Yritä uudelleen, kun on kulunut {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "Valitse maatunnus"
   },
   "icu:StandaloneRegistration--PhoneNumber--placeholder": {
     "messageformat": "Puhelinnumero"
@@ -6986,7 +7319,7 @@
     "messageformat": "{triesRemaining, plural, one {Väärä PIN-koodi. {triesRemaining,number} yritys jäljellä.} other {Väärä tunnusluku. {triesRemaining,number} yritystä jäljellä.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--just-count": {
-    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} yritys jäljellä.} other {{triesRemaining,number} yritystä jäljellä.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
     "messageformat": "Tarvitsetko apua?"
@@ -7031,7 +7364,7 @@
     "messageformat": "Lisätietoa tunnusluvuista"
   },
   "icu:StandaloneRegistration--VerifyPIN--open-menu": {
-    "messageformat": "Open menu"
+    "messageformat": "Avaa valikko"
   },
   "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
     "messageformat": "Ohita PIN-koodi"
@@ -7040,7 +7373,7 @@
     "messageformat": "Ohitetaanko tunnusluvun syöttö?"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
-    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+    "messageformat": "Jos et muista PIN-koodia, voit luoda uuden. Voit rekisteröityä ja käyttää tiliäsi, mutta menetät joitain tallennettuja asetuksia, kuten profiilitietosi. <learnMore>Lue lisää</learnMore>."
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
     "messageformat": "Ohita ja luo uusi tunnusluku"
@@ -7076,7 +7409,7 @@
     "messageformat": "Varoitus"
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
-    "messageformat": "Jos poistat tunnusluvun käytöstä, menetät kaikki tietosi rekisteröityessäsi Signaliin uudelleen, ellet siirrä tietojasi toisesta iOS-laitteesta. Et voi myöskään ottaa rekisteröintiestoa käyttöön, jos tunnusluku on pois päältä."
+    "messageformat": "Jos poistat PIN-koodin käytöstä, menetät kaikki tietosi rekisteröityessäsi Signaliin uudelleen. Et voi myöskään ottaa rekisteröintiestoa käyttöön, jos PIN-koodi on pois päältä."
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
     "messageformat": "Poista tunnusluku käytöstä"
@@ -7284,6 +7617,12 @@
   },
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "Käynnistä Signal"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Salli Signalille mikrofonin käyttö"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Salli Signalille kameran käyttö"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Siirry asetuksiin"
@@ -7825,11 +8164,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "Pikavalikko"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "Käyttäjänimi"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "Käyttäjänimi"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "Käyttäjänimi yhdistetään aina numerosarjaan."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "Käyttäjänimen numerot"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "Lue lisää"
@@ -7927,6 +8272,75 @@
   },
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "Hylkää"
+  },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "Varmenna Signal-tunnuslukusi"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "Tulemme toisinaan pyytämään sinua varmentamaan tunnusluvun, jotta muistat sen."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "Vahvista"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "Ei nyt"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "Syötä Signal-tunnuslukusi"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "Pyydämme tunnuslukua ajoittain sen muistamisen helpottamiseksi. Pyynnöt harvenevat ajan myötä."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "Syötä tunnusluku"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "Väärä PIN-koodi. Yritä uudelleen"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "Palauta PIN-koodi"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "Vahvista"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "Oikea PIN-koodi. Muistutamme sinua jälleen myöhemmin."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "Vaihda Signal-PIN"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "Luo PIN-koodi Signaliin"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "Tunnusluvun voi vaihtaa vain laitteella, joka on rekisteröity. <learnMoreLink>Lue lisää</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "PIN-koodin avulla salataan Signaliin tallennetut tiedot, jotta vain sinulla on pääsy niihin. Profiilitiedot, asetukset ja yhteystiedot palautetaan, jos Signal asennetaan uudelleen. PIN-koodia ei tarvita sovelluksen avaamiseen. <learnMoreLink>Lue lisää</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "Vahvista Signal-tunnuslukusi"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "Syötä äsken luomasi tunnusluku uudelleen"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "Anna uusi PIN-koodi"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "Vahvista tunnusluku"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "Peruuta"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "Jatka"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "Vahvista"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "Uusi PIN-koodi luotu."
   },
   "icu:UnsupportedOSWarningDialog__body": {
     "messageformat": "Signalin työpöytäsovelluksen tuki tietokoneesi {OS}-versiolle päättyy pian. Jos haluat jatkaa Signalin käyttöä, päivitä tietokoneesi käyttöjärjestelmä {expirationDate} mennessä. <learnMoreLink>Lue lisää</learnMoreLink>"
@@ -8144,12 +8558,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "Estä pääsy"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "Ei käytössä"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "Käytössä"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "Lisää puhelun nimi"
   },
@@ -8197,6 +8605,39 @@
   },
   "icu:SaveMultiDialog__title": {
     "messageformat": "Tallenna liitetiedostot"
+  },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Add to a group"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Nickname"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Notes"
+  },
+  "icu:email-v2": {
+    "messageformat": "Email"
+  },
+  "icu:home-v2": {
+    "messageformat": "Home"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Mobile"
+  },
+  "icu:work-v2": {
+    "messageformat": "Work"
+  },
+  "icu:phone-v2": {
+    "messageformat": "Phone"
+  },
+  "icu:address-v2": {
+    "messageformat": "Address"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Uudet ominaisuudet"
@@ -8360,11 +8801,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "Kerran"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Kiitos Signalin tukemisesta. Lahjoituksesi auttaa edistämään tavoitettamme suojata sananvapautta ja mahdollistaa turvallinen maailmanlaajuinen viestintä miljoonille käyttäjille ympäri maailmaa avoimen lähdekoodin tietosuojateknologialla. Jos asut Yhdysvalloissa, säilytä tämä kuitti verotusta varten. Signal Technology Foundation on verovapaa voittoa tavoittelematon organisaatio Yhdysvaltojen Internal Revenue Code -pykälän 501c3 mukaisesti. Liittovaltion verotunnuksemme on 82-4506840."
-  },
   "icu:DonationReceipt__footer-text-v2": {
-    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
+    "messageformat": "Kiitos, että tuet Signalia. Lahjoituksesi auttaa edistämään tavoitettamme suojata sananvapautta ja mahdollistaa turvallinen maailmanlaajuinen viestintä miljoonille käyttäjille ympäri maailmaa avoimen lähdekoodin tietosuojateknologialla. Jos asut Yhdysvalloissa, säilytä tämä kuitti verotusta varten. Signal Technology Foundation on verovapaa voittoa tavoittelematon organisaatio Yhdysvaltojen Internal Revenue Code -pykälän 501c3 mukaisesti. Liittovaltion verotunnuksemme on 82-4506840. Signal ei ole tarjonnut lahjoituksesta tavaroita tai palveluja vastineeksi."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "Lahjoita nyt"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Olet offline-tilassa. Yhdistä internetiin lahjoituksen tekemiseksi."
@@ -8673,16 +9114,19 @@
     "messageformat": "Pieniä säätöjä, virheenkorjauksia ja suorituskykyparannuksia. Kiitos, että käytät Signalia!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.18--0": {
-    "messageformat": "Kyselyitä voi tehdä nyt myös yksittäisissä keskusteluissa."
+  "icu:WhatsNew__8.30--0": {
+    "messageformat": "Videopuheluiden suorituskykyparannuksia."
   },
-  "icu:WhatsNew__8.19--0": {
-    "messageformat": "Ryhmän ylläpitäjät voivat nyt lopettaa keskustelut ryhmäasetuksissa olevan uuden Sulje ryhmä -vaihtoehdon avulla. Ryhmän lopettaminen estää ryhmän jäseniä lähettämästä viestejä tai aloittamasta puheluita, ja se poistaa myös kutsutoiminnon käytöstä."
+  "icu:WhatsNew__8.30--1": {
+    "messageformat": "Lisäsimme myös kätevän pikakuvakkeen, jolla voit avata Windowsin järjestelmäasetukset, jos yrität liittyä videopuheluun ja Signalilla ei ole lupaa käyttää kameraa."
   },
-  "icu:WhatsNew__8.20--0": {
-    "messageformat": "Esittelyssä katoavat puhelutapahtumat: kun olet asentanut tämän päivityksen, kaikki sen jälkeiset vastaamattomat, lähtevät ja vastatut puhelut katoavat automaattisesti keskusteluista, joissa katoavat viestit ovat käytössä."
+  "icu:WhatsNew__8.32--0": {
+    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
   },
-  "icu:WhatsNew__8.20--1": {
-    "messageformat": "Voit tilata asennettuja tarrapaketteja uudelleen, ettei kulu suotta aikaa nykyisten suosikkien kaivamiseen esiin."
+  "icu:WhatsNew__8.32--1": {
+    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
+  },
+  "icu:WhatsNew__8.32--2": {
+    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
   }
 }

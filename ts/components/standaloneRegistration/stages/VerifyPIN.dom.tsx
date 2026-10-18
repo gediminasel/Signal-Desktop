@@ -27,7 +27,7 @@ import type {
   goToCreatePINStage as doGoToCreatePINStage,
   verifyPIN as doVerifyPIN,
 } from '../../../state/ducks/standaloneInstaller.preload.ts';
-import { AxoTextField } from '../../../axo/AxoTextField.dom.tsx';
+import { AxoPasswordField } from '../../../axo/fields/AxoPasswordField.dom.tsx';
 import { AxoAlertDialog } from '../../../axo/AxoAlertDialog.dom.tsx';
 import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts';
 import { CONTACT_SUPPORT_URL } from '../../../util/contactSupport.dom.tsx';
@@ -39,6 +39,10 @@ const FIRST_REGLOCK_TRIES_THRESHOLD = 5;
 const SECOND_REGLOCK_TRIES_THRESHOLD = 3;
 const FIRST_NON_REGLOCK_TRIES_THRESHOLD = 3;
 const SECOND_NON_REGLOCK_TRIES_THRESHOLD = 1;
+
+export const PIN_LENGTH_MINIMUM = 4;
+export const PIN_MAX_BYTES = 256;
+export const PIN_MAX_GRAPHEMES = 64;
 
 export function VerifyPINScreen({
   verifyPIN,
@@ -73,7 +77,7 @@ export function VerifyPINScreen({
   const onChangePIN = useCallback(
     (value: string) => {
       inputRef.current?.setCustomValidity('');
-      setIsValidPIN(value.length === 6);
+      setIsValidPIN(value.length >= PIN_LENGTH_MINIMUM);
       setPIN(value);
     },
     [setIsValidPIN, setPIN]
@@ -116,9 +120,11 @@ export function VerifyPINScreen({
   let helperElement: ReactNode | undefined;
 
   if (
+    // oxlint-disable-next-line react/refs
     previousTriesRemaining.current !== triesRemaining &&
     isNumber(triesRemaining)
   ) {
+    // oxlint-disable-next-line react/refs
     previousTriesRemaining.current = triesRemaining;
 
     if (
@@ -148,12 +154,14 @@ export function VerifyPINScreen({
       (!hasReglock && triesRemaining <= FIRST_NON_REGLOCK_TRIES_THRESHOLD)
     ) {
       if (isIncorrectPin) {
+        // oxlint-disable-next-line react/refs
         inputRef.current?.setCustomValidity('invalid');
         setShouldShowIncorrectPIN({
           type: 'error-with-count',
           count: triesRemaining,
         });
       } else {
+        // oxlint-disable-next-line react/refs
         inputRef.current?.setCustomValidity('invalid');
         setShouldShowIncorrectPIN({
           type: 'count',
@@ -161,6 +169,7 @@ export function VerifyPINScreen({
         });
       }
     } else if (isIncorrectPin) {
+      // oxlint-disable-next-line react/refs
       inputRef.current?.setCustomValidity('invalid');
       setShouldShowIncorrectPIN({ type: 'error' });
     }
@@ -241,21 +250,23 @@ export function VerifyPINScreen({
       </Description>
       <Spacer className={tw('h-10')} />
       <InputContainer className={tw('w-81')} helperElement={helperElement}>
-        <AxoTextField.Root width="lg">
-          <AxoTextField.Input
+        <AxoPasswordField.Root
+          maxBytes={PIN_MAX_BYTES}
+          maxGraphemes={PIN_MAX_GRAPHEMES}
+          onValueChange={onChangePIN}
+          disabled={pending}
+          value={pin}
+        >
+          <AxoPasswordField.Input
+            ref={inputRef}
             autoFocus
-            maxBytes={10}
-            maxGraphemes={10}
-            onValueChange={onChangePIN}
-            disabled={pending}
+            autoComplete="current-password"
             placeholder={i18n(
               'icu:StandaloneRegistration--VerifyPIN--placeholder'
             )}
-            ref={inputRef}
-            type="password"
-            value={pin}
           />
-        </AxoTextField.Root>
+          <AxoPasswordField.Reveal />
+        </AxoPasswordField.Root>
       </InputContainer>
       <Spacer className={tw('grow')} />
       <Buttons>

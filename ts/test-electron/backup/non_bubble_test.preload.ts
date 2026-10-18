@@ -24,7 +24,10 @@ import {
 } from './helpers.preload.ts';
 import { loadAllAndReinitializeRedux } from '../../services/allLoaders.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.preload.ts';
-import { generateAci } from '../../test-helpers/serviceIdUtils.std.ts';
+import {
+  generateAci,
+  generatePni,
+} from '../../test-helpers/serviceIdUtils.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 
 const CONTACT_A = generateAci();
@@ -199,6 +202,37 @@ describe('backup/non-bubble messages', () => {
     ]);
   });
 
+  it('drops IDENTITY_VERIFIED simple update for PNI-only contact', async () => {
+    const pni = generatePni();
+    const pniContact = await window.ConversationController.getOrCreateAndWait(
+      pni,
+      'private',
+      {
+        systemGivenName: 'PNI_CONTACT',
+        active_at: 1,
+      }
+    );
+
+    await asymmetricRoundtripHarness(
+      [
+        {
+          conversationId: pniContact.id,
+          id: generateGuid(),
+          type: 'verified-change',
+          verifiedChanged: pniContact.id,
+          verified: true,
+          received_at: 1,
+          sent_at: 1,
+          timestamp: 1,
+          readStatus: ReadStatus.Read,
+          seenStatus: SeenStatus.Seen,
+          sourceServiceId: pni,
+        },
+      ],
+      []
+    );
+  });
+
   it('roundtrips CHANGE_NUMBER simple update', async () => {
     await symmetricRoundtripHarness([
       {
@@ -367,6 +401,9 @@ describe('backup/non-bubble messages', () => {
         unidentifiedDeliveryReceived: true,
         contact: [
           {
+            aci: undefined,
+            note: undefined,
+            nickname: undefined,
             name: {
               givenName: 'Alice',
               familyName: 'Smith',
@@ -410,6 +447,9 @@ describe('backup/non-bubble messages', () => {
           unidentifiedDeliveryReceived: true,
           contact: [
             {
+              aci: undefined,
+              note: undefined,
+              nickname: undefined,
               name: {
                 givenName: '',
                 familyName: undefined,
@@ -435,6 +475,9 @@ describe('backup/non-bubble messages', () => {
           unidentifiedDeliveryReceived: true,
           contact: [
             {
+              aci: undefined,
+              note: undefined,
+              nickname: undefined,
               organization: 'Signal',
             },
           ],
@@ -567,6 +610,73 @@ describe('backup/non-bubble messages', () => {
         },
       },
     ]);
+  });
+
+  it('roundtrips title transition notification with shared name', async () => {
+    await symmetricRoundtripHarness([
+      {
+        conversationId: contactA.id,
+        id: generateGuid(),
+        type: 'title-transition-notification',
+        received_at: 1,
+        sent_at: 1,
+        timestamp: 1,
+        readStatus: ReadStatus.Read,
+        seenStatus: SeenStatus.Seen,
+        sourceServiceId: CONTACT_A,
+        titleTransition: {
+          renderInfo: {
+            type: 'private',
+            sharedGivenName: 'Shared Name',
+          },
+        },
+      },
+    ]);
+  });
+
+  it('combines shared given and family name in title transition notification', async () => {
+    const id = generateGuid();
+    await asymmetricRoundtripHarness(
+      [
+        {
+          conversationId: contactA.id,
+          id,
+          type: 'title-transition-notification',
+          received_at: 1,
+          sent_at: 1,
+          timestamp: 1,
+          readStatus: ReadStatus.Read,
+          seenStatus: SeenStatus.Seen,
+          sourceServiceId: CONTACT_A,
+          titleTransition: {
+            renderInfo: {
+              type: 'private',
+              sharedGivenName: 'Shared',
+              sharedFamilyName: 'Name',
+            },
+          },
+        },
+      ],
+      [
+        {
+          conversationId: contactA.id,
+          id,
+          type: 'title-transition-notification',
+          received_at: 1,
+          sent_at: 1,
+          timestamp: 1,
+          readStatus: ReadStatus.Read,
+          seenStatus: SeenStatus.Seen,
+          sourceServiceId: CONTACT_A,
+          titleTransition: {
+            renderInfo: {
+              type: 'private',
+              sharedGivenName: 'Shared Name',
+            },
+          },
+        },
+      ]
+    );
   });
 
   it('drops title transition notification without username or e164', async () => {

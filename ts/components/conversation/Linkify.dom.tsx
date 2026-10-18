@@ -379,7 +379,7 @@ export function Linkify(props: Props): JSX.Element {
       const { url } = match;
       let { text: originalText } = match;
       count += 1;
-      if (SUPPORTED_PROTOCOLS.test(url) && !isLinkSneaky(url)) {
+      if (SUPPORTED_PROTOCOLS.test(url) && isLinkSneaky(url) !== 'yes') {
         if (screenshotServer && originalText.startsWith(screenshotServer)) {
           originalText = originalText.replace(screenshotServer, 's/');
         }

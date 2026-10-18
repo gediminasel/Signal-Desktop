@@ -101,11 +101,8 @@
       );
     }
 
-    &:focus {
-      outline: none;
-      @include mixins.keyboard-mode {
-        @include mixins.axo-focus-ring;
-      }
+    &:focus-visible {
+      @include mixins.axo-focus-ring;
     }
 
     &__icon {
@@ -241,13 +238,11 @@
       );
     }
 
-    @include mixins.keyboard-mode {
-      &:focus {
-        background-color: light-dark(
-          variables.$color-gray-02,
-          variables.$color-gray-80
-        );
-      }
+    &:focus-visible {
+      background-color: light-dark(
+        variables.$color-gray-02,
+        variables.$color-gray-80
+      );
     }
 
     // Currently only one time donations are possible
@@ -317,25 +312,25 @@
 }
 
 @mixin donations-modal {
-  &__width-container {
+  .module-modal-host__width-container {
     max-width: 420px;
   }
 
-  &__headerTitle,
-  &__body,
+  .module-Modal__headerTitle,
+  .module-Modal__body,
   .module-Modal__button-footer {
     padding-inline: 24px;
   }
 
-  &__headerTitle {
+  .module-Modal__headerTitle {
     padding-block-start: 24px;
   }
 
-  &__title {
+  .module-Modal__title {
     @include mixins.font-title-medium;
   }
 
-  &__body {
+  .module-Modal__body {
     @include mixins.font-body-2;
     padding-block-end: 16px;
   }
@@ -437,11 +432,8 @@
     background: light-dark(variables.$color-gray-04, variables.$color-gray-80);
   }
 
-  &:focus {
-    outline: none;
-    @include mixins.keyboard-mode {
-      @include mixins.axo-focus-ring;
-    }
+  &:focus-visible {
+    @include mixins.axo-focus-ring;
   }
 
   display: flex;
@@ -505,9 +497,4 @@
   background: variables.$color-paypal-yellow;
   border-radius: 6px;
   justify-content: center;
-}
-
-.PreferencesDonations__paypal-icon {
-  display: flex;
-  background-image: url('../images/paypal.svg');
 }

@@ -11,7 +11,7 @@ import type {
 } from '../types/Stories.std.ts';
 import { Avatar, AvatarSize } from './Avatar.dom.tsx';
 import { ContactName } from './conversation/ContactName.dom.tsx';
-import { ContextMenu } from './ContextMenu.dom.tsx';
+import { ContextMenu, type ContextMenuOptionType } from './ContextMenu.dom.tsx';
 import { I18n } from './I18n.dom.tsx';
 import { Modal } from './Modal.dom.tsx';
 import { SendStatus } from '../messages/MessageSendState.std.ts';
@@ -119,10 +119,7 @@ export function StoryDetailsModal({
           );
 
           return (
-            <div
-              key={sendStatusLabel}
-              className="StoryDetailsModal__contact-group"
-            >
+            <div key={sendStatusLabel}>
               <div className="StoryDetailsModal__contact-group__header">
                 {sendStatusLabel}
               </div>
@@ -165,7 +162,7 @@ export function StoryDetailsModal({
   } else {
     content = (
       <div className="StoryDetailsModal__contact-container">
-        <div className="StoryDetailsModal__contact-group">
+        <div>
           <div className="StoryDetailsModal__contact-group__header">
             {i18n('icu:sent')}
           </div>
@@ -183,9 +180,7 @@ export function StoryDetailsModal({
               title={sender.title}
             />
             <div className="StoryDetailsModal__contact__text">
-              <div className="StoryDetailsModal__contact__name">
-                <ContactName title={sender.title} />
-              </div>
+              <ContactName title={sender.title} />
             </div>
             <Time
               className="StoryDetailsModal__status-timestamp"
@@ -200,12 +195,13 @@ export function StoryDetailsModal({
   }
 
   const timeRemaining = expirationTimestamp
-    ? DurationInSeconds.fromMillis(expirationTimestamp - Date.now())
+    ? // oxlint-disable-next-line react/purity
+      DurationInSeconds.fromMillis(expirationTimestamp - Date.now())
     : undefined;
 
-  const menuOptions = [
+  const menuOptions: Array<ContextMenuOptionType<unknown>> = [
     {
-      icon: 'StoryDetailsModal__copy-icon',
+      iconClassName: 'StoryDetailsModal__copy-icon',
       label: i18n('icu:StoryDetailsModal__copy-timestamp'),
       onClick: () => {
         void window.navigator.clipboard.writeText(String(timestamp));
@@ -215,7 +211,7 @@ export function StoryDetailsModal({
 
   if (isInternalUser && attachment) {
     menuOptions.push({
-      icon: 'StoryDetailsModal__download-icon',
+      iconClassName: 'StoryDetailsModal__download-icon',
       label: i18n('icu:StoryDetailsModal__download-attachment'),
       onClick: () => {
         saveAttachment(attachment);
@@ -228,14 +224,14 @@ export function StoryDetailsModal({
       modalName="StoryDetailsModal"
       hasXButton
       i18n={i18n}
-      moduleClassName="StoryDetailsModal"
+      className="StoryDetailsModal"
       onClose={onClose}
       theme={Theme.Dark}
       title={
         <ContextMenu
           i18n={i18n}
           menuOptions={menuOptions}
-          moduleClassName="StoryDetailsModal__debugger"
+          className="StoryDetailsModal__debugger"
           popperOptions={{
             placement: 'bottom',
             strategy: 'absolute',

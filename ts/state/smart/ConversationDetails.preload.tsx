@@ -52,7 +52,6 @@ import { drop } from '../../util/drop.std.ts';
 import { DataReader } from '../../sql/Client.preload.ts';
 import { isFeaturedEnabledSelector } from '../../util/isFeatureEnabled.dom.ts';
 import { getCanAddLabel } from '../../types/GroupMemberLabels.std.ts';
-import { useToastActions } from '../ducks/toast.preload.ts';
 import { useNavActions } from '../ducks/nav.std.ts';
 import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 
@@ -137,7 +136,7 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
     reportSpam,
     saveAvatarToDisk,
     setDisappearingMessages,
-    setMuteDuration,
+    setMuteExpiration,
     showConversation,
     startAvatarDownload,
     terminateGroup,
@@ -157,7 +156,6 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
     toggleEditNicknameAndNoteModal,
     toggleSafetyNumberModal,
   } = useGlobalModalActions();
-  const { showToast } = useToastActions();
 
   const conversation = conversationSelector(conversationId);
   assertDev(
@@ -214,7 +212,7 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
   const canAddLabel = getCanAddLabel(conversation, ourMembership);
 
   const handleDeleteNicknameAndNote = useCallback(() => {
-    updateNicknameAndNote(conversationId, { nickname: null, note: null });
+    void updateNicknameAndNote(conversationId, { nickname: null, note: null });
   }, [conversationId, updateNicknameAndNote]);
 
   const handleOpenEditNicknameAndNoteModal = useCallback(() => {
@@ -230,11 +228,11 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
   }, [onMoveToInbox, conversationId]);
 
   const onConversationDeleteMessages = useCallback(() => {
-    destroyMessages(conversationId);
+    void destroyMessages(conversationId);
   }, [destroyMessages, conversationId]);
 
   const onNavigateToDonate = useCallback(() => {
-    changeLocation({
+    void changeLocation({
       tab: NavTab.Settings,
       details: {
         page: SettingsPage.DonationsDonateFlow,
@@ -312,10 +310,9 @@ export const SmartConversationDetails = memo(function SmartConversationDetails({
       searchInConversation={searchInConversation}
       selectedNavTab={selectedNavTab}
       setDisappearingMessages={setDisappearingMessages}
-      setMuteDuration={setMuteDuration}
+      setMuteExpiration={setMuteExpiration}
       showContactModal={showContactModal}
       showConversation={showConversation}
-      showToast={showToast}
       startAvatarDownload={() => startAvatarDownload(conversationId)}
       terminateGroup={terminateGroup}
       theme={theme}

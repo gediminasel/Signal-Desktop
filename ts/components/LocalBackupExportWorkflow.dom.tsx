@@ -17,7 +17,6 @@ import { ProgressBar } from './ProgressBar.dom.tsx';
 import { missingCaseError } from '../util/missingCaseError.std.ts';
 import { tw } from '../axo/tw.dom.tsx';
 import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
-import type { AxoSymbolIconName } from '../axo/_internal/AxoSymbolDefs.generated.std.ts';
 
 export type PropsType = {
   cancelWorkflow: () => void;
@@ -87,20 +86,21 @@ export function LocalBackupExportWorkflow({
     return (
       <AxoDialog.Root open onOpenChange={cancelWorkflow}>
         <AxoDialog.Content size="md" escape="cancel-is-destructive">
-          <AxoDialog.Header>
+          <AxoDialog.Body>
             <AxoDialog.Title>
-              <div className={tw('pt-[10px]')}>
-                {i18n('icu:LocalBackupExport--ProgressDialog--Header')}
-              </div>
+              {i18n('icu:LocalBackupExport--ProgressDialog--Header')}
             </AxoDialog.Title>
-          </AxoDialog.Header>
-          <AxoDialog.Body padding="normal">
-            <div className={tw('mx-auto my-[29px] w-[331px]')}>
-              {progressElements}
-              <div className={tw('text-center type-body-small text-secondary')}>
-                {i18n('icu:PlaintextExport--ProgressDialog--TimeWarning')}
+
+            <AxoDialog.Description>
+              <div className={tw('mx-3.5 my-[29px]')}>
+                {progressElements}
+                <div
+                  className={tw('text-center type-body-small text-secondary')}
+                >
+                  {i18n('icu:PlaintextExport--ProgressDialog--TimeWarning')}
+                </div>
               </div>
-            </div>
+            </AxoDialog.Description>
           </AxoDialog.Body>
           <AxoDialog.Footer>
             <div
@@ -146,8 +146,8 @@ export function LocalBackupExportWorkflow({
               <img
                 src="images/desktop-and-phone.svg"
                 className={tw('my-4')}
-                height="61"
-                width="90"
+                height={61}
+                width={90}
                 alt=""
               />
               <AxoAlertDialog.Title>
@@ -163,7 +163,7 @@ export function LocalBackupExportWorkflow({
                 )}
                 <ol className={tw('flex flex-col gap-5')}>
                   <ListItemWithIcon
-                    iconName="sort-vertical"
+                    iconName="arrow-up-down"
                     content={i18n(
                       'icu:LocalBackupExport--CompleteDialog--RestoreInstructionsTransfer'
                     )}
@@ -258,7 +258,7 @@ function ListItemWithIcon({
   iconName,
   content,
 }: {
-  iconName: AxoSymbolIconName;
+  iconName: AxoSymbol.Name;
   content: ReactNode;
 }): ReactNode {
   return (

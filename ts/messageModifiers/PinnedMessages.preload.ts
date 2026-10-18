@@ -34,6 +34,7 @@ export type PinnedMessageAddProps = Readonly<{
   pinDuration: DurationSecs | null;
   pinnedByAci: AciString;
   sentAtTimestamp: SentTimestampMs;
+  receivedAtCounter: number;
   receivedAtTimestamp: ReceivedTimestampMs;
   expireTimer: DurationInSeconds | null;
   expirationStartTimestamp: number | null;
@@ -131,6 +132,7 @@ export async function onPinnedMessageAdd(
       },
       senderAci: props.pinnedByAci,
       sentAtTimestamp: props.sentAtTimestamp,
+      receivedAtCounter: props.receivedAtCounter,
       receivedAtTimestamp: props.receivedAtTimestamp,
       expireTimer: props.expireTimer,
       expirationStartTimestamp: props.expirationStartTimestamp,
@@ -220,6 +222,10 @@ function validatePinnedMessageTarget(
   sourceAci: AciString
 ): { error: string } | null {
   const message = target.targetMessage.attributes;
+
+  if (target.targetConversation.isBlocked()) {
+    return { error: 'Target conversation is blocked' };
+  }
 
   if (!isValidSenderAciForConversation(target.targetConversation, sourceAci)) {
     return { error: 'Sender cannot send to target conversation' };

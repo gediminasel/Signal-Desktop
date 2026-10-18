@@ -4,6 +4,7 @@
 import { memo } from 'react';
 import { useSelector } from 'react-redux';
 
+import OS from '../../util/os/osMain.node.ts';
 import { getDefaultAvatars } from '../../types/Avatar.std.ts';
 import { useConversationsActions } from '../ducks/conversations.preload.ts';
 import { useStandaloneInstallerActions } from '../ducks/standaloneInstaller.preload.ts';
@@ -17,6 +18,9 @@ import {
 import { StandaloneRegistration } from '../../components/standaloneRegistration/StandaloneRegistration.dom.tsx';
 import { trigger } from '../../shims/events.dom.ts';
 import { getCountryDataForLocale } from '../../util/getCountryData.dom.ts';
+import { RegistrationStage } from '../../types/StandaloneRegistration.std.ts';
+import { getUpdatesState } from '../selectors/updates.std.ts';
+import { useUpdatesActions } from '../ducks/updates.preload.ts';
 
 export const SmartStandaloneRegistration = memo(
   function SmartStandaloneRegistration() {
@@ -28,6 +32,7 @@ export const SmartStandaloneRegistration = memo(
       finishProfileEntryStage,
       goToAccountLockedStage,
       goToCreatePINStage,
+      goToUpdateRequiredStage,
       moveToCaptchaStage,
       moveToVerificationStage,
       openBrowserForCaptcha,
@@ -36,13 +41,25 @@ export const SmartStandaloneRegistration = memo(
       startRegistration,
       submitVerificationCode,
       verifyPIN,
+      // AvatarEditor support
+      deleteAvatarFromDisk: cachedDeleteAvatarFromDisk,
+      replaceAvatar: cachedReplaceAvatar,
+      saveAvatarToDisk: cachedSaveAvatarToDisk,
     } = useStandaloneInstallerActions();
+    const updates = useSelector(getUpdatesState);
+    const { forceCheck, startUpdate } = useUpdatesActions();
+
+    const currentVersion = window.getVersion();
+    const kickOffForcedUpgrade = () => {
+      void forceCheck();
+      goToUpdateRequiredStage();
+    };
 
     const i18n = useSelector(getIntl);
     const countries = getCountryDataForLocale(i18n.getLocale());
     const conversationId = useSelector(getUserConversationId);
     const me = useSelector(getMe);
-    const userAvatarData = me?.avatars ?? getDefaultAvatars();
+    let userAvatarData = me?.avatars ?? getDefaultAvatars();
 
     const workflow = useSelector(getWorkflow);
     const fatalError = useSelector(getFatalError);
@@ -50,6 +67,16 @@ export const SmartStandaloneRegistration = memo(
 
     if (!workflow) {
       return undefined;
+    }
+
+    let useCachedAvatarFunctions = false;
+    if (
+      !conversationId &&
+      workflow.stage === RegistrationStage.PROFILE_ENTRY &&
+      !workflow.accountState.created
+    ) {
+      useCachedAvatarFunctions = true;
+      userAvatarData = workflow.accountState.avatars || getDefaultAvatars();
     }
 
     return (
@@ -77,10 +104,25 @@ export const SmartStandaloneRegistration = memo(
         submitVerificationCode={submitVerificationCode}
         verifyPIN={verifyPIN}
         workflow={workflow}
+        // Updates
+        currentVersion={currentVersion}
+        forceCheck={forceCheck}
+        kickOffForcedUpgrade={kickOffForcedUpgrade}
+        OS={OS.getName()}
+        startUpdate={startUpdate}
+        updates={updates}
         // AvatarEditor support
-        deleteAvatarFromDisk={deleteAvatarFromDisk}
-        replaceAvatar={replaceAvatar}
-        saveAvatarToDisk={saveAvatarToDisk}
+        deleteAvatarFromDisk={
+          useCachedAvatarFunctions
+            ? cachedDeleteAvatarFromDisk
+            : deleteAvatarFromDisk
+        }
+        replaceAvatar={
+          useCachedAvatarFunctions ? cachedReplaceAvatar : replaceAvatar
+        }
+        saveAvatarToDisk={
+          useCachedAvatarFunctions ? cachedSaveAvatarToDisk : saveAvatarToDisk
+        }
         userAvatarData={userAvatarData}
       />
     );

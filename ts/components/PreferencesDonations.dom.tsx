@@ -416,6 +416,7 @@ function PreferencesReceiptList({
       showToast({
         toastType: ToastType.ReceiptSaveFailed,
       });
+      // oxlint-disable-next-line react/todo
     } finally {
       setIsDownloading(false);
     }
@@ -434,7 +435,7 @@ function PreferencesReceiptList({
   });
 
   return (
-    <div className="PreferencesDonations PreferencesDonations--receiptList">
+    <div className="PreferencesDonations">
       {hasReceipts ? (
         <>
           <div className="PreferencesDonations--receiptList__info">
@@ -504,7 +505,7 @@ function PreferencesReceiptList({
         <Modal
           i18n={i18n}
           modalName="ReceiptDetailsModal"
-          moduleClassName="PreferencesDonations__ReceiptModal"
+          className="PreferencesDonations__ReceiptModal"
           hasXButton
           padded={false}
           onClose={() => setSelectedReceipt(null)}
@@ -608,6 +609,7 @@ export function PreferencesDonations({
 
   useEffect(() => {
     if (lastError) {
+      // oxlint-disable-next-line react/set-state-in-effect
       setIsSubmitted(false);
     }
 

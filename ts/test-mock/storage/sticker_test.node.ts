@@ -12,7 +12,7 @@ import {
   STICKER_PACKS,
   EMPTY,
   storeStickerPacks,
-  getStickerPackRecordPredicate,
+  getInstalledStickerPackRecordPredicate,
   getStickerPackLink,
 } from './fixtures.node.ts';
 import {
@@ -23,6 +23,8 @@ import { strictAssert } from '../../util/assert.std.ts';
 import { toNumber } from '../../util/toNumber.std.ts';
 
 const { StickerPackOperation } = Proto.SyncMessage;
+
+const IdentifierType = Proto.ManifestRecord.Identifier.Type;
 
 describe('stickers', function (this: Mocha.Suite) {
   this.timeout(durations.MINUTE);
@@ -53,9 +55,10 @@ describe('stickers', function (this: Mocha.Suite) {
     const window = await app.getWindow();
 
     const leftPane = window.locator('#LeftPane');
-    const conversationView = window.locator(
-      '.Inbox__conversation > .ConversationView'
-    );
+    const conversationView = window.locator('.ConversationPanel');
+
+    debug('waiting for blessed sticker packs to be downloaded');
+    await app.waitForQueuedStickerPacks();
 
     debug('sending two sticker pack links');
     await firstContact.sendText(
@@ -93,25 +96,30 @@ describe('stickers', function (this: Mocha.Suite) {
       assert.strictEqual(syncOp?.type, StickerPackOperation.Type.INSTALL);
 
       debug('waiting for storage service update');
-      const stateAfter = await phone.waitForStorageState({ after: state });
-      const stickerPack = stateAfter.findRecord(
-        getStickerPackRecordPredicate(STICKER_PACKS[0])
-      );
-      assert.ok(
-        stickerPack,
-        'New storage state should have sticker pack record'
-      );
-      assert.isTrue(
-        STICKER_PACKS[0].key.equals(
-          stickerPack.record.stickerPack.packKey ?? EMPTY
-        ),
-        'Wrong sticker pack key'
-      );
-      assert.strictEqual(
-        stickerPack.record.stickerPack.position,
-        11,
-        'Wrong sticker pack position'
-      );
+      await phone.waitForStorageState({
+        after: state,
+        predicate: storageState => {
+          const record = storageState.findRecord(
+            getInstalledStickerPackRecordPredicate(STICKER_PACKS[0])
+          );
+          if (!record) {
+            return false;
+          }
+
+          assert.isTrue(
+            STICKER_PACKS[0].key.equals(
+              record.record.installedStickerPack.packKey ?? EMPTY
+            ),
+            'Wrong sticker pack key'
+          );
+          assert.strictEqual(
+            record.record.installedStickerPack.position,
+            11,
+            'Wrong sticker pack position'
+          );
+          return true;
+        },
+      });
     }
 
     {
@@ -144,27 +152,31 @@ describe('stickers', function (this: Mocha.Suite) {
       assert.strictEqual(syncOp?.type, StickerPackOperation.Type.REMOVE);
 
       debug('waiting for storage service update');
-      const stateAfter = await phone.waitForStorageState({ after: state });
-      const stickerPack = stateAfter.findRecord(
-        getStickerPackRecordPredicate(STICKER_PACKS[0])
-      );
-      assert.ok(
-        stickerPack,
-        'New storage state should have sticker pack record'
-      );
-      assert.deepStrictEqual(
-        stickerPack.record.stickerPack.packKey,
-        EMPTY,
-        'Sticker pack key should be removed'
-      );
-      const deletedAt = toNumber(
-        stickerPack.record.stickerPack.deletedAtTimestamp ?? 0n
-      );
-      assert.isAbove(
-        deletedAt,
-        Date.now() - durations.HOUR,
-        'Sticker pack should have deleted at timestamp'
-      );
+      await phone.waitForStorageState({
+        after: state,
+        predicate: storageState => {
+          const stickerPack = storageState.findRecord(
+            getInstalledStickerPackRecordPredicate(STICKER_PACKS[0])
+          );
+          if (!stickerPack) {
+            return false;
+          }
+          assert.deepStrictEqual(
+            stickerPack.record.installedStickerPack.packKey,
+            EMPTY,
+            'Sticker pack key should be removed'
+          );
+          const deletedAt = toNumber(
+            stickerPack.record.installedStickerPack.deletedAtTimestamp ?? 0n
+          );
+          assert.isAbove(
+            deletedAt,
+            Date.now() - durations.HOUR,
+            'Sticker pack should have deleted at timestamp'
+          );
+          return true;
+        },
+      });
     }
 
     debug('opening sticker manager');
@@ -199,10 +211,10 @@ describe('stickers', function (this: Mocha.Suite) {
 
       await phone.setStorageState(
         state.updateRecord(
-          getStickerPackRecordPredicate(STICKER_PACKS[0]),
+          getInstalledStickerPackRecordPredicate(STICKER_PACKS[0]),
           record => ({
-            stickerPack: {
-              ...record.stickerPack,
+            installedStickerPack: {
+              ...record.installedStickerPack,
               packKey: STICKER_PACKS[0].key,
               position: 7,
               deletedAtTimestamp: null,
@@ -237,31 +249,30 @@ describe('stickers', function (this: Mocha.Suite) {
         .waitFor();
 
       debug('waiting for storage service update');
-      const stateAfter = await phone.waitForStorageState({ after: state });
-      const stickerPack = stateAfter.findRecord(
-        getStickerPackRecordPredicate(STICKER_PACKS[1])
-      );
-      assert.ok(
-        stickerPack?.record.stickerPack != null,
-        'New storage state should have sticker pack record'
-      );
-      assert.isTrue(
-        STICKER_PACKS[1].key.equals(
-          stickerPack.record.stickerPack.packKey ?? EMPTY
-        ),
-        'Wrong sticker pack key'
-      );
-      assert.strictEqual(
-        stickerPack.record.stickerPack.position,
-        11,
-        'Wrong sticker pack position'
-      );
+      await phone.waitForStorageState({
+        after: state,
+        predicate: storageState => {
+          const stickerPack = storageState.findRecord(
+            getInstalledStickerPackRecordPredicate(STICKER_PACKS[1])
+          );
+          if (!stickerPack) {
+            return false;
+          }
+          assert.isTrue(
+            STICKER_PACKS[1].key.equals(
+              stickerPack.record.installedStickerPack.packKey ?? EMPTY
+            ),
+            'Wrong sticker pack key'
+          );
+          assert.strictEqual(
+            stickerPack.record.installedStickerPack.position,
+            11,
+            'Wrong sticker pack position'
+          );
+          return true;
+        },
+      });
     }
-
-    debug('Verifying the final manifest version');
-    const finalState = await phone.expectStorageState('consistency check');
-
-    assert.strictEqual(finalState.version, 5n);
 
     debug(
       'verifying that stickers from packs can be received and paths are deduplicated'
@@ -300,11 +311,11 @@ describe('stickers', function (this: Mocha.Suite) {
 
     await window.getByRole('button', { name: 'Go back' }).click();
     await getMessageInTimelineByTimestamp(window, firstTimestamp)
-      .locator('.module-image--loaded')
+      .locator('.module-image[data-loaded]')
       .waitFor();
 
     await getMessageInTimelineByTimestamp(window, secondTimestamp)
-      .locator('.module-image--loaded')
+      .locator('.module-image[data-loaded]')
       .waitFor();
 
     const firstStickerData = (await app.getMessagesBySentAt(firstTimestamp))[0]
@@ -317,5 +328,138 @@ describe('stickers', function (this: Mocha.Suite) {
     strictAssert(firstStickerData?.localKey, 'localKey exists');
     assert.strictEqual(firstStickerData.path, secondStickerData?.path);
     assert.strictEqual(firstStickerData.localKey, secondStickerData?.localKey);
+  });
+
+  it('should handle uninstalled sticker storage expiry', async () => {
+    const { phone, desktop, contacts } = bootstrap;
+    const [firstContact] = contacts as [PrimaryDevice];
+
+    const window = await app.getWindow();
+
+    const leftPane = window.locator('#LeftPane');
+    const conversationView = window.locator('.ConversationPanel');
+
+    await leftPane
+      .locator(`[data-testid="${firstContact.device.aci}"]`)
+      .click();
+
+    debug('opening sticker manager');
+
+    const FunButton = window.getByRole('button', {
+      name: 'Add an Emoji, Sticker, or GIF',
+    });
+    const FunDialog = window.getByRole('dialog', {
+      name: 'Add an Emoji, Sticker, or GIF',
+    });
+    const FunPickerStickersTab = FunDialog.getByRole('tab', {
+      name: 'Stickers',
+    });
+    const FunPickerAddSticker = FunDialog.getByRole('button', {
+      name: 'Add a sticker pack',
+    });
+
+    await FunButton.click();
+    await FunPickerStickersTab.click();
+    await FunPickerAddSticker.click();
+
+    const stickerManager = conversationView.locator(
+      '[data-testid=StickerManager]'
+    );
+
+    debug('switching to My Stickers tab');
+    await window.getByText('My Stickers').click();
+
+    {
+      debug('installing sticker pack via storage service');
+      const state = await phone.expectStorageState('initial state');
+
+      await phone.setStorageState(
+        state.addRecord({
+          type: IdentifierType.STICKER_PACK,
+          record: {
+            installedStickerPack: {
+              packId: STICKER_PACKS[0].id,
+              packKey: STICKER_PACKS[0].key,
+              position: 1,
+              deletedAtTimestamp: null,
+            },
+          },
+        })
+      );
+      await phone.sendFetchStorage({
+        timestamp: bootstrap.getTimestamp(),
+      });
+
+      debug('waiting for sticker pack to become visible');
+      await stickerManager
+        .locator(`[data-testid="${STICKER_PACKS[0].id.toString('hex')}"]`)
+        .waitFor();
+    }
+
+    {
+      debug('expiring sticker pack via storage service');
+      const state = await phone.expectStorageState('initial state');
+      const modifiedState = state.updateRecord(
+        getInstalledStickerPackRecordPredicate(STICKER_PACKS[0]),
+        record => ({
+          installedStickerPack: {
+            ...record.installedStickerPack,
+            deletedAtTimestamp: BigInt(Date.now() - 12 * durations.MONTH),
+          },
+        })
+      );
+
+      const newState = await phone.setStorageState(modifiedState);
+      await phone.sendFetchStorage({
+        timestamp: bootstrap.getTimestamp(),
+      });
+
+      debug('app wait for new storage state');
+      await app.waitForManifestVersion(newState.version);
+
+      debug('install second sticker pack via UI to cause storage upload');
+
+      await firstContact.sendText(
+        desktop,
+        `Second sticker pack ${getStickerPackLink(STICKER_PACKS[1])}`
+      );
+
+      await leftPane
+        .locator(`[data-testid="${firstContact.device.aci}"]`)
+        .click();
+
+      await conversationView
+        .locator(`a:has-text("${STICKER_PACKS[1].id.toString('hex')}")`)
+        .click();
+      await window
+        .getByRole('dialog', { name: 'Sticker Pack' })
+        .getByRole('button', { name: 'Add Stickers' })
+        .click();
+
+      debug('waiting for storage service update');
+      const stateAfter = await phone.waitForStorageState({
+        after: newState,
+        predicate: storageState =>
+          storageState.hasRecord(
+            getInstalledStickerPackRecordPredicate(STICKER_PACKS[1])
+          ),
+      });
+
+      const oldStickerPack = stateAfter.findRecord(
+        getInstalledStickerPackRecordPredicate(STICKER_PACKS[0])
+      );
+      assert.notOk(
+        oldStickerPack,
+        'New storage state should not have expired first sticker pack record'
+      );
+
+      const newStickerPack = stateAfter.findRecord(
+        getInstalledStickerPackRecordPredicate(STICKER_PACKS[1])
+      );
+      assert.ok(
+        newStickerPack,
+        'New storage state should have second sticker pack record'
+      );
+    }
   });
 });

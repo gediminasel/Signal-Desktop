@@ -11,6 +11,9 @@
   "icu:AxoDialog.Close": {
     "messageformat": "关闭"
   },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "显示密码"
+  },
   "icu:AxoTextField.Clear": {
     "messageformat": "清除"
   },
@@ -61,6 +64,21 @@
   },
   "icu:Preferences__DonateTitle": {
     "messageformat": "捐款给 Signal"
+  },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "<bold>已链接设备</bold>可让您从其他任意设备上安全访问您的 Signal 账户和消息。"
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "您可以链接台式电脑、平板电脑或其他手机。"
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "您的主设备可以管理已链接的设备。您可以至多链接 5 台设备。"
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
+    "messageformat": "账户设置和备份只能在您的主设备上进行管理。"
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "账户设置和 Signal 安全备份只能在您的主设备上进行管理。"
   },
   "icu:sentMediaQualityStandard": {
     "messageformat": "标准"
@@ -317,9 +335,6 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "全部聊天"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
-  },
   "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
     "messageformat": "{count, plural, other {{count,number} 条未读消息}}"
   },
@@ -364,9 +379,6 @@
   },
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "{count,number} 条未读"
-  },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "已标为未读"
   },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "聊天"
@@ -635,20 +647,23 @@
   "icu:SafetyNumberNotReady__learn-more": {
     "messageformat": "了解更多"
   },
-  "icu:KeyTransparencyErrorDialog__Title": {
-    "messageformat": "您的设备目前无法使用自动密钥验证功能。要提交调试日志吗？"
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "您的设备目前无法使用自动密钥验证功能。要提交报告以帮助我们改进此功能吗？"
   },
-  "icu:KeyTransparencyErrorDialog__Description": {
-    "messageformat": "调试日志能帮助我们诊断和解决问题，并且不包含任何可识别身份的信息。"
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "附上您的调试日志有助于我们诊断和修复问题，且其中不包含任何个人身份信息。您可以选择是否分享。"
   },
-  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label": {
-    "messageformat": "分享调试日志"
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "附上调试日志"
   },
   "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
     "messageformat": "查看"
   },
   "icu:KeyTransparencyErrorDialog__Submit": {
     "messageformat": "提交"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "不，谢谢。"
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal 现在可以自动验证加密"
@@ -746,11 +761,11 @@
   "icu:maximumAttachments": {
     "messageformat": "你不能在这条消息中添加更多附件了。"
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "对不起，所选文件超过最大限制。 {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "此文件由于过大而无法发送。您至多可以发送大小为 {limit,number}{units} 的文件。"
   },
-  "icu:videoFileSizeWarning": {
-    "messageformat": "抱歉，所选视频文件超过了消息的最大限制。{limit,number}{units}"
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "此视频文件由于过大而无法发送。您至多可以发送大小为 {limit,number}{units} 的视频文件。"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "无法加载选中的附件。"
@@ -772,6 +787,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "检查网络连接状态"
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "您设备的日期不准确。请调整您的时钟，然后重试。您设备的日期和时间是："
   },
   "icu:submitDebugLog": {
     "messageformat": "调试日志"
@@ -994,6 +1012,9 @@
   },
   "icu:mute": {
     "messageformat": "静音"
+  },
+  "icu:muted": {
+    "messageformat": "已静音"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Signal 无法更新。请<retryUpdateButton>重试更新</retryUpdateButton>或访问 {url} 以进行手动安装，然后<contactSupportLink>联系支持团队</contactSupportLink>反映此问题"
@@ -1263,7 +1284,7 @@
     "messageformat": "此聊天中的所有消息将会从您的所有设备上删除。"
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
-    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
+    "messageformat": "此聊天中的所有消息将会从您的所有设备上删除。您仍然是这个群组的成员。"
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "离开群组"
@@ -1457,6 +1478,9 @@
   "icu:ConversationMerge--learn-more": {
     "messageformat": "了解更多"
   },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Message history merged"
+  },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "给{obsoleteConversationTitle}发消息后，您得知此号码属于{conversationTitle}。对方的手机号码是私密号码。"
   },
@@ -1613,9 +1637,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "表情符号肤色"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "聊天文件夹"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "添加聊天文件夹"
   },
@@ -1627,12 +1648,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, other {{chatFoldersCount,number} 个文件夹}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "设置"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "管理"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "编辑文件夹"
@@ -2386,9 +2401,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "验证安全码"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "安全码已改变"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "安全码更变"
@@ -3875,20 +3887,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "最小化预览"
   },
-  "icu:calling__change-view": {
-    "messageformat": "更改视图"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "网格视图"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "侧边栏视图"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "说话人视图"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "视图已更新"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "更改布局"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "网格"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "侧边栏"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "发言者"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "共享您的屏幕"
@@ -3953,23 +3965,47 @@
   "icu:notMuted": {
     "messageformat": "未静音"
   },
-  "icu:muteHour": {
-    "messageformat": "静音 1 小时"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "静音 8 小时"
-  },
-  "icu:muteDay": {
-    "messageformat": "静音 1 天"
-  },
-  "icu:muteWeek": {
-    "messageformat": "静音 1 星期"
-  },
-  "icu:muteAlways": {
-    "messageformat": "总是静音"
-  },
   "icu:unmute": {
     "messageformat": "取消静音"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "将此聊天静音……"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 小时"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 小时"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 天"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 周"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "直到…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "总是"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "选择日期"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "选择时间"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "将此聊天静音至…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "日期"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "时间"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "所有时间为 {timeZone}"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "已总是静音"
@@ -4877,9 +4913,6 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "聊天设置"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "要对此聊天取消静音吗？"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "群组链接"
   },
@@ -5075,6 +5108,9 @@
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "查看全部"
   },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "搜索"
+  },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, other {{count,number} 个共同群组}}"
   },
@@ -5111,17 +5147,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "备注"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "静音时"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "选择在此聊天处于静音状态时要显示的通知。"
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "通话"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "当此聊天处于静音状态且有人发起通话时响铃或通知您。"
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "提及我"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "当静音聊天提及您时接收通知"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "当此聊天处于静音状态且您被@提及时通知您。"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "总是通知"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "回复"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "静音时不通知"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "当此聊天处于静音状态且有人回复您的消息时通知您。"
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "无"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "通话"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "提及我"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "回复"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "通话、提及"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "通话、回复"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "提及、回复"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "通话、提及、回复"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "选择静音聊天中要显示的通知。"
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "当静音聊天中有人发起通话时响铃或通知您。"
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "当您在静音聊天中被提及时通知您。"
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "当有人在静音聊天中回复您的消息时通知您。"
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "未读提醒"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "当此聊天处于静音状态且有未读消息时偶尔通知您。"
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "当静音聊天中有未读消息时偶尔通知您。"
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, other {您有来自 {person1} 的 {messageCount,number} 条未读消息。}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, other {您有来自 {person1} 和 {person2} 的 {messageCount,number} 条未读消息。}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, other {您有来自 {person1}、{person2} 和其他用户的 {messageCount,number} 条未读消息。}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, other {您有 {messageCount,number} 条未读消息，包括 {mentionSummary}。}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, other {您有 {messageCount,number} 条未读消息，包括 {replySummary}。}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, other {您有 {messageCount,number} 条未读消息。}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, other {{person1} 提及了您 {mentionCount,number} 次}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, other {{person1}和{person2}提及了您 {mentionCount,number} 次}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, other {{person1} 等人提及了您 {mentionCount,number} 次}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, other {来自 {person1} 的 {replyCount,number} 条回复}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, other {来自{person1}和{person2}的 {replyCount,number} 条回复}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, other {来自{person1}等人的 {replyCount,number} 条回复}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "群组链接已复制。"
@@ -5143,6 +5272,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "将 Signal 群组链接复制到剪贴板"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "搜索成员"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "搜索"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "搜索管理员"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "搜索联系人"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "筛选"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "全部成员"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "管理员"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "联系人"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "无结果"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "没有找到“{searchQuery}”的相关结果"
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "管理员"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "搜索结果"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "添加成员"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "通过群组链接邀请"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "请求 ({count,number})"
@@ -5429,6 +5600,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "验证之后，可继续发送消息。任何暂停消息将自动发送。"
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "继续"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "是否继续且不验证？"
@@ -5896,6 +6070,15 @@
   "icu:Preferences__message-audio-description": {
     "messageformat": "在聊天中发送和收到消息时听到通知声。"
   },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "回应通知"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "当有人回应您的消息时通知您"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "账户"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "通用"
   },
@@ -5965,6 +6148,42 @@
   "icu:Preferences--system": {
     "messageformat": "系统"
   },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "您的 Signal Login 用于找回并恢复您的账户。请将这些密钥安全存储在您信赖的密码管理器中。<learnMoreLink>了解更多</learnMoreLink>。"
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "了解更多"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "账户与恢复"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "2 个密钥"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "您的 Signal Login"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "请将此信息储存在安全的地方。您的登录信息是恢复账户和数据所必需的信息。切勿将其分享给任何人。"
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "账户 ID"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "恢复密钥"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "保存"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "这是一台已链接设备"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "如要管理您的账户设置，请在您的主设备上打开 Signal。"
+  },
   "icu:Preferences--zoom": {
     "messageformat": "缩放级别"
   },
@@ -5995,8 +6214,116 @@
   "icu:Preferences--advanced": {
     "messageformat": "高级"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "通知内容"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "更改 PIN 码"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "更改"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "创建密码"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "创建"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "Signal PIN 码"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "密码可以为储存在 Signal 上的信息提供加密保护，确保只有您可以访问这些信息。您的密码无法找回。当您重新安装 Signal 时，密码可以恢复您的个人资料、设置和联系人。<learnMoreLink>了解详情</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "高级密码设置"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "禁用密码"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "禁用"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "如果禁用密码，重新注册 Signal 时全部数据将丢失，除非使用手动备份并还原。密码禁用时，无法启用注册锁定。"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "启用注册锁定时无法禁用密码"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "您必须禁用注册锁定才能禁用密码。"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "好"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "启用备份时无法禁用密码"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "您必须禁用备份才能禁用密码。"
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "启用密码"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "启用"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "PIN 码提醒"
+  },
+  "icu:Preferences--pin-reminders--description": {
+    "messageformat": "提醒次数将逐渐减少"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "注册锁定"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "使用手机号码重新注册 Signal 时，需 Signal 密码。"
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "文本输入"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "聊天文件夹"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "显示"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "声音"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title": {
+    "messageformat": "应用角标"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "未读标记数量"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "将通知设置重置为默认状态，包括针对聊天的自定义设置。"
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "重置"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "要将所有聊天的全部通知设置重置为默认吗？"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "重置"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "标记数量"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "选择未读标记数量是显示未读消息数还是未读聊天数"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "未读消息"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "未读聊天"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "应用未读标记数量包含静音聊天"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "聊天文件夹的未读标记数量将始终包含静音聊天"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "导出聊天记录"
@@ -6148,9 +6475,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "通知配置"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "设置"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "通知配置"
   },
@@ -6162,9 +6486,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "添加或编辑通知配置"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, other {{profileCount,number} 个配置}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "创建配置"
@@ -6354,6 +6675,9 @@
   },
   "icu:Preferences--blocked-groups": {
     "messageformat": "已屏蔽的群组"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "于 {blockedAt} 屏蔽"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Signal 安全备份"
@@ -6562,9 +6886,6 @@
   "icu:Preferences__pnp__row--body": {
     "messageformat": "选择谁可以在 Signal 上看到您的手机号码，以及谁可以通过您的手机号码与您联系。"
   },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "更改…"
-  },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "谁可以看到我的电话号码"
   },
@@ -6613,14 +6934,11 @@
   "icu:Preferences--read-receipts": {
     "messageformat": "已读回执"
   },
-  "icu:Preferences--read-receipts--description": {
-    "messageformat": "如果禁用此功能，您将无法看到其他用户的已读回执。"
-  },
   "icu:Preferences--typing-indicators": {
     "messageformat": "“正在输入”提示"
   },
-  "icu:Preferences--typing-indicators--description": {
-    "messageformat": "如果禁用此功能，您将无法看到其他用户的输入状态指示。"
+  "icu:Preferences--messaging-help": {
+    "messageformat": "查看和分享消息正被阅读和正在输入。如果禁用此功能，您将无法看到其他用户的已读回执或输入状态指示。"
   },
   "icu:Preferences--updates": {
     "messageformat": "更新"
@@ -6724,11 +7042,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "需要更新"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "正在检查更新"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "正在更新 Signal"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "正在下载 {currentBytes}/{totalBytes} ({percentage,number,percent})…"
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "如要完成消息同步，请立即更新 Signal 桌面版。"
+    "messageformat": "如要继续，请更新 Signal 桌面版。"
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "更新"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "前往 App Store"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "需要更新"
@@ -6762,6 +7092,9 @@
   },
   "icu:StandaloneRegistration--PhoneNumber--waiting": {
     "messageformat": "请在 {duration} 后再试"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "选择国家编码"
   },
   "icu:StandaloneRegistration--PhoneNumber--placeholder": {
     "messageformat": "手机号码"
@@ -6986,7 +7319,7 @@
     "messageformat": "{triesRemaining, plural, other {密码错误。还能尝试 {triesRemaining,number} 次。}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--just-count": {
-    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+    "messageformat": "{triesRemaining, plural, other {还能尝试{triesRemaining,number}次。}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
     "messageformat": "需要协助？"
@@ -7031,7 +7364,7 @@
     "messageformat": "进一步了解密码"
   },
   "icu:StandaloneRegistration--VerifyPIN--open-menu": {
-    "messageformat": "Open menu"
+    "messageformat": "打开菜单"
   },
   "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
     "messageformat": "跳过密码"
@@ -7040,7 +7373,7 @@
     "messageformat": "跳过尝试密码？"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
-    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+    "messageformat": "如果忘记了自己的密码，您可以创建一个新的密码。您可以重新注册和使用账户，但一些已保存的设置将会丢失，比如您的个人资料信息。<learnMore>了解更多</learnMore>。"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
     "messageformat": "跳过并创建新密码"
@@ -7076,7 +7409,7 @@
     "messageformat": "警告"
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
-    "messageformat": "若禁用密码，您在重新注册 Signal 时将会丢失所有数据，除非您从另一台 iOS 设备转移数据。密码禁用时，无法启用注册锁定。"
+    "messageformat": "如果您禁用密码，您在重新注册 Signal 时会丢失所有数据。密码被禁用时，您无法启用注册锁定。"
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
     "messageformat": "禁用密码"
@@ -7284,6 +7617,12 @@
   },
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "将“Signal”设为开启"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "为 Signal 启用麦克风访问权限"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "为 Signal 启用相机访问权限"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "前往设置"
@@ -7825,11 +8164,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "上下文菜单"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "用户名"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "用户名"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "用户名始终搭配一组数字。"
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "用户名数字"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "了解更多"
@@ -7928,14 +8273,83 @@
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "不予考虑"
   },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "验证您的 PIN 码"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "我们会不定期要求你验证你的 PIN 码以保证你没有忘记它。"
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "验证"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "稍后再说"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "请输入您的 Signal PIN 码"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "为了帮助您牢记 PIN，我们会定期要求您输入。此频率会逐渐降低。"
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "请输入 PIN 码"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "PIN 码不正确。重试"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "忘记 PIN 码"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "确认"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "PIN 码正确。我们会在稍后再次提醒您。"
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "更改您的 Signal PIN 码"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "创建您的 Signal 密码"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "你可以在你的已经登录过的设备上更改你的 PIN 码 <learnMoreLink>了解更多</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "密码可以为储存在 Signal 上的信息提供加密保护，确保只有您可以访问这些信息。当您重新安装 Signal 时，密码可以恢复您的个人资料、设置和联系人。打开 Signal 无需使用密码。<learnMoreLink>了解详情</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "请确认您的 Signal PIN 码"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "输入你刚刚创建的 PIN 码。"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "输入新 PIN 码"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "确认 PIN 码"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "取消"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "继续"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "确认"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "新 PIN 码已创建。"
+  },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal desktop 即将不再兼容您电脑的 {OS} 版本。如您希望继续使用 Signal，请在 {expirationDate}前更新电脑操作系统。<learnMoreLink>了解详情</learnMoreLink>"
+    "messageformat": "Signal 桌面版即将不再兼容您电脑的 {OS} 版本。如您希望继续使用 Signal，请在 {expirationDate}前更新电脑操作系统。<learnMoreLink>了解详情</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal desktop 无法在此电脑上运行。如您希望再次使用 Signal desktop，请更新您电脑的 {OS} 版本。<learnMoreLink>了解详情</learnMoreLink>"
+    "messageformat": "Signal 桌面版无法在此电脑上运行。如您希望再次使用 Signal 桌面版，请更新您电脑的 {OS} 版本。<learnMoreLink>了解详情</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal desktop 无法在此电脑上运行。如您希望再次使用 Signal desktop，请更新您电脑的 {OS} 版本。"
+    "messageformat": "Signal 桌面版无法在此电脑上运行。如您希望再次使用 Signal 桌面版，请更新您电脑的 {OS} 版本。"
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "编辑"
@@ -8144,12 +8558,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "拒绝加入"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "关"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "开"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "添加通话名称"
   },
@@ -8197,6 +8605,39 @@
   },
   "icu:SaveMultiDialog__title": {
     "messageformat": "保存附件"
+  },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Add to a group"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Nickname"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Notes"
+  },
+  "icu:email-v2": {
+    "messageformat": "Email"
+  },
+  "icu:home-v2": {
+    "messageformat": "Home"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Mobile"
+  },
+  "icu:work-v2": {
+    "messageformat": "Work"
+  },
+  "icu:phone-v2": {
+    "messageformat": "Phone"
+  },
+  "icu:address-v2": {
+    "messageformat": "Address"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "最新消息"
@@ -8360,11 +8801,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "一次"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "感谢您支持 Signal。您的捐款将助力我们履行使命：保护自由表达，通过开源隐私技术让全球数百万用户享受全球安全通信。如果您是美国居民，请保留此收据作为您的税务记录。Signal 技术基金会是美国国内税收法第 501c3 条定义的美国免税非营利组织。我们的联邦税号为 82-4506840。"
-  },
   "icu:DonationReceipt__footer-text-v2": {
-    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
+    "messageformat": "感谢您支持 Signal。您的捐款将助力我们履行使命：保护自由表达，通过开源隐私技术让全球数百万用户享受全球安全通信。如果您是美国居民，请保留此收据作为您的税务记录。Signal 技术基金会是美国国内税收法第 501c3 条定义的美国免税非营利组织。我们的联邦税号为 82-4506840。Signal 未因本次捐款而提供任何商品或服务。"
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "立即捐款"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "您处于离线状态。请连接到互联网以完成捐款。"
@@ -8673,16 +9114,19 @@
     "messageformat": "我们进行了功能微调、漏洞修复和性能强化。感谢使用 Signal！",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.18--0": {
-    "messageformat": "现在一对一聊天中也可以创建投票。"
+  "icu:WhatsNew__8.30--0": {
+    "messageformat": "视频通话性能得到优化。"
   },
-  "icu:WhatsNew__8.19--0": {
-    "messageformat": "群组管理员现在可以通过群组设置中的“解散群组”新选项来结束群组聊天。解散群组后，群组成员将无法发送消息或发起通话，邀请功能也将被禁用。"
+  "icu:WhatsNew__8.30--1": {
+    "messageformat": "如果您尝试加入视频通话但 Signal 无相机访问权限，我们还添加了一个方便的快捷方式，用于在 Windows 上打开系统设置。"
   },
-  "icu:WhatsNew__8.20--0": {
-    "messageformat": "推出限时通话事件功能：安装此更新后，在任何启用了限时消息的聊天中，未接来电、拨出通话和已接来电将自动消失。"
+  "icu:WhatsNew__8.32--0": {
+    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
   },
-  "icu:WhatsNew__8.20--1": {
-    "messageformat": "现在您可以重排已安装的贴纸包，这样一来您最喜欢的贴纸包就不会排在最后了。"
+  "icu:WhatsNew__8.32--1": {
+    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
+  },
+  "icu:WhatsNew__8.32--2": {
+    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
   }
 }

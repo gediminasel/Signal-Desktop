@@ -11,6 +11,9 @@
   "icu:AxoDialog.Close": {
     "messageformat": "Закрити"
   },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "Показати пароль"
+  },
   "icu:AxoTextField.Clear": {
     "messageformat": "Очистити"
   },
@@ -61,6 +64,21 @@
   },
   "icu:Preferences__DonateTitle": {
     "messageformat": "Підтримати Signal"
+  },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "<bold>Зв’язані пристрої</bold> дають безпечний доступ до акаунту й повідомлень Signal на будь-якому з додаткових пристроїв."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "Ви можете зв'язати комп'ютер, планшет або додатковий телефон."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "Керування зв'язаними пристроями здійснюється з основного. Ви можете зв'язати до 5 пристроїв."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
+    "messageformat": "Змінювати налаштування акаунту й резервного копіювання можна тільки з основного пристрою."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "Змінювати налаштування акаунту й надійного резервного копіювання Signal можна тільки з основного пристрою."
   },
   "icu:sentMediaQualityStandard": {
     "messageformat": "Стандартна"
@@ -317,9 +335,6 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "Усі чати"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
-  },
   "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
     "messageformat": "{count, plural, one {{count,number} непрочитане повідомлення} few {{count,number} непрочитані повідомлення} many {{count,number} непрочитаних повідомлень} other {{count,number} непрочитаного повідомлення}}"
   },
@@ -364,9 +379,6 @@
   },
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "Не прочитано {count,number}"
-  },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "Позначені як непрочитані"
   },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "Чати"
@@ -635,20 +647,23 @@
   "icu:SafetyNumberNotReady__learn-more": {
     "messageformat": "Докладніше"
   },
-  "icu:KeyTransparencyErrorDialog__Title": {
-    "messageformat": "Автоматичне підтвердження ключа наразі недоступне для вашого пристрою. Надіслати журнал налагодження?"
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "Автоматичне підтвердження ключа наразі недоступне для вашого пристрою. Бажаєте надіслати нам звіт, щоб ми могли над цим попрацювати?"
   },
-  "icu:KeyTransparencyErrorDialog__Description": {
-    "messageformat": "Журнали налагодження допомагають нам визначати й усувати проблеми. Вони не містять особистої інформації."
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "Журнал налагодження допоможе нам визначити й усунути цю проблему. Він не містить особистої інформації. Додавати його необов'язково."
   },
-  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label": {
-    "messageformat": "Надіслати журнал налагодження"
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "Долучити журнал налагодження"
   },
   "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
     "messageformat": "Переглянути"
   },
   "icu:KeyTransparencyErrorDialog__Submit": {
     "messageformat": "Надіслати"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "Не надсилати"
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Тепер Signal автоматично перевіряє шифрування"
@@ -746,11 +761,11 @@
   "icu:maximumAttachments": {
     "messageformat": "До цього повідомлення неможливо додати ще більше вкладень."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "На жаль, розмір обраного файлу перевищує обмеження. {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "Цей файл неможливо надіслати, він завеликий. Максимальний дозволений розмір: {limit,number} {units}."
   },
-  "icu:videoFileSizeWarning": {
-    "messageformat": "На жаль, розмір обраного відео перевищує обмеження. {limit,number}{units}"
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "Це відео неможливо надіслати, воно завелике. Максимальний дозволений розмір: {limit,number} {units}."
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Не вдається вивантажити обране вкладення."
@@ -772,6 +787,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "Перевірте з'єднання."
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "Ваш пристрій неправильно показує дату. Налаштуйте годинник і спробуйте знову. Дата і час на вашому пристрої:"
   },
   "icu:submitDebugLog": {
     "messageformat": "Журнал налагодження"
@@ -994,6 +1012,9 @@
   },
   "icu:mute": {
     "messageformat": "Вимкнути сповіщення"
+  },
+  "icu:muted": {
+    "messageformat": "Сповіщення вимкнені"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Не вдалось оновити Signal. <retryUpdateButton>Запустіть оновлення ще раз</retryUpdateButton> або перейдіть на сторінку {url} для ручного встановлення. Потім <contactSupportLink>повідомте службу підтримки</contactSupportLink> про цю проблему"
@@ -1263,7 +1284,7 @@
     "messageformat": "Усі повідомлення в цьому чаті буде видалено з усіх ваших пристроїв."
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
-    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
+    "messageformat": "Усі повідомлення в цьому чаті буде видалено з усіх ваших пристроїв. Ви й надалі будете учасником цієї групи."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Покинути групу"
@@ -1457,6 +1478,9 @@
   "icu:ConversationMerge--learn-more": {
     "messageformat": "Докладніше"
   },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Message history merged"
+  },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "Після спілкування з «{obsoleteConversationTitle}» ви дізналися, що цей номер належить користувачу «{conversationTitle}». Номер телефону користувача приватний."
   },
@@ -1613,9 +1637,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "Колір шкіри для емоджі"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "Папки для чатів"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "Додати папку для чатів"
   },
@@ -1627,12 +1648,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, one {{chatFoldersCount,number} папка} few {{chatFoldersCount,number} папки} many {{chatFoldersCount,number} папок} other {{chatFoldersCount,number} папки}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "Налаштувати"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "Змінити"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "Змінити вміст папки"
@@ -2386,9 +2401,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "Перевірка коду безпеки"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "Змінився код безпеки"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "Зміна коду безпеки"
@@ -3875,20 +3887,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "Зменшити попередній вигляд"
   },
-  "icu:calling__change-view": {
-    "messageformat": "Змінити вигляд"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "Сітка"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "Бічна панель"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "Промовець у центрі"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "Вигляд змінено"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "Змінити вигляд"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "Сітка"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "Бічна панель"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "Промовець"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "Демонстрація екрана"
@@ -3953,23 +3965,47 @@
   "icu:notMuted": {
     "messageformat": "Сповіщення ввімкнено"
   },
-  "icu:muteHour": {
-    "messageformat": "Не сповіщати 1 годину"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "Не сповіщати 8 годин"
-  },
-  "icu:muteDay": {
-    "messageformat": "Не сповіщати 1 день"
-  },
-  "icu:muteWeek": {
-    "messageformat": "Не сповіщати 1 тиждень"
-  },
-  "icu:muteAlways": {
-    "messageformat": "Ніколи не сповіщати"
-  },
   "icu:unmute": {
     "messageformat": "Увімкнути сповіщення"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "Вимкнути сповіщення чату на…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 годину"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 годин"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 день"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 тиждень"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "До…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "Назавжди"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "Виберіть дату"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "Виберіть час"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "Вимкнути сповіщення чату до…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "Дата"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "Час"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "Зазначений час — {timeZone}"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "Сповіщення завжди вимкнено"
@@ -4877,9 +4913,6 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "Налаштування чату"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "Увімкнути сповіщення в цьому чаті?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "Посилання на групу"
   },
@@ -5075,6 +5108,9 @@
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "Показати всіх"
   },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "Пошук"
+  },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, one {{count,number} спільна група} few {{count,number} спільні групи} many {{count,number} спільних груп} other {{count,number} спільної групи}}"
   },
@@ -5111,17 +5147,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "Примітка"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "Якщо сповіщення вимкнуто"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "Виберіть, що показувати, коли сповіщення в цьому чаті вимкнуто."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "Виклики"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "Навіть якщо сповіщення від чату вимкнено, у разі виклику лунатиме дзвінок і надходитимуть сповіщення про нього."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "Згадки"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "Отримувати сповіщення, коли вас згадують, навіть якщо сповіщення від чату вимкнено"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "Отримувати сповіщення, коли вас @згадують, навіть якщо сповіщення від чату вимкнено."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "Завжди сповіщати"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "Відповіді"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "Не сповіщати, якщо сповіщення вимкнено"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "Отримувати сповіщення, коли вам відповідають, навіть якщо сповіщення від чату вимкнено."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "Ніякі"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "Виклики"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "Згадки"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "Відповіді"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "Виклики, згадки"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "Виклики, відповіді"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "Згадки, відповіді"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "Виклики, згадки, відповіді"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "Виберіть, що показувати, коли в чатах вимкнуто сповіщення."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "Навіть якщо сповіщення від чату вимкнено, у разі виклику лунатиме дзвінок і надходитимуть сповіщення про нього."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "Отримувати сповіщення, коли вас згадують, навіть якщо сповіщення від чату вимкнено."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "Отримувати сповіщення, коли вам відповідають, навіть якщо сповіщення від чату вимкнено."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "Нагадування про непрочитані повідомлення"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "Іноді повідомляти, якщо в чаті є непрочитані повідомлення, коли сповіщення вимкнено."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "Іноді повідомляти, якщо в чатах із вимкненими сповіщеннями є непрочитані повідомлення."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, one {У вас {messageCount,number} непрочитане повідомлення від користувача {person1}.} few {У вас {messageCount,number} непрочитані повідомлення від користувача {person1}.} many {У вас {messageCount,number} непрочитаних повідомлень від користувача {person1}.} other {У вас {messageCount,number} непрочитаного повідомлення від користувача {person1}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, one {У вас {messageCount,number} непрочитане повідомлення від користувачів {person1} і {person2}.} few {У вас {messageCount,number} непрочитані повідомлення від користувачів {person1} і {person2}.} many {У вас {messageCount,number} непрочитаних повідомлень від користувачів {person1} і {person2}.} other {У вас {messageCount,number} непрочитаного повідомлення від користувачів {person1} і {person2}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, one {У вас {messageCount,number} непрочитане повідомлення від користувачів {person1}, {person2} та інших.} few {У вас {messageCount,number} непрочитані повідомлення від користувачів {person1}, {person2} та інших.} many {У вас {messageCount,number} непрочитаних повідомлень від користувачів {person1}, {person2} та інших.} other {У вас {messageCount,number} непрочитаного повідомлення від користувачів {person1}, {person2} та інших.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, one {У вас {messageCount,number} непрочитане повідомлення, зокрема {mentionSummary}.} few {У вас {messageCount,number} непрочитані повідомлення, зокрема {mentionSummary}.} many {У вас {messageCount,number} непрочитаних повідомлень, зокрема {mentionSummary}.} other {У вас {messageCount,number} непрочитаного повідомлення, зокрема {mentionSummary}.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, one {У вас {messageCount,number} непрочитане повідомлення, зокрема {replySummary}.} few {У вас {messageCount,number} непрочитані повідомлення, зокрема {replySummary}.} many {У вас {messageCount,number} непрочитаних повідомлень, зокрема {replySummary}.} other {У вас {messageCount,number} непрочитаного повідомлення, зокрема {replySummary}.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, one {У вас {messageCount,number} непрочитане повідомлення.} few {У вас {messageCount,number} непрочитані повідомлення.} many {У вас {messageCount,number} непрочитаних повідомлень.} other {У вас {messageCount,number} непрочитаного повідомлення.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, one {одна згадка від користувача {person1}} few {{mentionCount,number} згадки від користувача {person1}} many {{mentionCount,number} згадок від користувача {person1}} other {{mentionCount,number} згадки від користувача {person1}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, one {{mentionCount,number} згадка від користувачів {person1} і {person2}} few {{mentionCount,number} згадки від користувачів {person1} і {person2}} many {{mentionCount,number} згадок від користувачів {person1} і {person2}} other {{mentionCount,number} згадки від користувачів {person1} і {person2}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, one {{mentionCount,number} згадка від користувача {person1} та інших} few {{mentionCount,number} згадки від користувача {person1} та інших} many {{mentionCount,number} згадок від користувача {person1} та інших} other {{mentionCount,number} згадки від користувача {person1} та інших}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, one {одна відповідь від користувача {person1}} few {{replyCount,number} відповіді від користувача {person1}} many {{replyCount,number} відповідей від користувача {person1}} other {{replyCount,number} відповіді від користувача {person1}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, one {{replyCount,number} відповідь від користувачів {person1} і {person2}} few {{replyCount,number} відповіді від користувачів {person1} і {person2}} many {{replyCount,number} відповідей від користувачів {person1} і {person2}} other {{replyCount,number} відповіді від користувачів {person1} і {person2}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, one {{replyCount,number} відповідь від користувача {person1} та інших} few {{replyCount,number} відповіді від користувача {person1} та інших} many {{replyCount,number} відповідей від користувача {person1} та інших} other {{replyCount,number} відповіді від користувача {person1} та інших}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "Посилання на групу скопійовано."
@@ -5143,6 +5272,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "Копіювати посилання signal.group"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "Пошук учасників"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "Пошук"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "Пошук адміністраторів"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "Пошук контактів"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "Фільтр"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "Усі учасники"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "Адміністратори"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "Контакти"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "Нічого не знайдено"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "«{searchQuery}» не знайдено"
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "Адміністратор"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "Результати пошуку"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "Додати учасників"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "Запросити через посилання на групу"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "Запити ({count,number})"
@@ -5429,6 +5600,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "Ви зможете продовжити спілкування після перевірки. Усі зупинені повідомлення буде надіслано автоматично."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "Продовжити"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "Продовжити без перевірки?"
@@ -5896,6 +6070,15 @@
   "icu:Preferences__message-audio-description": {
     "messageformat": "Надсилати й отримувати повідомлення зі звуковим сповіщенням, якщо чат відкрито."
   },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "Сповіщення про реакції"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "Отримувати сповіщення, коли на ваші повідомлення реагують"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "Акаунт"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Загальні"
   },
@@ -5965,6 +6148,42 @@
   "icu:Preferences--system": {
     "messageformat": "Системні налаштування"
   },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "За допомогою Signal Login ви можете відновити свій акаунт і його дані. Зберігайте ці ключі в надійному менеджері паролів. <learnMoreLink>Докладніше</learnMoreLink>."
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "Докладніше"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "Акаунт і відновлення"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "2 ключі"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "Ваш Signal Login"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "Зберігайте цю інформацію в надійному місці. Вона потрібна для відновлення вашого акаунту й даних. Нікому її не повідомляйте."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "ID акаунту"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "Ключ відновлення"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "Зберегти"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "Це зв'язаний пристрій"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "Щоб керувати налаштуваннями акаунту, відкрийте Signal на основному пристрої."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "Рівень масштабування"
   },
@@ -5995,8 +6214,116 @@
   "icu:Preferences--advanced": {
     "messageformat": "Додаткові налаштування"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "Зміст сповіщень"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "Змінити PIN-код"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "Змінити"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "Створити PIN-код"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "Створити"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "PIN-код Signal"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "PIN-коди забезпечують шифрування інформації, яка зберігається в Signal, щоб отримати до неї доступ могли тільки ви. Якщо ви забудете PIN-код, відновити його неможливо. PIN-код дасть вам змогу відновити акаунт, налаштування й контакти в разі перевстановлення Signal. <learnMoreLink>Докладніше</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "Керування PIN-кодом"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "Вимкнути PIN-код"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "Вимкнути"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "Якщо ви вимкнете PIN-код, то в разі повторної реєстрації в Signal усі ваші дані буде втрачено. Щоб цього уникнути, необхідно заздалегідь вручну створити їхню резервну копію. З вимкненим PIN-кодом неможливо ввімкнути блокування реєстрації."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "PIN-код не вимкнено через блокування реєстрації"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "Щоб вимкнути PIN-код, потрібно спочатку вимкнути блокування реєстрації."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "Зрозуміло"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "PIN-код не вимкнено через резервне копіювання"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "Щоб вимкнути PIN-код, потрібно спочатку вимкнути резервне копіювання."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "Увімкнути PIN-код"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "Увімкнути"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "Нагадувати PIN-код"
+  },
+  "icu:Preferences--pin-reminders--description": {
+    "messageformat": "З часом нагадування з'являтимуться рідше"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "Блокувати реєстрацію"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "Вимагати введення PIN-коду для повторної реєстрації номера телефону в Signal."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "Введення тексту"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "Папки для чатів"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "Показати"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "Звуки"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title": {
+    "messageformat": "Значок застосунку"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "Лічильник сповіщень"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "Налаштування сповіщень, включно з унікальними налаштуваннями для ваших чатів, буде скинуто до стандартних."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "Скинути"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "Скинути налаштування сповіщень до стандартних у всіх чатах?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "Скинути"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "Лічильник сповіщень"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "Виберіть, що показуватиме лічильник сповіщень: кількість непрочитаних повідомлень чи непрочитаних чатів"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "Непрочитані повідомлення"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "Непрочитані чати"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "Враховувати повідомлення з чатів із вимкненими сповіщеннями"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "У лічильнику папок для чатів завжди буде враховано чати з вимкненими сповіщеннями"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "Експортувати історію чатів"
@@ -6148,9 +6475,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "Профілі сповіщень"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "Налаштувати"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "Профілі сповіщень"
   },
@@ -6162,9 +6486,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "Додавайте й змінюйте профілі сповіщень"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, one {Один профіль} few {{profileCount,number} профілі} many {{profileCount,number} профілів} other {{profileCount,number} профілю}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "Створити профіль"
@@ -6354,6 +6675,9 @@
   },
   "icu:Preferences--blocked-groups": {
     "messageformat": "Заблоковані групи"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "Заблоковано {blockedAt}"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Надійне резервне копіювання від Signal"
@@ -6562,9 +6886,6 @@
   "icu:Preferences__pnp__row--body": {
     "messageformat": "Оберіть, хто зможе бачити ваш номер і зв'язуватися з вами в Signal за номером."
   },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "Змінити…"
-  },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "Хто може бачити мій номер"
   },
@@ -6613,14 +6934,11 @@
   "icu:Preferences--read-receipts": {
     "messageformat": "Відмітки про читання"
   },
-  "icu:Preferences--read-receipts--description": {
-    "messageformat": "Якщо вимкнути, ви не будете бачити, чи прочитали ваші повідомлення."
-  },
   "icu:Preferences--typing-indicators": {
     "messageformat": "Індикатор набору тексту"
   },
-  "icu:Preferences--typing-indicators--description": {
-    "messageformat": "Якщо вимкнути, ви не будете бачити індикатор набору тексту, коли інші користувачі набиратимуть повідомлення."
+  "icu:Preferences--messaging-help": {
+    "messageformat": "Ці функції дають вам і вашим співрозмовникам змогу бачити, що повідомлення прочитано / триває набір тексту. Якщо їх вимкнути, ви не будете бачити відміток про читання ваших повідомлень і індикаторів набору тексту."
   },
   "icu:Preferences--updates": {
     "messageformat": "Оновлення"
@@ -6724,11 +7042,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "Необхідне оновлення"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "Перевірка оновлень"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Оновлення Signal"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "Завантаження: {currentBytes} з {totalBytes} ({percentage,number,percent})…"
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Щоб завершити синхронізацію повідомлень, оновіть Signal Desktop."
+    "messageformat": "Щоб продовжити, потрібно оновити Signal Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Оновити"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "Перейти в App Store"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "Необхідне оновлення"
@@ -6762,6 +7092,9 @@
   },
   "icu:StandaloneRegistration--PhoneNumber--waiting": {
     "messageformat": "Будь ласка, спробуйте ще раз через {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "Вибір коду країни"
   },
   "icu:StandaloneRegistration--PhoneNumber--placeholder": {
     "messageformat": "Номер телефону"
@@ -6986,7 +7319,7 @@
     "messageformat": "{triesRemaining, plural, one {Неправильний PIN-код. У вас є ще {triesRemaining,number} спроба.} few {Неправильний PIN-код. У вас є ще {triesRemaining,number} спроби.} many {Неправильний PIN-код. У вас є ще {triesRemaining,number} спроб.} other {Неправильний PIN-код. У вас є ще {triesRemaining,number} спроби.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--just-count": {
-    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+    "messageformat": "{triesRemaining, plural, one {У вас є ще {triesRemaining,number} спроба.} few {У вас є ще {triesRemaining,number} спроби.} many {У вас є ще {triesRemaining,number} спроб.} other {У вас є ще {triesRemaining,number} спроби.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
     "messageformat": "Потрібна допомога?"
@@ -7031,7 +7364,7 @@
     "messageformat": "Докладніше про PIN-коди"
   },
   "icu:StandaloneRegistration--VerifyPIN--open-menu": {
-    "messageformat": "Open menu"
+    "messageformat": "Відкрити меню"
   },
   "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
     "messageformat": "Пропустити PIN-код"
@@ -7040,7 +7373,7 @@
     "messageformat": "Не вводити PIN-код?"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
-    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+    "messageformat": "Якщо ви забули PIN-код, то можете створити новий. Ви зможете зареєструвати й використовувати акаунт, але втратите частину збережених налаштувань, як-от інформацію профілю. <learnMore>Докладніше</learnMore>."
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
     "messageformat": "Пропустити й створити новий PIN-код"
@@ -7076,7 +7409,7 @@
     "messageformat": "Зверніть увагу"
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
-    "messageformat": "Якщо ви вимкнете PIN-код, то в разі повторної реєстрації в Signal усі ваші дані буде втрачено. Щоб цього уникнути, їх необхідно перенести зі старого пристрою з iOS. З вимкненим PIN-кодом неможливо ввімкнути блокування реєстрації."
+    "messageformat": "Якщо ви вимкнете PIN-код, то в разі повторної реєстрації в Signal усі ваші дані буде втрачено. З вимкненим PIN-кодом неможливо ввімкнути блокування реєстрації."
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
     "messageformat": "Вимкнути PIN-код"
@@ -7284,6 +7617,12 @@
   },
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "Надайте дозвіл для Signal"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Надайте Signal доступ до мікрофона"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Надайте Signal доступ до камери"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Відкрити налаштування"
@@ -7825,11 +8164,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "Контекстне меню"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "Ім'я користувача"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "Ім'я користувача"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "Імена користувачів завжди поєднуються з цифрами."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "Цифри в імені користувача"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "Докладніше"
@@ -7928,8 +8273,77 @@
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "Закрити"
   },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "Підтвердьте свій PIN-код Signal"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "Періодично ми проситимемо вас підтверджувати PIN-код, щоб ви його не забували."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "Підтвердити"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "Не зараз"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "Ввести PIN-код Signal"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "Щоб ви запам'ятали свій PIN-код, ми періодично проситимемо вас його вводити. Згодом це ставатиметься рідше."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "Введіть свій PIN-код"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "Неправильний PIN-код. Спробувати знов"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "Я не пам'ятаю PIN-коду"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "Підтвердити"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "PIN-код правильний. Згодом ми нагадаємо знов."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "Змінити PIN-код Signal"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "Створіть PIN-код Signal"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "Ви можете змінити PIN-код, якщо цей пристрій зареєстровано. <learnMoreLink>Докладніше</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "PIN-коди забезпечують шифрування інформації, яка зберігається в Signal, щоб отримати до неї доступ могли тільки ви. PIN-код дасть вам змогу відновити акаунт, налаштування й контакти в разі перевстановлення Signal. Щоб відкрити застосунок, PIN-код не потрібен. <learnMoreLink>Докладніше</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "Підтвердьте PIN-код Signal"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "Введіть PIN-код, який ви щойно створили."
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "Введіть новий PIN-код"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "Підтвердьте PIN-код"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "Скасувати"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "Продовжити"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "Підтвердити"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "Новий PIN-код створено."
+  },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Незабаром Signal Desktop перестане підтримувати версію {OS} вашого комп'ютера. Щоб користуватися Signal і надалі, оновіть операційну систему комп'ютера до {expirationDate}. <learnMoreLink>Докладніше</learnMoreLink>"
+    "messageformat": "Незабаром Signal Desktop перестане підтримувати версію {OS} ОС вашого комп'ютера. Щоб користуватися Signal і надалі, оновіть операційну систему комп'ютера до {expirationDate}. <learnMoreLink>Докладніше</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
     "messageformat": "Signal Desktop більше не працює на цьому комп'ютері. Щоб знову користуватися Signal, оновіть версію {OS} вашого комп'ютера. <learnMoreLink>Докладніше</learnMoreLink>"
@@ -8144,12 +8558,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "Не дозволити приєднатися"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "Вимк."
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "Увімк."
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "Додати назву виклику"
   },
@@ -8197,6 +8605,39 @@
   },
   "icu:SaveMultiDialog__title": {
     "messageformat": "Зберегти вкладення"
+  },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Add to a group"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Nickname"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Notes"
+  },
+  "icu:email-v2": {
+    "messageformat": "Email"
+  },
+  "icu:home-v2": {
+    "messageformat": "Home"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Mobile"
+  },
+  "icu:work-v2": {
+    "messageformat": "Work"
+  },
+  "icu:phone-v2": {
+    "messageformat": "Phone"
+  },
+  "icu:address-v2": {
+    "messageformat": "Address"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Що нового"
@@ -8360,11 +8801,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "Один раз"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Дякуємо за підтримку Signal. Ваш внесок допомагає реалізувати нашу місію: захищати свободу слова і робити можливим безпечне спілкування для мільйонів людей у всьому світі за допомогою технології конфіденційності з відкритим кодом. Якщо ви резидент Сполучених Штатів Америки, збережіть цю квитанцію для звітування в податкові органи. Signal Technology Foundation — звільнена від оподаткування неприбуткова організація, створена відповідно до розділу 501c3 податкового кодексу США. Наш федеральний податковий номер: 82–4506840."
-  },
   "icu:DonationReceipt__footer-text-v2": {
-    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
+    "messageformat": "Дякуємо за підтримку Signal. Ваш внесок допомагає реалізувати нашу місію: захищати свободу слова і робити можливим безпечне спілкування для мільйонів людей у всьому світі за допомогою технології конфіденційного обміну повідомленнями з відкритим кодом. Якщо ви резидент Сполучених Штатів Америки, збережіть це підтвердження для звітування в податкові органи. Signal Technology Foundation — звільнена від оподаткування неприбуткова організація, створена відповідно до розділу 501c3 податкового кодексу США. Наш федеральний податковий номер: 82–4506840. За цей внесок Signal не надав ні товарів, ні послуг."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "Підтримати"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Ви не в мережі. Щоб завершити донат, потрібне з'єднання з інтернетом."
@@ -8673,16 +9114,19 @@
     "messageformat": "Дрібні поліпшення, виправлення помилок і покращення роботи застосунку. Дякуємо, що ви з Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.18--0": {
-    "messageformat": "Тепер ви можете створювати опитування і в особистих чатах. Підготуйте детальний список із різними варіантами для свого нерішучого друга або згадайте, як у школі передавали записки через весь клас, створивши опитування «Я тобі подобаюсь? Так / Ні / Можливо»."
+  "icu:WhatsNew__8.30--0": {
+    "messageformat": "Завдяки кільком покращенням продуктивності під час відеовикликів ваш CPU почуватиметься значно веселіше (навіть якщо виклик буде не дуже й веселий)."
   },
-  "icu:WhatsNew__8.19--0": {
-    "messageformat": "Адміністратори тепер можуть поставити в чаті крапку за допомогою нової опції «Закрити групу» в налаштуваннях групи. Якщо закрити групу, учасники більше не зможуть надсилати повідомлення й дзвонити, а запрошення буде деактивовано. Тепер ви зможете подбати, щоб торішня гілка із зустрічі любителів садівництва не розросталася нескінченно, якщо вже існує нова група."
+  "icu:WhatsNew__8.30--1": {
+    "messageformat": "Крім того, ми додали зручне сполучення клавіш для відкриття системних налаштувань Windows на випадок, якщо ви захочете приєднатися до відеовиклику, а Signal не матиме доступу до камери. Тепер вам буде простіше знайти потрібне налаштування, щоб більше не залишатися за кадром."
   },
-  "icu:WhatsNew__8.20--0": {
-    "messageformat": "Представляємо тимчасові сповіщення про виклики: після цього оновлення всі пропущені, вихідні та отримані дзвінки автоматично зникатимуть у чатах, де ввімкнено тимчасові повідомлення."
+  "icu:WhatsNew__8.32--0": {
+    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
   },
-  "icu:WhatsNew__8.20--1": {
-    "messageformat": "Тепер можна впорядковувати набори стікерів як вам зручно, щоб улюблені завжди були на початку списку."
+  "icu:WhatsNew__8.32--1": {
+    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
+  },
+  "icu:WhatsNew__8.32--2": {
+    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
   }
 }

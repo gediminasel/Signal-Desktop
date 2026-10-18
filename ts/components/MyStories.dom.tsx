@@ -20,13 +20,12 @@ import { resolveStorySendStatus } from '../util/resolveStorySendStatus.std.ts';
 import { useRetryStorySend } from '../hooks/useRetryStorySend.dom.tsx';
 import { NavSidebar } from './NavSidebar.dom.tsx';
 import type { WidthBreakpoint } from './_util.std.ts';
-import type { UnreadStats } from '../util/countUnreadStats.std.ts';
 import { AxoConfirmDialog } from '../axo/AxoConfirmDialog.dom.tsx';
 import { strictAssert } from '../util/assert.std.ts';
 
 export type PropsType = {
   i18n: LocalizerType;
-  otherTabsUnreadStats: UnreadStats;
+  otherTabsUnreadCount: number;
   hasFailedStorySends: boolean;
   hasPendingUpdate: boolean;
   navTabsCollapsed: boolean;
@@ -51,7 +50,7 @@ export type PropsType = {
 
 export function MyStories({
   i18n,
-  otherTabsUnreadStats,
+  otherTabsUnreadCount,
   hasFailedStorySends,
   hasPendingUpdate,
   navTabsCollapsed,
@@ -101,7 +100,7 @@ export function MyStories({
       <NavSidebar
         i18n={i18n}
         title={i18n('icu:MyStories__title')}
-        otherTabsUnreadStats={otherTabsUnreadStats}
+        otherTabsUnreadCount={otherTabsUnreadCount}
         hasFailedStorySends={hasFailedStorySends}
         hasPendingUpdate={hasPendingUpdate}
         navTabsCollapsed={navTabsCollapsed}
@@ -114,7 +113,7 @@ export function MyStories({
       >
         <div className="Stories__pane__list">
           {myStories.map(list => (
-            <div className="MyStories__distribution" key={list.id}>
+            <div key={list.id}>
               <div className="MyStories__distribution__title">
                 <StoryDistributionListName
                   i18n={i18n}
@@ -216,7 +215,7 @@ function StorySent({
             isMe
             isThumbnail
             label={i18n('icu:MyStories__story')}
-            moduleClassName="StoryListItem__previews--image"
+            className="StoryListItem__previews--image"
             queueStoryDownload={queueStoryDownload}
             storyId={story.messageId}
             onMediaPlaybackStart={onMediaPlaybackStart}
@@ -259,7 +258,7 @@ function StorySent({
               <MessageTimestamp
                 i18n={i18n}
                 isRelativeTime
-                module="MyStories__story__timestamp"
+                className="MyStories__story__timestamp"
                 timestamp={story.timestamp}
               />
             </>
@@ -280,14 +279,14 @@ function StorySent({
         i18n={i18n}
         menuOptions={[
           {
-            icon: 'MyStories__icon--forward',
+            iconClassName: 'MyStories__icon--forward',
             label: i18n('icu:forward'),
             onClick: () => {
               onForward(story.messageId);
             },
           },
           {
-            icon: 'StoryListItem__icon--info',
+            iconClassName: 'StoryListItem__icon--info',
             label: i18n('icu:StoryListItem__info'),
             onClick: () => {
               viewStory({
@@ -298,14 +297,14 @@ function StorySent({
             },
           },
           {
-            icon: 'MyStories__icon--delete',
+            iconClassName: 'MyStories__icon--delete',
             label: i18n('icu:delete'),
             onClick: () => {
               setConfirmDeleteStory(story);
             },
           },
         ]}
-        moduleClassName="MyStories__story__more"
+        className="MyStories__story__more"
         theme={theme === ThemeType.dark ? Theme.Dark : Theme.Light}
       />
     </div>

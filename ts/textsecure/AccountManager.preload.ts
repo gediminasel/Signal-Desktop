@@ -9,6 +9,7 @@ import {
   BackupKey,
 } from '@signalapp/libsignal-client/dist/AccountKeys.js';
 import type { RegisterAccountResponse } from '@signalapp/libsignal-client/dist/net';
+import { Base64 } from '@signalapp/types';
 
 import EventTarget from './EventTarget.std.ts';
 import {
@@ -88,12 +89,16 @@ import { signalProtocolStore } from '../SignalProtocolStore.preload.ts';
 import { itemStorage } from './Storage.preload.ts';
 import { deriveAccessKeyFromProfileKey } from '../util/zkgroup.node.ts';
 import { wrappingAdd24 } from '../util/wrappingAdd.std.ts';
-import { everDone as registrationEverDone } from '../util/registration.preload.ts';
+import {
+  markDone,
+  everDone as registrationEverDone,
+} from '../util/registration.preload.ts';
 import {
   isRelinkingToSameAccount as getIsRelinkingToSameAccount,
   isCleanStart as getIsCleanStart,
 } from '../util/isRelinkingToSameAccount.std.ts';
 import type { PhoneNumberDiscoverability } from '../util/phoneNumberDiscoverability.std.ts';
+import { getRecoveryPassword } from '../util/getRecoveryPassword.preload.ts';
 
 const { isNumber, omit, orderBy } = lodash;
 
@@ -103,8 +108,7 @@ type StorageKeyByServiceIdKind = Record<ServiceIdKind, keyof StorageAccessType>;
 
 const DAY = 24 * 60 * 60 * 1000;
 
-const PROFILE_KEY_LENGTH = 32;
-const MASTER_KEY_LENGTH = 32;
+export const PROFILE_KEY_LENGTH = 32;
 const KEY_TOO_OLD_THRESHOLD = 14 * DAY;
 
 export const KYBER_KEY_ID_KEY = {
@@ -153,51 +157,78 @@ export enum AccountType {
 }
 
 type CreateAccountSharedOptionsType = Readonly<{
-  number: string;
   aciKeyPair: KeyPairType;
-  pniKeyPair: KeyPairType;
   profileKey: Uint8Array<ArrayBuffer>;
   masterKey: Uint8Array<ArrayBuffer> | undefined;
   accountEntropyPool: string | undefined;
 }>;
 
-type CreatePrimaryDeviceOptionsType = Readonly<{
-  type: AccountType.Primary;
+type CreatePrimaryDeviceOptionsType = Readonly<
+  {
+    type: AccountType.Primary;
 
-  deviceName?: undefined;
-  ourAci?: undefined;
-  ourPni?: undefined;
-  userAgent?: undefined;
-  ephemeralBackupKey?: undefined;
-  mediaRootBackupKey: Uint8Array<ArrayBuffer>;
+    deviceName?: undefined;
+    ourAci?: undefined;
+    ourPni?: undefined;
+    userAgent?: undefined;
+    ephemeralBackupKey?: undefined;
+    mediaRootBackupKey: Uint8Array<ArrayBuffer>;
 
-  readReceipts: true;
+    readReceipts: true;
 
-  accessKey: Uint8Array<ArrayBuffer>;
+    accessKey: Uint8Array<ArrayBuffer>;
 
-  sessionId: string;
-  registrationLockToken?: string;
-  phoneNumberDiscoverability: PhoneNumberDiscoverability;
-}> &
+    sessionId: string;
+    registrationLockToken?: string;
+    phoneNumberDiscoverability: PhoneNumberDiscoverability;
+  } & (
+    | {
+        pniKeyPair: KeyPairType;
+        number: string;
+        hasE164: true;
+      }
+    | {
+        pniKeyPair?: undefined;
+        number?: undefined;
+        hasE164: false;
+      }
+  )
+> &
   CreateAccountSharedOptionsType;
 
-export type CreateLinkedDeviceOptionsType = Readonly<{
-  type: AccountType.Linked;
+export type CreateLinkedDeviceOptionsType = Readonly<
+  {
+    type: AccountType.Linked;
 
-  deviceName: string;
-  ourAci: AciString;
-  ourPni: PniString;
-  userAgent?: string;
-  ephemeralBackupKey: Uint8Array<ArrayBuffer> | undefined;
-  mediaRootBackupKey: Uint8Array<ArrayBuffer> | undefined;
+    deviceName: string;
+    ourAci: AciString;
+    userAgent?: string;
+    ephemeralBackupKey: Uint8Array<ArrayBuffer> | undefined;
+    mediaRootBackupKey: Uint8Array<ArrayBuffer> | undefined;
 
-  readReceipts: boolean;
+    readReceipts: boolean;
 
-  accessKey?: undefined;
+    accessKey?: undefined;
 
-  verificationCode: string;
-  sessionId?: undefined;
-}> &
+    verificationCode: string;
+    sessionId?: undefined;
+  } & (
+    | {
+        pniKeyPair: KeyPairType;
+        ourPni: PniString;
+        number: string;
+        authCredentialSalt?: Uint8Array<ArrayBuffer>;
+        hasE164: true;
+      }
+    | {
+        pniKeyPair?: undefined;
+        ourPni?: undefined;
+        number?: undefined;
+        authCredentialSalt: Uint8Array<ArrayBuffer>;
+        hasE164: false;
+      }
+  )
+> &
   CreateAccountSharedOptionsType;
 
 type CreateAccountOptionsType =
@@ -296,7 +327,7 @@ export default class AccountManager extends EventTarget {
   encryptDeviceName(
     name: string,
     identityKey: KeyPairType
-  ): string | undefined {
+  ): Base64 | undefined {
     if (!name) {
       return undefined;
     }
@@ -307,17 +338,17 @@ export default class AccountManager extends EventTarget {
       syntheticIv: encrypted.syntheticIv,
       ciphertext: encrypted.ciphertext,
     });
-    return Bytes.toBase64(bytes);
+    return Base64.fromBytes(bytes);
   }
 
-  async decryptDeviceName(base64: string): Promise<string> {
+  async decryptDeviceName(base64: Base64): Promise<string> {
     const ourAci = itemStorage.user.getCheckedAci();
     const identityKey = signalProtocolStore.getIdentityKeyPair(ourAci);
     if (!identityKey) {
       throw new Error('decryptDeviceName: No identity key pair!');
     }
 
-    const bytes = Bytes.fromBase64(base64);
+    const bytes = Base64.toBytes(base64);
     const proto = Proto.DeviceName.decode(bytes);
     strictAssert(
       proto.ephemeralPublic,
@@ -342,7 +373,7 @@ export default class AccountManager extends EventTarget {
   async _encryptDeviceCreatedAt(
     createdAt: number,
     deviceId: number
-  ): Promise<string> {
+  ): Promise<Base64> {
     const ourAci = itemStorage.user.getCheckedAci();
     const identityKey = signalProtocolStore.getIdentityKeyPair(ourAci);
     const registrationId =
@@ -357,11 +388,11 @@ export default class AccountManager extends EventTarget {
       identityKey.publicKey
     );
 
-    return Bytes.toBase64(createdAtCiphertextBytes);
+    return Base64.fromBytes(createdAtCiphertextBytes);
   }
 
   async decryptDeviceCreatedAt(
-    createdAtCiphertextBase64: string,
+    createdAtCiphertextBase64: Base64,
     deviceId: number
   ): Promise<number> {
     const ourAci = itemStorage.user.getCheckedAci();
@@ -406,7 +437,10 @@ export default class AccountManager extends EventTarget {
     const base64 = this.encryptDeviceName(deviceName || '', identityKeyPair);
 
     if (base64) {
-      await updateDeviceName(base64);
+      await updateDeviceName({
+        deviceId: itemStorage.user.getCheckedDeviceId(),
+        encryptedName: Base64.toBytes(base64),
+      });
       await itemStorage.user.setDeviceNameEncrypted();
     }
   }
@@ -431,12 +465,13 @@ export default class AccountManager extends EventTarget {
       const pniKeyPair = generateKeyPair();
       const profileKey = getRandomBytes(PROFILE_KEY_LENGTH);
       const accessKey = deriveAccessKeyFromProfileKey(profileKey);
-      const masterKey = getRandomBytes(MASTER_KEY_LENGTH);
       const accountEntropyPool = AccountEntropyPool.generate();
+      const masterKey = AccountEntropyPool.deriveSvrKey(accountEntropyPool);
       const mediaRootBackupKey = BackupKey.generateRandom().serialize();
 
       const result = await this.#createAccount({
         type: AccountType.Primary,
+        hasE164: true,
         number,
         sessionId,
         aciKeyPair,
@@ -587,6 +622,15 @@ export default class AccountManager extends EventTarget {
     const logId = `maybeUpdateKeys(${serviceIdKind})`;
     await this.#queueTask(async () => {
       let identityKey: KeyPairType;
+
+      // Don't attempt to update PNI keys when we don't have PNI
+      if (
+        serviceIdKind === ServiceIdKind.PNI &&
+        itemStorage.user.getOptionalNumber() == null &&
+        itemStorage.user.getOptionalPni() == null
+      ) {
+        return;
+      }
 
       try {
         const ourServiceId =
@@ -1039,9 +1083,7 @@ export default class AccountManager extends EventTarget {
     options: CreateAccountOptionsType
   ): Promise<CreateAccountReturnType> {
     const {
-      number,
       aciKeyPair,
-      pniKeyPair,
       profileKey,
       masterKey,
       mediaRootBackupKey,
@@ -1060,11 +1102,13 @@ export default class AccountManager extends EventTarget {
     const registrationId = generateRegistrationId();
     const pniRegistrationId = generateRegistrationId();
 
-    const previousNumber = itemStorage.user.getNumber();
+    const previousNumber = itemStorage.user.getOptionalNumber();
     const previousAci = itemStorage.user.getAci();
-    const previousPni = itemStorage.user.getPni();
+    const previousPni = itemStorage.user.getOptionalPni();
 
-    log.info(`createAccount: Number is ${number}, type is ${options.type}`);
+    log.info(
+      `createAccount: Number is ${options.number}, type is ${options.type}`
+    );
 
     let shouldDeleteConfigOnly: boolean;
     if (options.type === AccountType.Primary) {
@@ -1072,7 +1116,7 @@ export default class AccountManager extends EventTarget {
     } else if (options.type === AccountType.Linked) {
       shouldDeleteConfigOnly = getIsRelinkingToSameAccount({
         newAci: options.ourAci,
-        newNumber: number,
+        newNumber: options.number,
         previousAci,
         previousNumber,
       });
@@ -1123,62 +1167,96 @@ export default class AccountManager extends EventTarget {
     }
 
     let ourAci: AciString;
-    let ourPni: PniString;
+    let ourPni: PniString | undefined;
     let deviceId: number;
 
     const aciPqLastResortPreKey = await this.#generateLastResortKyberKey(
       ServiceIdKind.ACI,
       aciKeyPair
     );
-    const pniPqLastResortPreKey = await this.#generateLastResortKyberKey(
-      ServiceIdKind.PNI,
-      pniKeyPair
-    );
     const aciSignedPreKey = await this.#generateSignedPreKey(
       ServiceIdKind.ACI,
       aciKeyPair
     );
-    const pniSignedPreKey = await this.#generateSignedPreKey(
-      ServiceIdKind.PNI,
-      pniKeyPair
-    );
 
-    const keysToUpload = {
+    const aciKeysToUpload = {
       aciPqLastResortPreKey: kyberPreKeyToUploadSignedPreKey(
         aciPqLastResortPreKey
       ),
       aciSignedPreKey: signedPreKeyToUploadSignedPreKey(aciSignedPreKey),
-      pniPqLastResortPreKey: kyberPreKeyToUploadSignedPreKey(
-        pniPqLastResortPreKey
-      ),
-      pniSignedPreKey: signedPreKeyToUploadSignedPreKey(pniSignedPreKey),
     };
 
+    let pniKeysToSave:
+      | {
+          pniSignedPreKey: CompatSignedPreKeyType;
+          pniPqLastResortPreKey: KyberPreKeyRecord;
+        }
+      | undefined;
+    let pniKeysToUpload:
+      | {
+          pniSignedPreKey: UploadSignedPreKeyType;
+          pniPqLastResortPreKey: UploadKyberPreKeyType;
+        }
+      | undefined;
+    if (options.hasE164) {
+      pniKeysToSave = {
+        pniPqLastResortPreKey: await this.#generateLastResortKyberKey(
+          ServiceIdKind.PNI,
+          options.pniKeyPair
+        ),
+        pniSignedPreKey: await this.#generateSignedPreKey(
+          ServiceIdKind.PNI,
+          options.pniKeyPair
+        ),
+      };
+      pniKeysToUpload = {
+        pniPqLastResortPreKey: kyberPreKeyToUploadSignedPreKey(
+          pniKeysToSave.pniPqLastResortPreKey
+        ),
+        pniSignedPreKey: signedPreKeyToUploadSignedPreKey(
+          pniKeysToSave.pniSignedPreKey
+        ),
+      };
+    }
+
     let result: CreateAccountReturnType;
+    let authCredentialSalt: Uint8Array<ArrayBuffer> | undefined;
 
     if (options.type === AccountType.Primary) {
-      const response = await createAccount({
-        number,
-        newPassword: password,
-        registrationId,
-        pniRegistrationId,
-        accessKey: options.accessKey,
-        sessionId: options.sessionId,
-        aciPublicKey: aciKeyPair.publicKey,
-        pniPublicKey: pniKeyPair.publicKey,
-        registrationLockToken: options.registrationLockToken,
-        phoneNumberDiscoverability: options.phoneNumberDiscoverability,
-        ...keysToUpload,
-      });
+      let response: Awaited<ReturnType<typeof createAccount>>;
+      if (options.hasE164) {
+        strictAssert(
+          pniKeysToUpload != null,
+          'Must have PNI keys for E164 registration'
+        );
+        response = await createAccount({
+          newPassword: password,
+          registrationId,
+          accessKey: options.accessKey,
+          sessionId: options.sessionId,
+          aciPublicKey: aciKeyPair.publicKey,
+          registrationLockToken: options.registrationLockToken,
+          recoveryPassword: getRecoveryPassword(accountEntropyPool),
+          phoneNumberDiscoverability: options.phoneNumberDiscoverability,
+
+          number: options.number,
+          pniRegistrationId,
+          pniPublicKey: options.pniKeyPair.publicKey,
+          ...aciKeysToUpload,
+          ...pniKeysToUpload,
+        });
+      } else {
+        throw new Error('Unsupported E164-less registration');
+      }
 
       ourAci = normalizeAci(
         response.aci.getServiceIdString(),
         '#doCreateAccount'
       );
-      ourPni = normalizePni(
-        response.pni.getServiceIdString(),
-        '#doCreateAccount'
-      );
+      ourPni =
+        response.pni == null
+          ? undefined
+          : normalizePni(response.pni.getServiceIdString(), '#doCreateAccount');
       deviceId = 1;
 
       result = {
@@ -1192,31 +1270,56 @@ export default class AccountManager extends EventTarget {
       );
       await this.deviceNameIsEncrypted();
 
-      const response = await linkDevice({
-        number,
-        verificationCode: options.verificationCode,
-        encryptedDeviceName,
-        newPassword: password,
-        registrationId,
-        pniRegistrationId,
-        ...keysToUpload,
-      });
+      ({ authCredentialSalt } = options);
+
+      let response: Awaited<ReturnType<typeof linkDevice>>;
+      if (options.hasE164) {
+        strictAssert(
+          pniKeysToUpload != null,
+          'Must have PNI keys for E164 linking'
+        );
+        response = await linkDevice({
+          aci: options.ourAci,
+          verificationCode: options.verificationCode,
+          encryptedDeviceName,
+          newPassword: password,
+          registrationId,
+
+          hasE164: true,
+          pniRegistrationId,
+          ...aciKeysToUpload,
+          ...pniKeysToUpload,
+        });
+      } else {
+        response = await linkDevice({
+          aci: options.ourAci,
+          verificationCode: options.verificationCode,
+          encryptedDeviceName,
+          newPassword: password,
+          registrationId,
+
+          hasE164: false,
+          ...aciKeysToUpload,
+        });
+      }
 
       ourAci = normalizeAci(response.uuid, 'createAccount');
-      strictAssert(
-        isUntaggedPniString(response.pni),
-        'Response pni must be untagged'
-      );
-      ourPni = toTaggedPni(response.pni);
+      if (response.pni != null) {
+        strictAssert(
+          isUntaggedPniString(response.pni),
+          'Response pni must be untagged'
+        );
+        ourPni = toTaggedPni(response.pni);
+        strictAssert(
+          ourPni === options.ourPni,
+          'Server response has unexpected PNI'
+        );
+      }
       deviceId = response.deviceId ?? 1;
 
       strictAssert(
         ourAci === options.ourAci,
         'Server response has unexpected ACI'
-      );
-      strictAssert(
-        ourPni === options.ourPni,
-        'Server response has unexpected PNI'
       );
 
       result = {
@@ -1246,6 +1349,10 @@ export default class AccountManager extends EventTarget {
       );
     }
 
+    if (authCredentialSalt != null) {
+      await itemStorage.put('authCredentialSalt', authCredentialSalt);
+    }
+
     // `setCredentials` needs to be called
     // before `saveIdentifyWithAttributes` since `saveIdentityWithAttributes`
     // indirectly calls `ConversationController.getConversationId()` which
@@ -1255,7 +1362,7 @@ export default class AccountManager extends EventTarget {
     await itemStorage.user.setCredentials({
       aci: ourAci,
       pni: ourPni,
-      number,
+      number: options.number,
       deviceId,
       deviceName: options.deviceName,
       password,
@@ -1269,7 +1376,7 @@ export default class AccountManager extends EventTarget {
     window.ConversationController.maybeMergeContacts({
       aci: ourAci,
       pni: ourPni,
-      e164: number,
+      e164: options.number,
       reason: 'createAccount',
     });
 
@@ -1287,10 +1394,12 @@ export default class AccountManager extends EventTarget {
         ...identityAttrs,
         publicKey: aciKeyPair.publicKey.serialize(),
       }),
-      signalProtocolStore.saveIdentityWithAttributes(ourPni, {
-        ...identityAttrs,
-        publicKey: pniKeyPair.publicKey.serialize(),
-      }),
+      options.hasE164 && ourPni
+        ? signalProtocolStore.saveIdentityWithAttributes(ourPni, {
+            ...identityAttrs,
+            publicKey: options.pniKeyPair.publicKey.serialize(),
+          })
+        : Promise.resolve(),
     ]);
 
     const identityKeyMap = itemStorage.get('identityKeyMap') || {};
@@ -1299,14 +1408,20 @@ export default class AccountManager extends EventTarget {
       pubKey: aciKeyPair.publicKey.serialize(),
       privKey: aciKeyPair.privateKey.serialize(),
     };
-    identityKeyMap[ourPni] = {
-      pubKey: pniKeyPair.publicKey.serialize(),
-      privKey: pniKeyPair.privateKey.serialize(),
-    };
+    if (options.hasE164) {
+      strictAssert(ourPni != null, 'Expected pni');
+      identityKeyMap[ourPni] = {
+        pubKey: options.pniKeyPair.publicKey.serialize(),
+        privKey: options.pniKeyPair.privateKey.serialize(),
+      };
+    }
 
     const registrationIdMap = itemStorage.get('registrationIdMap') || {};
     registrationIdMap[ourAci] = registrationId;
-    registrationIdMap[ourPni] = pniRegistrationId;
+    if (ourPni != null) {
+      strictAssert(pniRegistrationId != null, 'Expected pni registration id');
+      registrationIdMap[ourPni] = pniRegistrationId;
+    }
 
     await itemStorage.put('identityKeyMap', identityKeyMap);
     await itemStorage.put('registrationIdMap', registrationIdMap);
@@ -1315,6 +1430,10 @@ export default class AccountManager extends EventTarget {
     const me = window.ConversationController.getOurConversationOrThrow();
     await me.setProfileKey(Bytes.toBase64(profileKey), {
       reason: 'registration',
+    });
+    window.SignalCI?.handleEvent('setProfileKey', {
+      profileKeyBase64: Bytes.toBase64(profileKey),
+      reason: 'AccountManager.doCreateAccount',
     });
     await me.updateVerified();
 
@@ -1342,8 +1461,10 @@ export default class AccountManager extends EventTarget {
 
     await itemStorage.put('read-receipt-setting', readReceipts);
 
-    const regionCode = getRegionCodeForNumber(number);
-    await itemStorage.put('regionCode', regionCode);
+    if (options.number != null) {
+      const regionCode = getRegionCodeForNumber(options.number);
+      await itemStorage.put('regionCode', regionCode);
+    }
     await signalProtocolStore.hydrateCaches();
 
     await signalProtocolStore.storeSignedPreKey(
@@ -1351,32 +1472,40 @@ export default class AccountManager extends EventTarget {
       aciSignedPreKey.keyId,
       aciSignedPreKey.keyPair
     );
-    await signalProtocolStore.storeSignedPreKey(
-      ourPni,
-      pniSignedPreKey.keyId,
-      pniSignedPreKey.keyPair
-    );
     await signalProtocolStore.storeKyberPreKeys(ourAci, [
       kyberPreKeyToStoredSignedPreKey(aciPqLastResortPreKey, ourAci),
     ]);
-    await signalProtocolStore.storeKyberPreKeys(ourPni, [
-      kyberPreKeyToStoredSignedPreKey(pniPqLastResortPreKey, ourPni),
-    ]);
-
     await this._confirmKeys(
       {
-        pqLastResortPreKey: keysToUpload.aciPqLastResortPreKey,
-        signedPreKey: keysToUpload.aciSignedPreKey,
+        pqLastResortPreKey: aciKeysToUpload.aciPqLastResortPreKey,
+        signedPreKey: aciKeysToUpload.aciSignedPreKey,
       },
       ServiceIdKind.ACI
     );
-    await this._confirmKeys(
-      {
-        pqLastResortPreKey: keysToUpload.pniPqLastResortPreKey,
-        signedPreKey: keysToUpload.pniSignedPreKey,
-      },
-      ServiceIdKind.PNI
-    );
+
+    if (pniKeysToUpload != null) {
+      strictAssert(ourPni != null, 'Must have PNI');
+      strictAssert(pniKeysToSave != null, 'Must have PNI keys to save');
+      await signalProtocolStore.storeSignedPreKey(
+        ourPni,
+        pniKeysToSave.pniSignedPreKey.keyId,
+        pniKeysToSave.pniSignedPreKey.keyPair
+      );
+      await signalProtocolStore.storeKyberPreKeys(ourPni, [
+        kyberPreKeyToStoredSignedPreKey(
+          pniKeysToSave.pniPqLastResortPreKey,
+          ourPni
+        ),
+      ]);
+
+      await this._confirmKeys(
+        {
+          pqLastResortPreKey: pniKeysToUpload.pniPqLastResortPreKey,
+          signedPreKey: pniKeysToUpload.pniSignedPreKey,
+        },
+        ServiceIdKind.PNI
+      );
+    }
 
     const uploadKeys = async (kind: ServiceIdKind) => {
       try {
@@ -1397,7 +1526,7 @@ export default class AccountManager extends EventTarget {
 
     await Promise.all([
       uploadKeys(ServiceIdKind.ACI),
-      uploadKeys(ServiceIdKind.PNI),
+      options.hasE164 ? uploadKeys(ServiceIdKind.PNI) : undefined,
     ]);
 
     return result;
@@ -1480,6 +1609,7 @@ export default class AccountManager extends EventTarget {
 
   async #registrationDone(): Promise<void> {
     log.info('registration done');
+    await markDone();
     this.dispatchEvent(new Event('endRegistration'));
   }
 
@@ -1489,7 +1619,7 @@ export default class AccountManager extends EventTarget {
   ): Promise<void> {
     const logId = `AccountManager.setPni(${pni})`;
 
-    const oldPni = itemStorage.user.getPni();
+    const oldPni = itemStorage.user.getOptionalPni();
     if (oldPni === pni && !keyMaterial) {
       return;
     }

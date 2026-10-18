@@ -12,7 +12,7 @@ import { AxoConfirmDialog } from '../../../axo/AxoConfirmDialog.dom.tsx';
 import { AxoAlertDialog } from '../../../axo/AxoAlertDialog.dom.tsx';
 import { AxoButton } from '../../../axo/AxoButton.dom.tsx';
 import { AxoDropdownMenu } from '../../../axo/AxoDropdownMenu.dom.tsx';
-import { AxoTextField } from '../../../axo/AxoTextField.dom.tsx';
+import { AxoPasswordField } from '../../../axo/fields/AxoPasswordField.dom.tsx';
 import {
   Buttons,
   Container,
@@ -32,8 +32,11 @@ import type {
   startConfirmingPIN as doStartConfirmingPIN,
 } from '../../../state/ducks/standaloneInstaller.preload.ts';
 import { openLinkInWebBrowser } from '../../../util/openLinkInWebBrowser.dom.ts';
-
-const PIN_LENGTH_MINIMUM = 4;
+import {
+  PIN_LENGTH_MINIMUM,
+  PIN_MAX_BYTES,
+  PIN_MAX_GRAPHEMES,
+} from './VerifyPIN.dom.tsx';
 
 export function CreatePINScreen({
   completeRegistration,
@@ -127,19 +130,21 @@ export function CreatePINScreen({
           </div>
         }
       >
-        <AxoTextField.Root width="lg">
-          <AxoTextField.Input
+        <AxoPasswordField.Root
+          maxBytes={PIN_MAX_BYTES}
+          maxGraphemes={PIN_MAX_GRAPHEMES}
+          onValueChange={onChangePIN}
+          value={pin}
+        >
+          <AxoPasswordField.Input
             autoFocus
-            maxBytes={10}
-            maxGraphemes={10}
-            onValueChange={onChangePIN}
+            autoComplete="new-password"
             placeholder={i18n(
               'icu:StandaloneRegistration--CreatePIN--placeholder'
             )}
-            type="password"
-            value={pin}
           />
-        </AxoTextField.Root>
+          <AxoPasswordField.Reveal />
+        </AxoPasswordField.Root>
       </InputContainer>
       <Spacer className={tw('grow')} />
       <Buttons>
