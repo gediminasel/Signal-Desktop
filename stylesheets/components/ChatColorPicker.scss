@@ -7,24 +7,7 @@
 .ChatColorPicker {
   $bubble-size: 52px;
 
-  &__container {
-    max-width: 748px;
-    width: 100%;
-    margin-block: 0;
-    margin-inline: auto;
-
-    hr {
-      @include mixins.light-theme {
-        border-color: variables.$color-gray-15;
-      }
-
-      @include mixins.dark-theme {
-        border-color: variables.$color-gray-75;
-      }
-    }
-  }
-
-  &__modal__body.module-Modal__body {
+  &__modal .module-Modal__body {
     overflow-x: hidden;
   }
 
@@ -42,6 +25,7 @@
     align-items: center;
     display: flex;
     justify-content: center;
+    background: var(--chat-color-picker-bg);
     @include mixins.color-bubble($bubble-size);
 
     &--selected {
@@ -54,6 +38,9 @@
 
     &:focus {
       border-color: variables.$color-ultramarine;
+    }
+
+    &:focus-visible {
       outline: none;
     }
 

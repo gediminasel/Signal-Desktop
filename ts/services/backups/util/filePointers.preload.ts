@@ -5,9 +5,11 @@ import { BackupLevel } from '@signalapp/libsignal-client/zkgroup.js';
 import {
   APPLICATION_OCTET_STREAM,
   stringToMIMEType,
+  isAudio,
 } from '../../../types/MIME.std.ts';
 import type { AttachmentType } from '../../../types/Attachment.std.ts';
 import { doesAttachmentExist } from '../../../util/migrations.preload.ts';
+import { DurationInSeconds } from '../../../util/durations/index.std.ts';
 import {
   hasRequiredInformationForLocalBackup,
   hasRequiredInformationForRemoteBackup,
@@ -32,6 +34,7 @@ import {
   type BackupCdnInfoType,
   getLocalBackupFileNameForAttachment,
   getLocalBackupFileName,
+  getPlaintextExportFileNameForAttachment,
 } from './mediaId.preload.ts';
 import { missingCaseError } from '../../../util/missingCaseError.std.ts';
 import { bytesToUuid } from '../../../util/uuidToBytes.std.ts';
@@ -62,6 +65,8 @@ export function convertFilePointerToAttachment(
     blurHash,
     incrementalMac,
     incrementalMacChunkSize,
+    audioWaveform,
+    audioDurationSeconds,
     locatorInfo,
   } = filePointer;
   const doCreateName = testDependencies?._createName ?? createName;
@@ -78,6 +83,12 @@ export function convertFilePointerToAttachment(
     blurHash: blurHash ?? undefined,
     incrementalMac: undefined,
     chunkSize: undefined,
+    audioWaveform:
+      audioWaveform == null ? undefined : Array.from(audioWaveform),
+    duration:
+      audioDurationSeconds == null
+        ? undefined
+        : DurationInSeconds.fromSeconds(audioDurationSeconds),
     downloadPath: doCreateName(),
   };
 
@@ -231,6 +242,13 @@ export async function getFilePointerForAttachment({
     blurHash: attachment.blurHash ?? null,
     incrementalMac: null,
     incrementalMacChunkSize: null,
+    audioWaveform:
+      attachment.audioWaveform == null
+        ? null
+        : new Uint8Array(attachment.audioWaveform),
+    audioDurationSeconds: isAudio(attachment.contentType)
+      ? (attachment.duration ?? null)
+      : null,
     locatorInfo: null,
   };
 
@@ -259,9 +277,9 @@ export async function getFilePointerForAttachment({
     ? await getBackupCdnInfo(remoteMediaId.string)
     : { isInBackupTier: false };
 
+  const isPlaintextExport = backupOptions.type === 'plaintext-export';
   const isLocalBackup =
-    backupOptions.type === 'local-encrypted' ||
-    backupOptions.type === 'plaintext-export';
+    backupOptions.type === 'local-encrypted' || isPlaintextExport;
   filePointer.locatorInfo = getLocatorInfoForAttachment({
     attachment,
     backupOptions,
@@ -277,8 +295,10 @@ export async function getFilePointerForAttachment({
       return {
         filePointer,
         backupJob: {
-          isPlaintextExport: backupOptions.type === 'plaintext-export',
-          mediaName: getLocalBackupFileNameForAttachment(attachment),
+          isPlaintextExport,
+          mediaName: isPlaintextExport
+            ? getPlaintextExportFileNameForAttachment(attachment)
+            : getLocalBackupFileNameForAttachment(attachment),
           type: 'local',
           data: {
             contentType: attachment.contentType,

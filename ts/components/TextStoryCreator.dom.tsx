@@ -1,10 +1,18 @@
 // Copyright 2022 Signal Messenger, LLC
 // SPDX-License-Identifier: AGPL-3.0-only
-import { useCallback, useEffect, useRef, useState, type JSX } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type JSX,
+} from 'react';
 import classNames from 'classnames';
 import lodash from 'lodash';
 import { usePopper } from 'react-popper';
 import { FocusScope } from 'react-aria';
+import { tinykeys } from 'tinykeys';
 import type { LinkPreviewForUIType } from '../types/message/LinkPreviews.std.ts';
 import { ThemeType, type LocalizerType } from '../types/Util.std.ts';
 import type { TextAttachmentType } from '../types/Attachment.std.ts';
@@ -152,6 +160,7 @@ export function TextStoryCreator({
   const onTryClose = useCallback(() => {
     confirmDiscardIf(true, onClose);
   }, [confirmDiscardIf, onClose]);
+  // oxlint-disable-next-line react/refs
   tryClose.current = onTryClose;
 
   const [isEditingText, setIsEditingText] = useState(false);
@@ -228,6 +237,7 @@ export function TextStoryCreator({
     const links = findLinks(text);
 
     const shouldApplyLinkPreview = links.includes(linkPreview.url);
+    // oxlint-disable-next-line react/set-state-in-effect
     setLinkPreviewApplied(oldValue => {
       if (oldValue === LinkPreviewApplied.Manual) {
         return oldValue;
@@ -260,38 +270,31 @@ export function TextStoryCreator({
     }
   );
 
+  const onEscapeShortcut = useEffectEvent((event: KeyboardEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (isColorPickerShowing || isEditingText || isLinkPreviewInputShowing) {
+      setIsColorPickerShowing(false);
+      setIsEditingText(false);
+      setIsLinkPreviewInputShowing(false);
+    } else {
+      onTryClose();
+    }
+  });
+
   useEffect(() => {
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        if (
-          isColorPickerShowing ||
-          isEditingText ||
-          isLinkPreviewInputShowing
-        ) {
-          setIsColorPickerShowing(false);
-          setIsEditingText(false);
-          setIsLinkPreviewInputShowing(false);
-        } else {
-          onTryClose();
-        }
-        event.preventDefault();
-        event.stopPropagation();
+    return tinykeys(
+      document,
+      {
+        Escape: onEscapeShortcut,
+      },
+      {
+        capture: true,
+        // Override default ignore so shortcuts work while textboxes are focused
+        ignore: () => false,
       }
-    };
-
-    const useCapture = true;
-    document.addEventListener('keydown', handleEscape, useCapture);
-
-    return () => {
-      document.removeEventListener('keydown', handleEscape, useCapture);
-    };
-  }, [
-    isColorPickerShowing,
-    isEditingText,
-    isLinkPreviewInputShowing,
-    colorPickerPopperButtonRef,
-    onTryClose,
-  ]);
+    );
+  }, []);
 
   useEffect(() => {
     if (!isColorPickerShowing) {
@@ -390,7 +393,7 @@ export function TextStoryCreator({
                 <Slider
                   handleStyle={{ backgroundColor: getRGBA(sliderValue) }}
                   label={getRGBA(sliderValue)}
-                  moduleClassName="HueSlider StoryCreator__tools__tool"
+                  className="HueSlider StoryCreator__tools__tool"
                   onChange={setSliderValue}
                   value={sliderValue}
                 />
@@ -398,37 +401,37 @@ export function TextStoryCreator({
                   i18n={i18n}
                   menuOptions={[
                     {
-                      icon: 'StoryCreator__icon--font-regular',
+                      iconClassName: 'StoryCreator__icon--font-regular',
                       label: i18n('icu:StoryCreator__text--regular'),
                       onClick: () => setTextStyle(TextStyle.Regular),
                       value: TextStyle.Regular,
                     },
                     {
-                      icon: 'StoryCreator__icon--font-bold',
+                      iconClassName: 'StoryCreator__icon--font-bold',
                       label: i18n('icu:StoryCreator__text--bold'),
                       onClick: () => setTextStyle(TextStyle.Bold),
                       value: TextStyle.Bold,
                     },
                     {
-                      icon: 'StoryCreator__icon--font-serif',
+                      iconClassName: 'StoryCreator__icon--font-serif',
                       label: i18n('icu:StoryCreator__text--serif'),
                       onClick: () => setTextStyle(TextStyle.Serif),
                       value: TextStyle.Serif,
                     },
                     {
-                      icon: 'StoryCreator__icon--font-script',
+                      iconClassName: 'StoryCreator__icon--font-script',
                       label: i18n('icu:StoryCreator__text--script'),
                       onClick: () => setTextStyle(TextStyle.Script),
                       value: TextStyle.Script,
                     },
                     {
-                      icon: 'StoryCreator__icon--font-condensed',
+                      iconClassName: 'StoryCreator__icon--font-condensed',
                       label: i18n('icu:StoryCreator__text--condensed'),
                       onClick: () => setTextStyle(TextStyle.Condensed),
                       value: TextStyle.Condensed,
                     },
                   ]}
-                  moduleClassName={classNames('StoryCreator__tools__tool', {
+                  className={classNames('StoryCreator__tools__tool', {
                     'StoryCreator__tools__button--font-regular':
                       textStyle === TextStyle.Regular,
                     'StoryCreator__tools__button--font-bold':
@@ -575,7 +578,7 @@ export function TextStoryCreator({
                     <Input
                       disableSpellcheck
                       i18n={i18n}
-                      moduleClassName="StoryCreator__link-preview-input"
+                      className="StoryCreator__link-preview-input"
                       onChange={setLinkPreviewInputValue}
                       placeholder={i18n(
                         'icu:StoryCreator__link-preview-placeholder'

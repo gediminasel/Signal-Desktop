@@ -3,8 +3,6 @@
 
 import lodash, { type Dictionary } from 'lodash';
 import type { ReadonlyDeep } from 'type-fest';
-import type { ThunkAction } from 'redux-thunk';
-
 import type {
   StickerPackStatusType,
   StickerType as StickerDBType,
@@ -21,19 +19,18 @@ import {
   maybeDeletePack,
 } from '../../types/Stickers.preload.ts';
 import { drop } from '../../util/drop.std.ts';
-import { storageServiceUploadJob } from '../../services/storage.preload.ts';
+import { runStorageServiceUploadJob } from '../../services/storage.preload.ts';
 import { sendStickerPackSync } from '../../shims/textsecure.preload.ts';
 import { trigger } from '../../shims/events.dom.ts';
 import { ERASE_STORAGE_SERVICE } from './user.preload.ts';
 import type { EraseStorageServiceStateAction } from './user.preload.ts';
-
 import { noopAction, type NoopActionType } from './noop.std.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
-import type { StateType as RootStateType } from '../reducer.preload.ts';
 import { getPacks } from '../selectors/stickers.std.ts';
+import type { AsyncStateThunk } from '../types.std.ts';
 
 const { omit, reject } = lodash;
 
@@ -282,7 +279,7 @@ async function doInstallStickerPack(
     actionSource !== 'startup' &&
     wasPreviouslyUninstalled
   ) {
-    storageServiceUploadJob({ reason: 'doInstallServicePack' });
+    runStorageServiceUploadJob({ reason: 'doInstallServicePack' });
   }
 
   const recentStickers = await getRecentStickers();
@@ -340,7 +337,7 @@ async function doUninstallStickerPack(
     actionSource !== 'startup' &&
     changed
   ) {
-    storageServiceUploadJob({ reason: 'doUninstallStickerPack' });
+    runStorageServiceUploadJob({ reason: 'doUninstallStickerPack' });
   }
 
   const recentStickers = await getRecentStickers();
@@ -420,12 +417,7 @@ function setStickerManagerTab(
 
 function updateStickerPacksPositions(
   orderedPackIds: ReadonlyArray<string>
-): ThunkAction<
-  void,
-  RootStateType,
-  unknown,
-  StickerPacksPositionsUpdatedAction
-> {
+): AsyncStateThunk<StickerPacksPositionsUpdatedAction> {
   return async (dispatch, getState) => {
     const packs = getPacks(getState());
     const nextPackPositions = new Array<{ id: string; position: number }>();
@@ -437,7 +429,7 @@ function updateStickerPacksPositions(
     });
     await DataWriter.updateStickerPacksPositions(nextPackPositions);
 
-    storageServiceUploadJob({ reason: 'updateStickerPacksPositions' });
+    runStorageServiceUploadJob({ reason: 'updateStickerPacksPositions' });
     dispatch({
       type: 'stickers/STICKER_PACKS_POSITIONS_UPDATED',
       payload: nextPackPositions,

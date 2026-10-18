@@ -152,6 +152,14 @@ import updateToSchemaVersion1720 from './1720-update-recent-emoji.std.ts';
 import updateToSchemaVersion1730 from './1730-protected-attachments-dedupe-token.std.ts';
 import updateToSchemaVersion1740 from './1740-cleanup-groups.node.ts';
 import updateToSchemaVersion1750 from './1750-fts-url.std.ts';
+import updateToSchemaVersion1760 from './1760-delete-story-reply-attachment.std.ts';
+import updateToSchemaVersion1770 from './1770-add-blocked-at.std.ts';
+import updateToSchemaVersion1780 from './1780-fts-reindex.std.ts';
+import updateToSchemaVersion1790 from './1790-notify-for-mentions-if-muted.std.ts';
+import updateToSchemaVersion1800 from './1800-deleted-fields-for-defunct-call-links.std.ts';
+import updateToSchemaVersion1810 from './1810-sync-conversation-group-id.std.ts';
+import updateToSchemaVersion1820 from './1820-persist-waveform.std.ts';
+import updateToSchemaVersion1830 from './1830-fix-salt-storage.node.ts';
 
 import { DataWriter } from '../Server.node.ts';
 import { strictAssert } from '../../util/assert.std.ts';
@@ -1661,12 +1669,22 @@ export const SCHEMA_VERSIONS: ReadonlyArray<SchemaUpdateType> = [
   { version: 1670, update: updateToSchemaVersion1670 },
   { version: 1680, update: updateToSchemaVersion1680 },
   { version: 1690, update: updateToSchemaVersion1690 },
+
   { version: 1700, update: updateToSchemaVersion1700 },
   { version: 1710, update: updateToSchemaVersion1710 },
   { version: 1720, update: updateToSchemaVersion1720 },
   { version: 1730, update: updateToSchemaVersion1730 },
   { version: 1740, update: updateToSchemaVersion1740 },
   { version: 1750, update: updateToSchemaVersion1750 },
+  { version: 1760, update: updateToSchemaVersion1760 },
+  { version: 1770, update: updateToSchemaVersion1770 },
+  { version: 1780, update: updateToSchemaVersion1780 },
+  { version: 1790, update: updateToSchemaVersion1790 },
+
+  { version: 1800, update: updateToSchemaVersion1800 },
+  { version: 1810, update: updateToSchemaVersion1810 },
+  { version: 1820, update: updateToSchemaVersion1820 },
+  { version: 1830, update: updateToSchemaVersion1830 },
 ];
 
 class DBVersionFromFutureError extends Error {

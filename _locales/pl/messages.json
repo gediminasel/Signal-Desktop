@@ -11,6 +11,9 @@
   "icu:AxoDialog.Close": {
     "messageformat": "Zamknij"
   },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "Pokaż hasło"
+  },
   "icu:AxoTextField.Clear": {
     "messageformat": "Usuń"
   },
@@ -61,6 +64,21 @@
   },
   "icu:Preferences__DonateTitle": {
     "messageformat": "Wesprzyj Signal darowizną"
+  },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "<bold>Łączenie urządzeń</bold> pozwala bezpiecznie korzystać z konta Signal i wiadomości na dodatkowych urządzeniach."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "Możesz połączyć komputer, tablet lub drugi telefon."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "Połączonymi urządzeniami zarządzasz na głównym urządzeniu. Możesz połączyć ze swoim kontem maksymalnie 5 urządzeń."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
+    "messageformat": "Ustawieniami konta i tworzeniem kopii zapasowych możesz zarządzać tylko z poziomu głównego urządzenia."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "Ustawieniami konta i tworzeniem Bezpiecznych kopii zapasowych Signal można zarządzać tylko na głównym urządzeniu."
   },
   "icu:sentMediaQualityStandard": {
     "messageformat": "Standardowa"
@@ -317,9 +335,6 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "Wszystkie czaty"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
-  },
   "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
     "messageformat": "{count, plural, one {{count,number} nieodczytana wiadomość} few {{count,number} nieodczytane wiadomości} many {{count,number} nieodczytanych wiadomości} other {{count,number} nieodczytanej wiadomości}}"
   },
@@ -364,9 +379,6 @@
   },
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "Liczba nieodczytanych wiadomości: {count,number}"
-  },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "Oznaczono jako nieodczytane"
   },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "Czaty"
@@ -635,20 +647,23 @@
   "icu:SafetyNumberNotReady__learn-more": {
     "messageformat": "Dowiedz się więcej"
   },
-  "icu:KeyTransparencyErrorDialog__Title": {
-    "messageformat": "Automatyczna weryfikacja kluczy jest obecnie niedostępna na Twoim urządzeniu. Przesłać dziennik debugowania?"
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "Automatyczna weryfikacja kluczy jest obecnie niedostępna na Twoim urządzeniu. Chcesz przesłać dziennik debugowania, aby pomóc nam udoskonalać usługę?"
   },
-  "icu:KeyTransparencyErrorDialog__Description": {
-    "messageformat": "Dzienniki debugowania ułatwiają nam namierzenie i naprawę błędu. Nie zawierają danych umożliwiających identyfikację."
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "W tym dzienniki debugowania, które ułatwiają nam namierzenie i naprawę błędu. Nie zawierają one danych umożliwiających identyfikację. Udostępnianie dzienników debugowania jest opcjonalne."
   },
-  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label": {
-    "messageformat": "Udostępnij dziennik debugowania"
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "Załącz dzienniki debugowania"
   },
   "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
     "messageformat": "Wyświetl"
   },
   "icu:KeyTransparencyErrorDialog__Submit": {
     "messageformat": "Prześlij"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "Odrzuć"
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal może teraz automatycznie weryfikować szyfrowanie"
@@ -746,11 +761,11 @@
   "icu:maximumAttachments": {
     "messageformat": "Do tej wiadomości nie można dodać więcej załączników."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "Wybrany plik jest za duży, aby załączyć go do wiadomości. Limit rozmiaru to {limit,number}{units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "Nie można wysłać pliku – jest za duży. Maksymalny rozmiar pliku: {limit,number} {units}."
   },
-  "icu:videoFileSizeWarning": {
-    "messageformat": "Wybrany plik wideo jest za duży, aby załączyć go do wiadomości. Limit rozmiaru to {limit,number} {units}."
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "Nie można wysłać wideo – jest za duże. Maksymalny rozmiar pliku wideo: {limit,number} {units}."
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Nie można załadować wybranego załącznika."
@@ -772,6 +787,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "Sprawdź połączenie z internetem."
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "Data na urządzeniu jest niepoprawna. Ustaw poprawną datę oraz godzinę i spróbuj ponownie. Data i godzina na Twoim urządzeniu:"
   },
   "icu:submitDebugLog": {
     "messageformat": "Dziennik debugowania"
@@ -994,6 +1012,9 @@
   },
   "icu:mute": {
     "messageformat": "Wycisz"
+  },
+  "icu:muted": {
+    "messageformat": "Wyciszono"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Nie udało się zaktualizować aplikacji Signal.<retryUpdateButton>Spróbuj ponownie</retryUpdateButton> lub przejdź na stronę {url}, aby zainstalować aktualizację ręcznie. Następnie <contactSupportLink>skontaktuj się z pomocą techniczną</contactSupportLink>"
@@ -1263,7 +1284,7 @@
     "messageformat": "Wszystkie wiadomości z tego czatu zostaną usunięte ze wszystkich Twoich urządzeń."
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
-    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
+    "messageformat": "Wszystkie wiadomości z tego czatu zostaną usunięte ze wszystkich Twoich urządzeń. Wciąż będziesz należeć do tej grupy."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Opuść grupę"
@@ -1457,6 +1478,9 @@
   "icu:ConversationMerge--learn-more": {
     "messageformat": "Dowiedz się więcej"
   },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Message history merged"
+  },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "Wymiana wiadomości z numerem {obsoleteConversationTitle} pozwoliła potwierdzić, że osobą, do której należy ten numer, jest {conversationTitle}. Ten numer jest ukryty."
   },
@@ -1613,9 +1637,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "Odcień skóry emoji"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "Foldery z czatami"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "Dodaj folder z czatami"
   },
@@ -1627,12 +1648,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, one {{chatFoldersCount,number} folder} few {{chatFoldersCount,number} foldery} many {{chatFoldersCount,number} folderów} other {{chatFoldersCount,number} folderu}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "Ustaw"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "Zarządzaj"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "Edytuj folder"
@@ -2386,9 +2401,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "Zweryfikuj numer bezpieczeństwa"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "Macie nowy numer bezpieczeństwa"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "Zmiana numeru bezpieczeństwa"
@@ -3875,20 +3887,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "Zmniejsz podgląd"
   },
-  "icu:calling__change-view": {
-    "messageformat": "Zmień widok"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "Siatka"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "Pasek boczny"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "Osoba mówiąca"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "Widok zmieniony"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "Zmień widok"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "Siatka"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "Pasek boczny"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "Mówca"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "Udostępnij swój ekran"
@@ -3953,23 +3965,47 @@
   "icu:notMuted": {
     "messageformat": "Nie wyciszono"
   },
-  "icu:muteHour": {
-    "messageformat": "Wycisz na godzinę"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "Wycisz na 8 godzin"
-  },
-  "icu:muteDay": {
-    "messageformat": "Wycisz na jeden dzień"
-  },
-  "icu:muteWeek": {
-    "messageformat": "Wycisz na tydzień"
-  },
-  "icu:muteAlways": {
-    "messageformat": "Wycisz na zawsze"
-  },
   "icu:unmute": {
     "messageformat": "Wyłącz wyciszenie"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "Wycisz ten czat na…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 godzinę"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 godzin"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 dzień"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 tydzień"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "Do…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "Zawsze"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "Wybierz datę"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "Wybierz godzinę"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "Wycisz ten czaty do…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "Data"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "Godzina"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "Wszystkie godziny w strefie czasowej {timeZone}"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "Wyciszono na zawsze"
@@ -4877,9 +4913,6 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "Ustawienia czatu"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "Wyłączyć wyciszenie tego czatu?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "Link do grupy"
   },
@@ -5075,6 +5108,9 @@
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "Wyświetl wszystkich"
   },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "Wyszukaj"
+  },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, one {{count,number} wspólna grupa} few {{count,number} wspólne grupy} many {{count,number} wspólnych grup} other {{count,number} wspólnej grupy}}"
   },
@@ -5111,17 +5147,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "Notatka"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "Podczas wyciszenia"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "Wybierz, które powiadomienia mają się wyświetlać, gdy ten czat jest wyciszony."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "Połączenia"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "Dzwoń lub powiadamiaj o rozpoczęciu połączenia, gdy ten czat jest wyciszony."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "Wzmianki"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "Otrzymuj powiadomienia o wzmiankach o Tobie w wyciszonych czatach"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "Powiadamiaj o tym, że ktoś Cię oznaczy (@), gdy ten czat jest wyciszony."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "Zawsze powiadamiaj"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "Odpowiedzi"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "Nie powiadamiaj, jeśli wyciszono"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "Powiadamiaj o tym, że ktoś odpowiedział na Twoją wiadomość, gdy ten czat jest wyciszony."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "Brak"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "Połączenia"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "Wzmianki"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "Odpowiedzi"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "Połączenia, wzmianki"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "Połączenia, odpowiedzi"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "Wzmianki, odpowiedzi"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "Połączenia, wzmianki, odpowiedzi"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "Wybierz, które powiadomienia mają się wyświetlać, gdy czaty są wyciszone."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "Dzwoń lub powiadamiaj, gdy w wyciszonych czatach ktoś rozpocznie połączenie."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "Powiadamiaj, gdy w wyciszonym czacie ktoś Cię oznaczy."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "Powiadamiaj, gdy w wyciszonym czacie ktoś odpowie na Twoją wiadomość."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "Przypomnienia o nieprzeczytanych"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "Od czasu do czasu wysyłaj powiadomienie o nieprzeczytanych wiadomościach, gdy ten czat jest wyciszony."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "Od czasu do czasu wysyłaj powiadomienie o nieprzeczytanych wiadomościach w wyciszonych czatach."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, one {Masz {messageCount,number} nieodczytaną wiadomość od {person1}.} few {Masz {messageCount,number} nieodczytane wiadomości od {person1}.} many {Masz {messageCount,number} nieodczytanych wiadomości od {person1}.} other {Masz {messageCount,number} nieodczytanych wiadomości od {person1}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, one {Masz {messageCount,number} nieodczytaną wiadomość od {person1} i {person2}.} few {Masz {messageCount,number} nieodczytane wiadomości od {person1} i {person2}.} many {Masz {messageCount,number} nieodczytanych wiadomości od {person1} i {person2}.} other {Masz {messageCount,number} nieodczytanych wiadomości od {person1} i {person2}.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, one {Masz {messageCount,number} nieodczytaną wiadomość od {person1}, {person2} i innych osób.} few {Masz {messageCount,number} nieodczytane wiadomości od {person1}, {person2} i innych osób.} many {Masz {messageCount,number} nieodczytanych wiadomości od {person1}, {person2} i innych osób.} other {Masz {messageCount,number} nieodczytanych wiadomości od {person1}, {person2} i innych osób.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, one {Masz {messageCount,number} nieodczytaną wiadomość, w tym {mentionSummary}.} few {Masz {messageCount,number} nieodczytane wiadomości, w tym {mentionSummary}.} many {Masz {messageCount,number} nieodczytanych wiadomości, w tym {mentionSummary}.} other {Masz {messageCount,number} nieodczytanych wiadomości, w tym {mentionSummary}.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, one {Masz {messageCount,number} nieodczytaną wiadomość, w tym {replySummary}.} few {Masz {messageCount,number} nieodczytane wiadomości, w tym {replySummary}.} many {Masz {messageCount,number} nieodczytanych wiadomości, w tym {replySummary}.} other {Masz {messageCount,number} nieodczytanych wiadomości, w tym {replySummary}.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, one {Masz {messageCount,number} nieodczytaną wiadomość.} few {Masz {messageCount,number} nieodczytane wiadomości.} many {Masz {messageCount,number} nieodczytanych wiadomości.} other {Masz {messageCount,number} nieodczytanych wiadomości.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, one {wzmianka o Tobie od {person1}} few {{mentionCount,number} wzmianki o Tobie od {person1}} many {{mentionCount,number} wzmianek o Tobie od {person1}} other {{mentionCount,number} wzmianek o Tobie od {person1}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, one {{mentionCount,number} wzmianka o Tobie od {person1} i {person2}} few {{mentionCount,number} wzmianki o Tobie od {person1} i {person2}} many {{mentionCount,number} wzmianek o Tobie od {person1} i {person2}} other {{mentionCount,number} wzmianek o Tobie od {person1} i {person2}}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, one {{mentionCount,number} wzmianka o Tobie od {person1} i innych osób} few {{mentionCount,number} wzmianki o Tobie od {person1} i innych osób} many {{mentionCount,number} wzmianek o Tobie od {person1} i innych osób} other {{mentionCount,number} wzmianek o Tobie od {person1} i innych osób}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, one {odpowiedź od {person1}} few {{replyCount,number} odpowiedzi od {person1}} many {{replyCount,number} odpowiedzi od {person1}} other {{replyCount,number} odpowiedzi od {person1}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, one {{replyCount,number} odpowiedź od {person1} i {person2}} few {{replyCount,number} odpowiedzi od {person1} i {person2}} many {{replyCount,number} odpowiedzi od {person1} i {person2}} other {{replyCount,number} odpowiedzi od {person1} i {person2}}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, one {{replyCount,number} odpowiedź od {person1} i innych osób} few {{replyCount,number} odpowiedzi od {person1} i innych osób} many {{replyCount,number} odpowiedzi od {person1} i innych osób} other {{replyCount,number} odpowiedzi od {person1} i innych osób}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "Link do grupy skopiowany."
@@ -5143,6 +5272,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "Skopiuj link signal.group do schowka"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "Wyszukaj osoby w grupie"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "Wyszukaj"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "Wyszukaj administratorów"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "Wyszukaj kontakty"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "Filtruj"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "Wszystkie osoby z grupy"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "Administratorzy"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "Kontakty"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "Nic nie znaleziono"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "Nie znaleziono niczego pasującego do hasła „{searchQuery}”"
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "Administrator"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "Wyniki wyszukiwania"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "Dodaj osoby"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "Zaproś do grupy przez link"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "Prośby ({count,number})"
@@ -5429,6 +5600,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "Gdy to zrobisz, możesz dalej wysyłać i otrzymywać wiadomości. Wszystkie wstrzymane wiadomości zostaną automatycznie wysłane."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "Kontynuuj"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "Kontynuować bez weryfikacji?"
@@ -5896,6 +6070,15 @@
   "icu:Preferences__message-audio-description": {
     "messageformat": "Otrzymuj powiadomienia dźwiękowe przy wysyłaniu i odbieraniu wiadomości, gdy wyświetlasz okno czatu."
   },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "Powiadomienia o reakcjach"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "Powiadamiaj, gdy ktoś zareaguje na Twoją wiadomość"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "Konto"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Ogólne"
   },
@@ -5965,6 +6148,42 @@
   "icu:Preferences--system": {
     "messageformat": "System"
   },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "Twój identyfikator Signal Login służy do odzyskiwania i przywracania konta. Przechowuj te kody w bezpiecznym miejscu, na przykład w zaufanym menedżerze haseł. <learnMoreLink>Dowiedz się więcej</learnMoreLink>."
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "Dowiedz się więcej"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "Konto i odzyskiwanie"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "2 kody"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "Twój Signal Login"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "Skopiuj go do bezpiecznego miejsca. Będzie potrzebny do odzyskania konta i danych. Nikomu go nie podawaj."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "Identyfikator konta"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "Kod odzyskiwania"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "Zapisz"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "Korzystasz teraz z połączonego urządzenia"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "Aby zmienić ustawienia konta, otwórz Signal na swoim głównym urządzeniu."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "Powiększenie"
   },
@@ -5995,8 +6214,116 @@
   "icu:Preferences--advanced": {
     "messageformat": "Zaawansowane"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "Treść powiadomień"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "Zmień swój PIN"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "Zmień"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "Utwórz PIN"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "Utwórz"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "PIN Signal"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "Dzięki PIN-owi Twoje dane przechowywane w aplikacji Signal są szyfrowane i tylko Ty masz do nich dostęp. PIN-u nie można odzyskać. PIN pozwoli Ci przywrócić profil, ustawienia i kontakty, gdy ponownie zainstalujesz aplikację. <learnMoreLink>Dowiedz się więcej</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "Zaawansowane ustawienia PIN-u"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "Wyłącz PIN"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "Wyłącz"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "Jeśli wyłączysz PIN, przy ponownej rejestracji w aplikacji Signal stracisz wszystkie dane (chyba że masz utworzoną ręcznie kopię zapasową do przywrócenia). Gdy PIN jest wyłączony, nie można też korzystać z funkcji blokady rejestracji."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "Nie można wyłączyć PIN-u, gdy włączona jest blokada rejestracji"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "Aby wyłączyć PIN, musisz najpierw wyłączyć blokadę rejestracji."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "OK"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "Nie można wyłączyć PIN-u, gdy włączone jest tworzenie kopii zapasowych Signal"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "Aby wyłączyć PIN, musisz najpierw wyłączyć tworzenie kopii zapasowych."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "Włącz PIN"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "Włącz"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "Przypomnienia o PIN-ie"
+  },
+  "icu:Preferences--pin-reminders--description": {
+    "messageformat": "Z czasem będziemy pytać coraz rzadziej"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "Blokada rejestracji"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "Wymagaj PIN-u Signal, aby ponownie zarejestrować numer telefonu w aplikacji."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "Wprowadzanie tekstu"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "Foldery z czatami"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "Pokaż"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "Dźwięki"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title": {
+    "messageformat": "Odznaka aplikacji"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "Licznik nieodczytanych wiadomości"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "Przywróć domyślne ustawienia powiadomień, w tym niestandardowe ustawienia czatów."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "Zresetuj"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "Przywrócić wszystkie ustawienia powiadomień do domyślnych dla wszystkich czatów?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "Zresetuj"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "Licznik nieodczytanych wiadomości"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "Wybierz, czy licznik nieodczytanych ma pokazywać liczbę nieodczytanych wiadomości czy czatów."
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "Nieodczytane wiadomości"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "Nieodczytane czaty"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "Uwzględniaj wyciszone czaty w liczniku aplikacji"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "Liczniki folderów z czatami zawsze uwzględniają wyciszone czaty"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "Wyeksportuj historię czatów"
@@ -6148,9 +6475,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "Profile powiadomień"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "Ustaw"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "Profile powiadomień"
   },
@@ -6162,9 +6486,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "Dodaj lub edytuj profile powiadomień"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, one {1 profil} few {{profileCount,number} profile} many {{profileCount,number} profili} other {{profileCount,number} profilu}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "Utwórz profil"
@@ -6354,6 +6675,9 @@
   },
   "icu:Preferences--blocked-groups": {
     "messageformat": "Zablokowane grupy"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "Zablokowano {blockedAt}"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Bezpieczne kopie zapasowe Signal"
@@ -6562,9 +6886,6 @@
   "icu:Preferences__pnp__row--body": {
     "messageformat": "Zdecyduj, kto może wyświetlić Twój numer telefonu lub użyć go do skontaktowania się z Tobą w aplikacji Signal."
   },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "Zmień…"
-  },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "Kto może wyświetlić mój numer telefonu"
   },
@@ -6613,14 +6934,11 @@
   "icu:Preferences--read-receipts": {
     "messageformat": "Potwierdzenia odczytania"
   },
-  "icu:Preferences--read-receipts--description": {
-    "messageformat": "Jeśli ta opcja jest wyłączona, nie wyświetlą Ci się potwierdzenia odczytania Twoich wiadomości przez inne osoby."
-  },
   "icu:Preferences--typing-indicators": {
     "messageformat": "Wskaźniki pisania"
   },
-  "icu:Preferences--typing-indicators--description": {
-    "messageformat": "Jeśli ta opcja jest wyłączona, nie wyświetlą Ci się wskaźniki pisania wiadomości przez inne osoby."
+  "icu:Preferences--messaging-help": {
+    "messageformat": "Wyświetlaj i udostępniaj, czy wiadomości zostały odczytane i czy są właśnie pisane. Jeśli te opcje są wyłączone, nie będą Ci się wyświetlać potwierdzenia odczytania Twoich wiadomości ani wskaźniki pisania wiadomości przez inne osoby."
   },
   "icu:Preferences--updates": {
     "messageformat": "Aktualizacje"
@@ -6724,11 +7042,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "Wymagana aktualizacja"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "Sprawdzamy dostępność aktualizacji"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Aktualizowanie aplikacji Signal"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "Pobieranie {currentBytes} z {totalBytes} ({percentage,number,percent})…"
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Aby dokończyć synchronizację wiadomości, zaktualizuj aplikację Signal Desktop."
+    "messageformat": "Aby kontynuować, zaktualizuj aplikację Signal Desktop."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Zaktualizuj"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "Przejdź do App Store"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "Wymagana aktualizacja"
@@ -6762,6 +7092,9 @@
   },
   "icu:StandaloneRegistration--PhoneNumber--waiting": {
     "messageformat": "Spróbuj ponownie za {duration}"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "Wybierz kod kraju"
   },
   "icu:StandaloneRegistration--PhoneNumber--placeholder": {
     "messageformat": "Numer telefonu"
@@ -6986,7 +7319,7 @@
     "messageformat": "{triesRemaining, plural, one {PIN niepoprawny. Została Ci {triesRemaining,number} próba.} few {PIN niepoprawny. Zostały Ci {triesRemaining,number} próby.} many {PIN niepoprawny. Zostało Ci {triesRemaining,number} prób.} other {PIN niepoprawny. Zostało Ci {triesRemaining,number} próby.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--just-count": {
-    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+    "messageformat": "{triesRemaining, plural, one {Została {triesRemaining,number} próba.} few {Zostały {triesRemaining,number} próby.} many {Zostało {triesRemaining,number} prób.} other {Zostało {triesRemaining,number} próby.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
     "messageformat": "Potrzebujesz pomocy?"
@@ -7031,7 +7364,7 @@
     "messageformat": "Dowiedz się więcej o kodach PIN"
   },
   "icu:StandaloneRegistration--VerifyPIN--open-menu": {
-    "messageformat": "Open menu"
+    "messageformat": "Otwórz menu"
   },
   "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
     "messageformat": "Pomiń PIN"
@@ -7040,7 +7373,7 @@
     "messageformat": "Pominąć wpisywanie PIN-u?"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
-    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+    "messageformat": "Jeśli nie pamiętasz PIN-u, możesz utworzyć nowy. Pozwoli Ci on się zarejestrować i korzystać ze swojego konta, ale stracisz niektóre zapisane ustawienia, takie jak informacje w profilu. <learnMore>Dowiedz się więcej.</learnMore>"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
     "messageformat": "Pomiń i utwórz nowy PIN"
@@ -7076,7 +7409,7 @@
     "messageformat": "Uwaga"
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
-    "messageformat": "Jeśli wyłączysz PIN, przy ponownej rejestracji w aplikacji Signal stracisz wszystkie dane (chyba że przeniesiesz je z innego urządzenia z systemem iOS). Gdy PIN jest wyłączony, nie można też korzystać z funkcji blokady rejestracji."
+    "messageformat": "Jeśli wyłączysz PIN, przy ponownej rejestracji w aplikacji Signal stracisz wszystkie dane. Gdy PIN jest wyłączony, nie można też korzystać z funkcji blokady rejestracji."
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
     "messageformat": "Wyłącz PIN"
@@ -7284,6 +7617,12 @@
   },
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "Włącz opcję „Signal”"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Zezwól Signal na dostęp do mikrofonu"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Zezwól aplikacji Signal na dostęp do kamery"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Przejdź do ustawień"
@@ -7703,7 +8042,7 @@
     "messageformat": "Relacja"
   },
   "icu:StoryListItem__unhide": {
-    "messageformat": "Pokaż relacje"
+    "messageformat": "Pokazuj relacje"
   },
   "icu:StoryListItem__hide": {
     "messageformat": "Ukryj relacje"
@@ -7825,11 +8164,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "Menu kontekstowe"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "Nazwa użytkownika"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "Nazwa użytkownika"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "Nazwy użytkowników zawsze są parowane z zestawem cyfr."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "Cyfry w nazwie użytkownika"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "Dowiedz się więcej"
@@ -7927,6 +8272,75 @@
   },
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "Odrzuć"
+  },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "Zweryfikuj swój PIN Signal"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "Co jakiś czas prosimy Cię o zweryfikowanie kodu PIN, aby pomóc Ci go zapamiętać."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "Zweryfikuj"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "Nie teraz"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "podanie PIN-u Signal"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "Aby pomóc Ci zapamiętać PIN, będziemy niekiedy o niego pytać, z czasem coraz rzadziej."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "Podaj swój PIN"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "Niepoprawny PIN. Spróbuj ponownie"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "Nie pamiętasz PIN-u?"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "Potwierdź"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "PIN poprawny. Przypomnimy Ci kolejny raz później."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "Zmień swój identyfikator PIN Signal"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "Utwórz PIN Signal"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "Możesz zmienić PIN, pod warunkiem że to urządzenie zostało zarejestrowane. <learnMoreLink>Dowiedz się więcej</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "Dzięki PIN-owi Twoje dane przechowywane w aplikacji Signal są szyfrowane i tylko Ty masz do nich dostęp. PIN pozwoli Ci przywrócić profil, ustawienia i kontakty, gdy ponownie zainstalujesz aplikację. Nie potrzebujesz PIN-u, aby otwierać aplikację. <learnMoreLink>Dowiedz się więcej</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "Potwierdź swój PIN Signal"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "Podaj nowo utworzony PIN."
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "Wprowadź nowy PIN"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "Potwierdź PIN"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "Anuluj"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "Kontynuuj"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "Potwierdź"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "Utworzono nowy PIN."
   },
   "icu:UnsupportedOSWarningDialog__body": {
     "messageformat": "Signal Desktop wkrótce przestanie obsługiwać wersję systemu operacyjnego {OS} zainstalowaną na Twoim komputerze. Aby dalej korzystać z aplikacji Signal, do {expirationDate} zaktualizuj system operacyjny. <learnMoreLink>Dowiedz się więcej</learnMoreLink>"
@@ -8144,12 +8558,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "Odrzuć"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "Wyłączone"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "Włączone"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "Dodaj nazwę połączenia"
   },
@@ -8197,6 +8605,39 @@
   },
   "icu:SaveMultiDialog__title": {
     "messageformat": "Zapisz załączniki"
+  },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Add to a group"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Nickname"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Notes"
+  },
+  "icu:email-v2": {
+    "messageformat": "Email"
+  },
+  "icu:home-v2": {
+    "messageformat": "Home"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Mobile"
+  },
+  "icu:work-v2": {
+    "messageformat": "Work"
+  },
+  "icu:phone-v2": {
+    "messageformat": "Phone"
+  },
+  "icu:address-v2": {
+    "messageformat": "Address"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Co nowego"
@@ -8360,11 +8801,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "Jednorazowo"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Dziękujemy za wsparcie aplikacji Signal. Twoja darowizna wspomaga rozwój otwartoźródłowej technologii, która zapewnia prywatność, chroni wolność słowa i umożliwia bezpieczną komunikację milionom osób na całym świecie. Jeśli mieszkasz w Stanach Zjednoczonych, zachowaj to potwierdzenie, aby uwzględnić wpłatę w zeznaniu podatkowym. Signal Technology Foundation jest organizacją non profit zwolnioną z podatku w USA na podstawie zapisu 501c3 Internal Revenue Code (Kodeksu Podatkowego). Nasz federalny numer identyfikacji podatkowej to 82-4506840."
-  },
   "icu:DonationReceipt__footer-text-v2": {
-    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
+    "messageformat": "Dziękujemy za wsparcie aplikacji Signal. Twoja darowizna wspomaga rozwój otwartoźródłowej technologii, która zapewnia prywatność, chroni wolność słowa i umożliwia bezpieczną komunikację milionom osób na całym świecie. Jeśli mieszkasz w Stanach Zjednoczonych, zachowaj to potwierdzenie, aby uwzględnić darowiznę w zeznaniu podatkowym. Signal Technology Foundation jest organizacją non profit zwolnioną z podatku w USA na podstawie zapisu 501c3 Internal Revenue Code (Kodeksu Podatkowego). Nasz federalny numer identyfikacji podatkowej to 82-4506840. W zamian za tę darowiznę Signal nie przekazał żadnych towarów ani nie świadczył żadnych usług."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "Wpłać darowiznę teraz"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Jesteś offline. Aby przekazać darowiznę, połącz się z internetem."
@@ -8673,16 +9114,19 @@
     "messageformat": "Drobne ulepszenia, poprawki błędów i większa funkcjonalność. Cieszymy się, że korzystasz z aplikacji Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.18--0": {
-    "messageformat": "Od teraz możesz tworzyć ankiety również w czatach prywatnych. Kiedy druga osoba nie może się zdecydować, podsuń jej gotowe opcje w ankiecie – od „pizza czy ramen?” po klasyczne „Podobam Ci się? Tak / Nie / Może”, jak na karteczkach krążących niegdyś po klasie na matmie."
+  "icu:WhatsNew__8.30--0": {
+    "messageformat": "Wprowadziliśmy kilka usprawnień wydajności, dzięki którym procesor mniej się napracuje podczas połączeń wideo."
   },
-  "icu:WhatsNew__8.19--0": {
-    "messageformat": "Administratorzy grup mogą teraz zakończyć czat dzięki nowej opcji „Rozwiąż grupę” w ustawieniach grupy. Po rozwiązaniu grupy należące do niej osoby nie mogą już wysyłać wiadomości, rozpoczynać połączeń ani zapraszać nowych osób. Teraz można mieć pewność, że nikt przez pomyłkę nie wyśle mapki ze wskazówkami dojazdu w grupie z zeszłorocznych wakacji."
+  "icu:WhatsNew__8.30--1": {
+    "messageformat": "Dodaliśmy też wygodny skrót do ustawień systemowych Windows. Pojawi się, gdy spróbujesz dołączyć do połączenia wideo, a aplikacja Signal nie będzie miała dostępu do kamery. Teraz od razu zobaczysz, co trzeba zrobić, żeby inni mogli Cię zobaczyć."
   },
-  "icu:WhatsNew__8.20--0": {
-    "messageformat": "Wprowadzamy znikające informacje o połączeniach. Nieodebrane, wychodzące i odebrane połączenia wykonane po zainstalowaniu tej aktualizacji będą teraz automatycznie znikać we wszystkich czatach, w których włączono znikające wiadomości."
+  "icu:WhatsNew__8.32--0": {
+    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
   },
-  "icu:WhatsNew__8.20--1": {
-    "messageformat": "Od teraz możesz zmieniać kolejność zainstalowanych pakietów naklejek, dzięki czemu szybciej znajdziesz te, których używasz najchętniej."
+  "icu:WhatsNew__8.32--1": {
+    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
+  },
+  "icu:WhatsNew__8.32--2": {
+    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
   }
 }

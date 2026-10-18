@@ -59,27 +59,36 @@ describe('storage service', function (this: Mocha.Suite) {
       debug('archiving conversation on desktop');
       {
         const state = await phone.expectStorageState('consistency check');
-
         await leftPane.locator(`[data-testid="${testid}"]`).click();
 
         await conversationStack
           .getByRole('button', { name: 'More Info' })
           .click();
 
-        await window.getByRole('menuitem', { name: 'Archive' }).click();
+        await window
+          .getByRole('menuitem', { name: 'Archive', exact: true })
+          .click();
 
-        const newState = await phone.waitForStorageState({
+        await phone.waitForStorageState({
           after: state,
+          predicate: storageState => {
+            if (kind === 'contact') {
+              return storageState.getContact(first)?.archived === true;
+            }
+
+            return storageState.getGroup(group)?.archived === true;
+          },
         });
-
-        const record =
-          kind === 'contact'
-            ? newState.getContact(first)
-            : newState.getGroup(group);
-
-        assert.ok(record, 'contact record not found');
-        assert.ok(record?.archived, 'contact archived');
       }
+
+      debug('attempting unarchive');
+      await leftPane.getByLabel('Archived Chats').click();
+
+      await leftPane.locator(`[data-testid="${testid}"]`).click();
+
+      await conversationStack
+        .getByRole('button', { name: 'More Info' })
+        .click();
 
       debug('updating contact on phone without sync message');
       let archivedVersion: bigint;
@@ -97,15 +106,6 @@ describe('storage service', function (this: Mocha.Suite) {
         newState = await phone.setStorageState(newState);
         archivedVersion = newState.version;
       }
-
-      debug('attempting unarchive');
-      await leftPane.getByLabel('Archived Chats').click();
-
-      await leftPane.locator(`[data-testid="${testid}"]`).click();
-
-      await conversationStack
-        .getByRole('button', { name: 'More Info' })
-        .click();
 
       await window.getByRole('menuitem', { name: 'Unarchive' }).click();
 
@@ -152,13 +152,15 @@ describe('storage service', function (this: Mocha.Suite) {
         .getByRole('button', { name: 'More Info' })
         .click();
 
-      await window.getByRole('menuitem', { name: 'Pin chat' }).click();
+      await window
+        .getByRole('menuitem', { name: 'Pin chat', exact: true })
+        .click();
 
-      const newState = await phone.waitForStorageState({
+      assert.isFalse(state.isPinned(second));
+      await phone.waitForStorageState({
         after: state,
+        predicate: storageState => storageState.isPinned(second),
       });
-
-      assert(newState.isPinned(second));
     }
 
     debug('updating pins on phone without sync message');
@@ -213,21 +215,24 @@ describe('storage service', function (this: Mocha.Suite) {
         .locator('input[name=replies-reactions]')
         .click();
 
-      const newState = await phone.waitForStorageState({
+      await phone.waitForStorageState({
         after: state,
+        predicate: storageState => {
+          const updatedList = storageState.findRecord(
+            (
+              record
+            ): record is StorageStateRecord<{
+              record: 'storyDistributionList';
+              storyDistributionList: Proto.StoryDistributionListRecord.Params;
+            }> => {
+              return record.type === IdentifierType.STORY_DISTRIBUTION_LIST;
+            }
+          );
+          return (
+            updatedList?.record.storyDistributionList.allowsReplies === false
+          );
+        },
       });
-
-      const updatedList = newState.findRecord(
-        (
-          record
-        ): record is StorageStateRecord<{
-          record: 'storyDistributionList';
-          storyDistributionList: Proto.StoryDistributionListRecord.Params;
-        }> => {
-          return record.type === IdentifierType.STORY_DISTRIBUTION_LIST;
-        }
-      );
-      assert.isFalse(updatedList?.record.storyDistributionList.allowsReplies);
     }
 
     debug('updating distribution list on phone without sync');
@@ -280,9 +285,12 @@ describe('storage service', function (this: Mocha.Suite) {
     assert.exists(roomId, 'Call link roomId should exist');
 
     debug('Waiting for storage update');
-    state = await phone.waitForStorageState({ after: state });
-
-    assert.exists(state.findRecord(getCallLinkRecordPredicate(roomId)));
+    state = await phone.waitForStorageState({
+      after: state,
+      predicate: storageState => {
+        return storageState.hasRecord(getCallLinkRecordPredicate(roomId));
+      },
+    });
 
     debug('Updating storage without sync');
     const deletedAt = bootstrap.getTimestamp();
@@ -316,13 +324,16 @@ describe('storage service', function (this: Mocha.Suite) {
     assert.exists(otherRoomId, 'Call link roomId should exist');
 
     debug('Waiting for storage update');
-    state = await phone.waitForStorageState({ after: state });
+    state = await phone.waitForStorageState({
+      after: state,
+      predicate: storageState => {
+        return (
+          storageState.findRecord(getCallLinkRecordPredicate(roomId))?.record
+            .callLink.deletedAtTimestampMs === BigInt(deletedAt)
+        );
+      },
+    });
 
-    assert.strictEqual(
-      state.findRecord(getCallLinkRecordPredicate(roomId))?.record.callLink
-        .deletedAtTimestampMs,
-      BigInt(deletedAt)
-    );
     assert.exists(state.findRecord(getCallLinkRecordPredicate(otherRoomId)));
   });
 });

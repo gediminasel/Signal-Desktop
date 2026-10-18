@@ -11,6 +11,9 @@
   "icu:AxoDialog.Close": {
     "messageformat": "Kapat"
   },
+  "icu:AxoPasswordField.Reveal": {
+    "messageformat": "Parolayı Göster"
+  },
   "icu:AxoTextField.Clear": {
     "messageformat": "Kaldır"
   },
@@ -61,6 +64,21 @@
   },
   "icu:Preferences__DonateTitle": {
     "messageformat": "Signal'e Bağış Yap"
+  },
+  "icu:LinkedDevicesOnboardingDialog__description": {
+    "messageformat": "<bold>Bağlı Cihazlar</bold>, eklediğin diğer cihazlardan Signal hesabına ve mesajlarına güvenli bir şekilde erişmeni sağlar."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--1": {
+    "messageformat": "Bir masaüstü, tablet veya ilave telefon bağlayabilirsin."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--2": {
+    "messageformat": "Ana cihazın, bağlı cihazları yönetir ve en fazla 5 cihaz bağlayabilirsin."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
+    "messageformat": "Hesap ayarları ve yedeklemeler yalnızca ana cihazından yönetilebilir."
+  },
+  "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
+    "messageformat": "Hesap ayarları ve Signal Güvenli Yedeklemeler yalnızca ana cihazından yönetilebilir."
   },
   "icu:sentMediaQualityStandard": {
     "messageformat": "Standart"
@@ -317,9 +335,6 @@
   "icu:LeftPaneChatFolders__ItemLabel--All": {
     "messageformat": "Tüm sohbetler"
   },
-  "icu:LeftPaneChatFolders__ItemUnreadBadge__MaxCount": {
-    "messageformat": "{maxCount,number}+"
-  },
   "icu:LeftPaneChatFolders__ItemUnreadBadge__AccessibleLabel": {
     "messageformat": "{count, plural, one {{count,number} okunmamış ileti} other {{count,number} okunmamış ileti}}"
   },
@@ -364,9 +379,6 @@
   },
   "icu:NavTabs__ItemIconLabel--UnreadCount": {
     "messageformat": "{count,number} okunmamış"
-  },
-  "icu:NavTabs__ItemIconLabel--MarkedUnread": {
-    "messageformat": "Okunmadı olarak işaretlendi"
   },
   "icu:NavTabs__ItemLabel--Chats": {
     "messageformat": "Sohbetler"
@@ -635,20 +647,23 @@
   "icu:SafetyNumberNotReady__learn-more": {
     "messageformat": "Dahasını öğrenin"
   },
-  "icu:KeyTransparencyErrorDialog__Title": {
-    "messageformat": "Otomatik Anahtar Doğrulama şu anda cihazında kullanılamıyor. Hata ayıklama günlüğü gönderilsin mi?"
+  "icu:KeyTransparencyErrorDialog__Title-v2": {
+    "messageformat": "Otomatik Anahtar Doğrulama şu anda cihazında kullanılamıyor. Gelişmemize yardımcı olmak için bir rapor göndermek ister misin?"
   },
-  "icu:KeyTransparencyErrorDialog__Description": {
-    "messageformat": "Hata ayıklama günlükleri, sorunu teşhis etmemize ve düzeltmemize yardımcı olur ve tanımlayıcı bilgiler içermezler."
+  "icu:KeyTransparencyErrorDialog__Description-v2": {
+    "messageformat": "Hata ayıklama günlüklerin dahil olmak üzere bu günlükler, sorunu teşhis etmemize ve düzeltmemize yardımcı olur ve tanımlayıcı bilgiler içermezler. Paylaşım isteğe bağlıdır."
   },
-  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label": {
-    "messageformat": "Hata ayıklama günlüğünü paylaş"
+  "icu:KeyTransparencyErrorDialog__ShareDebugLog__Label-v2": {
+    "messageformat": "Hata ayıklama günlüğü eklensin"
   },
   "icu:KeyTransparencyErrorDialog__ShareDebugLog__ViewButton": {
     "messageformat": "Görüntüle"
   },
   "icu:KeyTransparencyErrorDialog__Submit": {
     "messageformat": "Gönder"
+  },
+  "icu:KeyTransparencyErrorDialog__Cancel": {
+    "messageformat": "Hayır teşekkürler"
   },
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal artık şifrelemeyi otomatik olarak doğrulayabiliyor"
@@ -746,11 +761,11 @@
   "icu:maximumAttachments": {
     "messageformat": "Bu iletiye daha fazla eklenti ekleyemezsiniz."
   },
-  "icu:fileSizeWarning": {
-    "messageformat": "Üzgünüz, seçilen dosya ileti boyutu kısıtlamalarını aşıyor. {limit,number} {units}"
+  "icu:fileTooLargeWarning": {
+    "messageformat": "Bu dosya gönderilemiyor çünkü çok büyük. En fazla {limit,number}{units} büyüklüğünde bir dosya gönderebilirsin."
   },
-  "icu:videoFileSizeWarning": {
-    "messageformat": "Üzgünüz, seçilen video dosyası mesaj boyutu kısıtlamalarını aşıyor. {limit,number}{units}"
+  "icu:videoFileTooLargeWarning": {
+    "messageformat": "Bu video dosyası gönderilemiyor çünkü çok büyük. En fazla {limit,number}{units} büyüklüğünde bir dosya gönderebilirsin."
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Seçilen eklenti yüklenemedi."
@@ -772,6 +787,9 @@
   },
   "icu:checkNetworkConnection": {
     "messageformat": "Ağ bağlantınızı kontrol edin."
+  },
+  "icu:clockSkewDetected": {
+    "messageformat": "Cihaz tarihin hatalı. Saatini ayarlayıp tekrar dene. Cihaz tarihin ve saatin:"
   },
   "icu:submitDebugLog": {
     "messageformat": "Hata ayıklama günlüğü"
@@ -994,6 +1012,9 @@
   },
   "icu:mute": {
     "messageformat": "Sessiz"
+  },
+  "icu:muted": {
+    "messageformat": "Sessize alındı"
   },
   "icu:cannotUpdateDetail-v2": {
     "messageformat": "Signal güncellenemedi. <retryUpdateButton>Güncellemeyi yeniden dene</retryUpdateButton> ya da el ile kurmak için {url} adresini ziyaret et. Ardından bu sorun hakkında <contactSupportLink>destek ile iletişime geç</contactSupportLink>"
@@ -1263,7 +1284,7 @@
     "messageformat": "Bu sohbetteki tüm mesajlar tüm cihazlardan silinecektir."
   },
   "icu:ConversationHeader__DeleteConversationConfirmation__description-with-sync--still-member": {
-    "messageformat": "All messages in this chat will be deleted from all your devices. You will still be a member of this group."
+    "messageformat": "Bu sohbetteki tüm mesajlar tüm cihazlarından silinecektir. Halen bu grubun bir üyesi olacaksın."
   },
   "icu:ConversationHeader__ContextMenu__LeaveGroupAction__title": {
     "messageformat": "Gruptan ayrıl"
@@ -1457,6 +1478,9 @@
   "icu:ConversationMerge--learn-more": {
     "messageformat": "Daha Fazlasını Öğren"
   },
+  "icu:ConversationMerge--explainer-dialog--label": {
+    "messageformat": "Message history merged"
+  },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "{obsoleteConversationTitle} ile mesajlaştıktan sonra bu numaranın {conversationTitle} adlı ait olduğunu öğrenmiş oldun. Bu kişinin telefon numarası gizlidir."
   },
@@ -1613,9 +1637,6 @@
   "icu:Preferences__EmojiSkinToneDefaultSetting__Label": {
     "messageformat": "Emoji ten rengi"
   },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__Title": {
-    "messageformat": "Sohbet klasörleri"
-  },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Title": {
     "messageformat": "Sohbet klasörü ekle"
   },
@@ -1627,12 +1648,6 @@
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Description--WithChatFolders": {
     "messageformat": "{chatFoldersCount, plural, one {{chatFoldersCount,number} klasör} other {{chatFoldersCount,number} klasör}}"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button": {
-    "messageformat": "Ayarla"
-  },
-  "icu:Preferences__ChatsPage__ChatFoldersSection__AddChatFolderItem__Button--WithChatFolders": {
-    "messageformat": "Yönet"
   },
   "icu:Preferences__ChatsPage__ChatFoldersSection__ChatFolderItem__ContextMenu__EditFolder": {
     "messageformat": "Klasörü düzenle"
@@ -2386,9 +2401,6 @@
   },
   "icu:SafetyNumberModal__title": {
     "messageformat": "Güvenlik Numarasını Doğrula"
-  },
-  "icu:safetyNumberChanged": {
-    "messageformat": "Güvenlik Numarası değişti"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "Güvenlik Numarası Değişiklikleri"
@@ -3875,20 +3887,20 @@
   "icu:calling__preview--minimize": {
     "messageformat": "Ön izlemeyi küçült"
   },
-  "icu:calling__change-view": {
-    "messageformat": "Görünümü değiştir"
-  },
-  "icu:calling__view_mode--paginated": {
-    "messageformat": "Izgara görünümü"
-  },
-  "icu:calling__view_mode--overflow": {
-    "messageformat": "Kenar çubuğu görünümü"
-  },
-  "icu:calling__view_mode--speaker": {
-    "messageformat": "Konuşmacı görünümü"
-  },
   "icu:calling__view_mode--updated": {
     "messageformat": "Görünüm güncellendi"
+  },
+  "icu:calling__change-layout": {
+    "messageformat": "Düzeni değiştir"
+  },
+  "icu:calling__layout--paginated": {
+    "messageformat": "Izgara"
+  },
+  "icu:calling__layout--overflow": {
+    "messageformat": "Kenar çubuğu"
+  },
+  "icu:calling__layout--speaker": {
+    "messageformat": "Konuşmacı"
   },
   "icu:calling__SelectPresentingSourcesModal--title": {
     "messageformat": "Ekran paylaş"
@@ -3953,23 +3965,47 @@
   "icu:notMuted": {
     "messageformat": "Sessize alınmadı"
   },
-  "icu:muteHour": {
-    "messageformat": "Bir saatliğine sessize al"
-  },
-  "icu:muteEightHours": {
-    "messageformat": "Sekiz saatliğine sessize al"
-  },
-  "icu:muteDay": {
-    "messageformat": "Bir günlüğüne sessize al"
-  },
-  "icu:muteWeek": {
-    "messageformat": "Bir haftalığına sessize al"
-  },
-  "icu:muteAlways": {
-    "messageformat": "Kalıcı olarak sessize al"
-  },
   "icu:unmute": {
     "messageformat": "Sesi aç"
+  },
+  "icu:MuteMenu__label": {
+    "messageformat": "Bu sohbeti sessize al…"
+  },
+  "icu:MuteMenu__hour": {
+    "messageformat": "1 saat"
+  },
+  "icu:MuteMenu__eightHours": {
+    "messageformat": "8 saat"
+  },
+  "icu:MuteMenu__day": {
+    "messageformat": "1 gün"
+  },
+  "icu:MuteMenu__week": {
+    "messageformat": "1 hafta"
+  },
+  "icu:MuteMenu__until": {
+    "messageformat": "Şuna kadar…"
+  },
+  "icu:MuteMenu__always": {
+    "messageformat": "Her zaman"
+  },
+  "icu:DatePicker__popupTitle": {
+    "messageformat": "Bir tarih seç"
+  },
+  "icu:TimePicker__popupTitle": {
+    "messageformat": "Bir saat seç"
+  },
+  "icu:MuteUntilDialog__title": {
+    "messageformat": "Bu sohbeti şu zamana kadar sessize al…"
+  },
+  "icu:MuteUntilDialog__dateLabel": {
+    "messageformat": "Tarih"
+  },
+  "icu:MuteUntilDialog__timeLabel": {
+    "messageformat": "Zaman"
+  },
+  "icu:MuteUntilDialog__timeZoneNote": {
+    "messageformat": "Tüm zamanlar {timeZone} zaman dilimindedir"
   },
   "icu:muteExpirationLabelAlways": {
     "messageformat": "Kalıcı olarak sessize alındı"
@@ -4877,9 +4913,6 @@
   "icu:showConversationDetails--direct": {
     "messageformat": "Sohbet ayarları"
   },
-  "icu:ConversationDetails__unmute--title": {
-    "messageformat": "Bu sohbetin sesi açılsın mı?"
-  },
   "icu:ConversationDetails--group-link": {
     "messageformat": "Grup bağlantısı"
   },
@@ -5075,6 +5108,9 @@
   "icu:ConversationDetailsMembershipList--show-all": {
     "messageformat": "Tümünü gör"
   },
+  "icu:ConversationDetailsMembershipList__Search__AccessibilityLabel": {
+    "messageformat": "Ara"
+  },
   "icu:ConversationDetailsGroups--title": {
     "messageformat": "{count, plural, one {{count,number} ortak grup} other {{count,number} ortak grup}}"
   },
@@ -5111,17 +5147,110 @@
   "icu:EditNicknameAndNoteModal__Note__Placeholder": {
     "messageformat": "Not"
   },
-  "icu:ConversationNotificationsSettings__mentions__label": {
+  "icu:WhileMuted__title": {
+    "messageformat": "Sessizdeyken"
+  },
+  "icu:WhileMuted__description": {
+    "messageformat": "Bu sohbet sessize alındığında gösterilecek bildirimleri seç."
+  },
+  "icu:WhileMuted__calls__title": {
+    "messageformat": "Aramalar"
+  },
+  "icu:WhileMuted__calls__description": {
+    "messageformat": "Bu sohbet sessizdeyken bir arama başlatıldığında, çaldır veya bildirim gönder."
+  },
+  "icu:WhileMuted__mentions__title": {
     "messageformat": "Bahsedilmeler"
   },
-  "icu:ConversationNotificationsSettings__mentions__info": {
-    "messageformat": "Sessize alınan sohbetlerde senden söz edildiğinde bildirim gönderilsin"
+  "icu:WhileMuted__mentions__description": {
+    "messageformat": "Bu sohbet sessize alındığında, senden @bahsedildi ise bildirim gönder."
   },
-  "icu:ConversationNotificationsSettings__mentions__select__always-notify": {
-    "messageformat": "Her zaman bildir"
+  "icu:WhileMuted__replies__title": {
+    "messageformat": "Yanıtlar"
   },
-  "icu:ConversationNotificationsSettings__mentions__select__dont-notify-for-mentions-if-muted": {
-    "messageformat": "Sessizdeyse haber verme"
+  "icu:WhileMuted__replies__description": {
+    "messageformat": "Bu sohbet sessizdeyken birisi mesajını yanıtladığında bildirim gönder."
+  },
+  "icu:WhileMuted__value--none": {
+    "messageformat": "Hiçbiri"
+  },
+  "icu:WhileMuted__value--calls": {
+    "messageformat": "Aramalar"
+  },
+  "icu:WhileMuted__value--mentions": {
+    "messageformat": "Bahsedilmeler"
+  },
+  "icu:WhileMuted__value--replies": {
+    "messageformat": "Yanıtlar"
+  },
+  "icu:WhileMuted__value--calls-mentions": {
+    "messageformat": "Aramalar, bahsetmeler"
+  },
+  "icu:WhileMuted__value--calls-replies": {
+    "messageformat": "Aramalar, yanıtlar"
+  },
+  "icu:WhileMuted__value--mentions-replies": {
+    "messageformat": "Bahsetmeler, yanıtlar"
+  },
+  "icu:WhileMuted__value--calls-mentions-replies": {
+    "messageformat": "Aramalar, bahsetmeler, yanıtlar"
+  },
+  "icu:Preferences__WhileMuted__description": {
+    "messageformat": "Sessize alınan sohbetleri göstermek için bildirimleri seç."
+  },
+  "icu:Preferences__WhileMuted__calls__description": {
+    "messageformat": "Sessize alınmış sohbetlerde, bir arama başlatıldığında çaldır veya bildirim gönder."
+  },
+  "icu:Preferences__WhileMuted__mentions__description": {
+    "messageformat": "Sessize alınmış sohbetlerde, senden bahsedildiğinde bildirim gönder."
+  },
+  "icu:Preferences__WhileMuted__replies__description": {
+    "messageformat": "Sessize alınmış sohbetlerde, birisi mesajını yanıtladığında bildirim gönder."
+  },
+  "icu:UnreadReminders__title": {
+    "messageformat": "Okunmamış hatırlatmalar"
+  },
+  "icu:UnreadReminders__description": {
+    "messageformat": "Bu sohbet sessizdeyken okunmamış mesajlar olduğunda arada bildirim yap."
+  },
+  "icu:Preferences__UnreadReminders__description": {
+    "messageformat": "Sessize alınmış sohbetlerde okunmamış mesajlar olduğunda arada bildirim yap."
+  },
+  "icu:UnreadReminders__notification--messages--1": {
+    "messageformat": "{messageCount, plural, one {{person1} kişisinden {messageCount,number} okunmamış mesajın var.} other {{person1} kişisinden {messageCount,number} okunmamış mesajın var.}}"
+  },
+  "icu:UnreadReminders__notification--messages--2": {
+    "messageformat": "{messageCount, plural, one {{person1} ve {person2} kişilerinden {messageCount,number} okunmamış mesajın var.} other {{person1} ve {person2} kişilerinden {messageCount,number} okunmamış mesajın var.}}"
+  },
+  "icu:UnreadReminders__notification--messages--many": {
+    "messageformat": "{messageCount, plural, one {{person1}, {person2} ve diğer kişilerden {messageCount,number} okunmamış mesajın var.} other {{person1}, {person2} ve diğer kişilerden {messageCount,number} okunmamış mesajın var.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-mentions": {
+    "messageformat": "{messageCount, plural, one {{mentionSummary} dahil {messageCount,number} okunmamış mesajın var.} other {{mentionSummary} dahil {messageCount,number} okunmamış mesajın var.}}"
+  },
+  "icu:UnreadReminders__notification--messages-including-replies": {
+    "messageformat": "{messageCount, plural, one {{replySummary} dahil {messageCount,number} okunmamış mesajın var.} other {{replySummary} dahil {messageCount,number} okunmamış mesajın var.}}"
+  },
+  "icu:UnreadReminders__notification--counts--messages": {
+    "messageformat": "{messageCount, plural, one {{messageCount,number} okunmamış mesajın var.} other {{messageCount,number} okunmamış mesajın var.}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--1": {
+    "messageformat": "{mentionCount, plural, one {{person1} kişisinden bir bahsetme} other {{person1} kişisinden {mentionCount,number} bahsetme}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--2": {
+    "messageformat": "{mentionCount, plural, one {{person1} ve {person2} tarafından {mentionCount,number} senden bahsetme} other {{person1} ve {person2} tarafından {mentionCount,number} senden bahsetme}}"
+  },
+  "icu:UnreadReminders__notification__mentionSummary--many": {
+    "messageformat": "{mentionCount, plural, one {{person1} ve diğerleri tarafından {mentionCount,number} senden bahsetme} other {{person1} ve diğerleri tarafından {mentionCount,number} senden bahsetme}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--1": {
+    "messageformat": "{replyCount, plural, one {{person1} kişisinden bir yanıt} other {{person1} kişisinden {replyCount,number} yanıt}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--2": {
+    "messageformat": "{replyCount, plural, one {{person1} ve {person2} tarafından {replyCount,number} yanıt} other {{person1} ve {person2} tarafından {replyCount,number} yanıt}}"
+  },
+  "icu:UnreadReminders__notification__replySummary--many": {
+    "messageformat": "{replyCount, plural, one {{person1} ve diğerleri tarafından {replyCount,number} yanıt} other {{person1} ve diğerleri tarafından {replyCount,number} yanıt}}"
   },
   "icu:GroupLinkManagement--clipboard": {
     "messageformat": "Grup bağlantısı kopyalandı."
@@ -5143,6 +5272,48 @@
   },
   "icu:GroupLinkManagement__CopyGroupLinkButtonLabel": {
     "messageformat": "signal.group bağlantısını panoya kopyala"
+  },
+  "icu:GroupMembersSearchDialog__DialogTitle": {
+    "messageformat": "Üye ara"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder": {
+    "messageformat": "Ara"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringByAdmins": {
+    "messageformat": "Yöneticileri ara"
+  },
+  "icu:GroupMembersSearchDialog__SearchField__Placeholder--FilteringBySystemContacts": {
+    "messageformat": "Kişileri ara"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Label": {
+    "messageformat": "Filtrele"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__AllMembers": {
+    "messageformat": "Tüm üyeler"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__Admins": {
+    "messageformat": "Yöneticiler"
+  },
+  "icu:GroupMembersSearchDialog__FilterMenu__SystemContacts": {
+    "messageformat": "Kişiler"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithoutSearchQuery": {
+    "messageformat": "Sonuç yok"
+  },
+  "icu:GroupMembersSearchDialog__EmptyState__NoResults--WithSearchQuery": {
+    "messageformat": "\"{searchQuery}\" için sonuç yok"
+  },
+  "icu:GroupMembersSearchDialog__MemberItem__Admin": {
+    "messageformat": "Yönetici"
+  },
+  "icu:GroupMembersSearchDialog__SearchResults__Title": {
+    "messageformat": "Arama Sonuçları"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__AddMembers": {
+    "messageformat": "Üye ekle"
+  },
+  "icu:GroupMembersSearchDialog__BottomActions__InviteViaGroupLink": {
+    "messageformat": "Grup bağlantısıyla davet et"
   },
   "icu:PendingInvites--tab-requests": {
     "messageformat": "İstekler ({count,number})"
@@ -5429,6 +5600,9 @@
   },
   "icu:CaptchaDialog__second-paragraph": {
     "messageformat": "Doğrulamadan sonra, ileti göndermeye devam edebilirsiniz. Tüm duraklatılmış iletiler otomatik olarak gönderilecektir."
+  },
+  "icu:CaptchaDialog__continue": {
+    "messageformat": "Devam"
   },
   "icu:CaptchaDialog--can-close__title": {
     "messageformat": "Doğrulamadan devam et?"
@@ -5896,6 +6070,15 @@
   "icu:Preferences__message-audio-description": {
     "messageformat": "Sohbet sırasında gönderilen ve alınan mesajlar için bir bildirim sesi duyarsın."
   },
+  "icu:Preferences__reaction-notifications-title": {
+    "messageformat": "Tepki bildirimleri"
+  },
+  "icu:Preferences__reaction-notifications-description": {
+    "messageformat": "Birisi mesajına tepki verdiğinde bildirim gönder"
+  },
+  "icu:Preferences__button--account": {
+    "messageformat": "Hesap"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Genel"
   },
@@ -5965,6 +6148,42 @@
   "icu:Preferences--system": {
     "messageformat": "Sistem"
   },
+  "icu:Preferences--signal-login": {
+    "messageformat": "Signal Login"
+  },
+  "icu:Preferences--signal-login-description": {
+    "messageformat": "Hesabını kurtarmak ve geri yüklemek için Signal Login'in kullanılır. Bu anahtarları güvendiğin bir parola yöneticisinde sakla. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>."
+  },
+  "icu:Preferences--signal-login-description--learn-more": {
+    "messageformat": "Daha fazla bilgi"
+  },
+  "icu:Preferences__SignalAccount__label": {
+    "messageformat": "Hesap ve kurtarma"
+  },
+  "icu:Preferences__SignalAccount__description": {
+    "messageformat": "2 anahtar"
+  },
+  "icu:Preferences__SignalAccountKeys__Title": {
+    "messageformat": "Signal Login'in"
+  },
+  "icu:Preferences__SignalAccountKeys__Description": {
+    "messageformat": "Bunu güvenli bir yerde sakla; hesabını ve verilerini kurtarman için giriş bilgilerin gerekir. Kimseyle paylaşma."
+  },
+  "icu:Preferences__SignalAccountKeys__AccountID": {
+    "messageformat": "Hesap Kimliği"
+  },
+  "icu:Preferences__SignalAccountKeys__RecoveryKey": {
+    "messageformat": "Kurtarma anahtarı"
+  },
+  "icu:Preferences__SignalAccountKeys__Save": {
+    "messageformat": "Kaydet"
+  },
+  "icu:Preferences__Account__LinkedDevice__label": {
+    "messageformat": "Bu bir bağlı cihazdır"
+  },
+  "icu:Preferences__Account__LinkedDevice__description": {
+    "messageformat": "Hesap ayarlarını yönetmek için ana cihazında Signal'ı aç."
+  },
   "icu:Preferences--zoom": {
     "messageformat": "Yakınlaştırma seviyesi"
   },
@@ -5995,8 +6214,116 @@
   "icu:Preferences--advanced": {
     "messageformat": "Gelişmiş"
   },
-  "icu:Preferences--notification-content": {
-    "messageformat": "Bildirim içeriği"
+  "icu:Preferences--change-signal-pin": {
+    "messageformat": "PIN'ini değiştir"
+  },
+  "icu:Preferences--change-signal-pin-button": {
+    "messageformat": "Değiştir"
+  },
+  "icu:Preferences--create-signal-pin": {
+    "messageformat": "PIN oluştur"
+  },
+  "icu:Preferences--create-signal-pin-button": {
+    "messageformat": "Oluştur"
+  },
+  "icu:Preferences--signal-pin": {
+    "messageformat": "Signal PIN'i"
+  },
+  "icu:Preferences--signal-pin__footer": {
+    "messageformat": "PIN'ler, Signal'da saklanan bilgilerini yalnızca senin erişebileceğin şekilde şifrelenmiş halde tutar. PIN'in kurtarılamaz. Signal'ı yeniden yüklediğinde; profilin, ayarların ve kişilerin geri yüklenir. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>"
+  },
+  "icu:Preferences--signal-pin-advanced-settings": {
+    "messageformat": "Gelişmiş PIN ayarları"
+  },
+  "icu:Preferences--disable-signal-pin": {
+    "messageformat": "PIN'i devre dışı bırak"
+  },
+  "icu:Preferences--disable-signal-pin--button": {
+    "messageformat": "Devre dışı bırak"
+  },
+  "icu:Preferences--disable-signal-pin--footer": {
+    "messageformat": "PIN'i devre dışı bırakırsan, elle yedekleyip geri yüklemediğin sürece Signal'ı yeniden kaydettiğinde tüm verilerini kaybedersin. PIN devre dışıyken Kaydolma Kilidini açamazsın."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--title": {
+    "messageformat": "PIN'i devre dışı bırakma işlemi kaydolma kilidi nedeniyle başarısız oldu"
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--body": {
+    "messageformat": "PIN'ini devre dışı bırakmadan önce, Kaydolma Kilidini devre dışı bırakmalısın."
+  },
+  "icu:DisableSignalPinErrorDialog--reg-lock--ok": {
+    "messageformat": "TAMAM"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--title": {
+    "messageformat": "PIN'i devre dışı bırakma işlemi yedeklemeler nedeniyle başarısız oldu"
+  },
+  "icu:DisableSignalPinErrorDialog--backups--body": {
+    "messageformat": "PIN'ini devre dışı bırakmadan önce, Yedeklemeleri devre dışı bırakmalısın."
+  },
+  "icu:Preferences--enable-signal-pin": {
+    "messageformat": "PIN'i etkinleştir"
+  },
+  "icu:Preferences--enable-signal-pin--button": {
+    "messageformat": "Etkinleştir"
+  },
+  "icu:Preferences--pin-reminders--header": {
+    "messageformat": "PIN hatırlatıcıları"
+  },
+  "icu:Preferences--pin-reminders--description": {
+    "messageformat": "Zaman geçtikçe daha az sorulacaktır"
+  },
+  "icu:Preferences--registration-lock__label": {
+    "messageformat": "Kaydolma Kilidi"
+  },
+  "icu:Preferences--registration-lock__footer": {
+    "messageformat": "Telefon numaranı Signal ile tekrar kaydetmek için Signal PIN'i istensin."
+  },
+  "icu:Preferences__Chats__TextInputSection__Title": {
+    "messageformat": "Metin girişi"
+  },
+  "icu:Preferences__Chats__ChatFoldersSection__Title": {
+    "messageformat": "Sohbet klasörleri"
+  },
+  "icu:Preferences__Notifications__Show__Label": {
+    "messageformat": "Göster"
+  },
+  "icu:Preferences__Notifications__SoundsSection__Title": {
+    "messageformat": "Sesler"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title": {
+    "messageformat": "Uygulama rozeti"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
+    "messageformat": "Okunmamış rozetler"
+  },
+  "icu:Preferences__Notifications__Reset__title": {
+    "messageformat": "Sohbetlerine özel ayarlar da dahil olmak üzere bildirim ayarlarını varsayılana sıfırla."
+  },
+  "icu:Preferences__Notifications__Reset__button": {
+    "messageformat": "Sıfırla"
+  },
+  "icu:Preferences__Notifications__Reset__modal--body": {
+    "messageformat": "Bildirim ayarlarının tamamı tüm sohbetler için varsayılana sıfırlansın mı?"
+  },
+  "icu:Preferences__Notifications__Reset__modal--confirm": {
+    "messageformat": "Sıfırla"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Label": {
+    "messageformat": "Rozet sayısı"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__Description": {
+    "messageformat": "Rozet sayısı, okunmamış mesaj sayısını ya da okunmamış sohbet sayısını gösteriyorsa seç"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadMessages": {
+    "messageformat": "Okunmamış mesajlar"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__UnreadChats": {
+    "messageformat": "Okunmamış sohbetler"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats": {
+    "messageformat": "Uygulama rozetine sessize alınmış sohbetleri ekle"
+  },
+  "icu:Preferences__Notifications__AppBadgeSection__BadgeCount__MutedChats__description": {
+    "messageformat": "Sohbet klasörü rozetleri daima sessize alınmış sohbetleri içerecek"
   },
   "icu:PlaintextExport--PreferencesRow--Header": {
     "messageformat": "Sohbet geçmişini dışa aktar"
@@ -6148,9 +6475,6 @@
   "icu:NotificationProfiles--setting": {
     "messageformat": "Bildirim profilleri"
   },
-  "icu:NotificationProfiles--setup": {
-    "messageformat": "Ayarla"
-  },
   "icu:NotificationProfiles--title": {
     "messageformat": "Bildirim Profilleri"
   },
@@ -6162,9 +6486,6 @@
   },
   "icu:NotificationProfiles--manage-description": {
     "messageformat": "Bildirim profili ekle veya düzenle"
-  },
-  "icu:NotificationProfiles--manage-profiles": {
-    "messageformat": "{profileCount, plural, one {Bir profil} other {{profileCount,number} profil}}"
   },
   "icu:NotificationProfiles--create": {
     "messageformat": "Profil oluştur"
@@ -6354,6 +6675,9 @@
   },
   "icu:Preferences--blocked-groups": {
     "messageformat": "Engellenen Gruplar"
+  },
+  "icu:Preferences--blocked--blocked-on": {
+    "messageformat": "Engellenme saati: {blockedAt}"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Signal Güvenli Yedeklemeler"
@@ -6562,9 +6886,6 @@
   "icu:Preferences__pnp__row--body": {
     "messageformat": "Telefon numaranı kimlerin görebileceğini ve seninle kimlerin Signal üzerinden iletişim kurabileceğini seç."
   },
-  "icu:Preferences__pnp__row--button": {
-    "messageformat": "Değiştir…"
-  },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "Numaramı kimler görebilir?"
   },
@@ -6613,14 +6934,11 @@
   "icu:Preferences--read-receipts": {
     "messageformat": "Okundu bilgisi"
   },
-  "icu:Preferences--read-receipts--description": {
-    "messageformat": "Devre dışıysa, başkalarının okundu bilgilerini göremezsin."
-  },
   "icu:Preferences--typing-indicators": {
     "messageformat": "Yazma göstergeleri"
   },
-  "icu:Preferences--typing-indicators--description": {
-    "messageformat": "Devre dışıysa, başkalarının yazma göstergelerini göremezsin."
+  "icu:Preferences--messaging-help": {
+    "messageformat": "Mesaj okundu bilgisini ve yazma göstergesini gör ve paylaş. Devre dışı bırakılırsa, diğer kullanıcılardan okundu bilgisi veya yazma göstergesi görmezsin."
   },
   "icu:Preferences--updates": {
     "messageformat": "Güncellemeler"
@@ -6724,11 +7042,23 @@
   "icu:InstallScreenUpdateDialog--update-required__title": {
     "messageformat": "Güncelleme Gerekli"
   },
+  "icu:InstallScreenUpdateDialog--checking-for-updates": {
+    "messageformat": "Güncelleme aranıyor"
+  },
+  "icu:InstallScreenUpdateDialog--updating-signal": {
+    "messageformat": "Signal güncelleniyor"
+  },
+  "icu:InstallScreenUpdateDialog--download-progress": {
+    "messageformat": "{currentBytes} / {totalBytes} ({percentage,number,percent}) indiriliyor..."
+  },
   "icu:InstallScreenUpdateDialog--update-required__body": {
-    "messageformat": "Mesajlarını senkronize etmeyi tamamlamak için Signal Desktop'ı şimdi güncelle."
+    "messageformat": "Devam etmek için Signal Desktop'ı güncelle."
   },
   "icu:InstallScreenUpdateDialog--update-required__action-update": {
     "messageformat": "Güncelle"
+  },
+  "icu:InstallScreenUpdateDialog--update-required__action-update__mas": {
+    "messageformat": "App Store'a git"
   },
   "icu:InstallScreenUpdateDialog--unsupported-os__title": {
     "messageformat": "Güncelleme Gerekli"
@@ -6762,6 +7092,9 @@
   },
   "icu:StandaloneRegistration--PhoneNumber--waiting": {
     "messageformat": "Lütfen {duration} içinde tekrar dene"
+  },
+  "icu:StandaloneRegistration--PhoneNumber--RegionCodeSelector--Label": {
+    "messageformat": "Ülke kodu seç"
   },
   "icu:StandaloneRegistration--PhoneNumber--placeholder": {
     "messageformat": "Telefon numarası"
@@ -6986,7 +7319,7 @@
     "messageformat": "{triesRemaining, plural, one {Hatalı PIN. {triesRemaining,number} deneme hakkın kaldı.} other {Hatalı PIN. {triesRemaining,number} deneme hakkın kaldı.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--just-count": {
-    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} attempt remaining.} other {{triesRemaining,number} attempts remaining.}}"
+    "messageformat": "{triesRemaining, plural, one {{triesRemaining,number} deneme hakkınız kaldı.} other {{triesRemaining,number} deneme hakkınız kaldı.}}"
   },
   "icu:StandaloneRegistration--VerifyPIN--NeedHelp--header": {
     "messageformat": "Yardıma mı ihtiyacın var?"
@@ -7031,7 +7364,7 @@
     "messageformat": "PIN'ler hakkında dahasını öğrenin"
   },
   "icu:StandaloneRegistration--VerifyPIN--open-menu": {
-    "messageformat": "Open menu"
+    "messageformat": "Menüyü aç"
   },
   "icu:StandaloneRegistration--VerifyPIN--menu--skip-pin": {
     "messageformat": "PIN'i atla"
@@ -7040,7 +7373,7 @@
     "messageformat": "PIN girişi atlansın mı?"
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--description": {
-    "messageformat": "If you can’t remember your PIN, you can create a new one. You can register and use your account but you’ll lose some saved settings like your profile information. <learnMore>Learn more</learnMore>."
+    "messageformat": "PIN'ini hatırlayamıyorsan, yeni bir tane oluşturabilirsin. Hesabına yeniden kaydolup kullanmaya devam edebilirsin, ancak profil bilgilerin gibi bazı kayıtlı ayarlarını kaybedersin. <learnMore>Daha fazlasını öğren</learnMore>."
   },
   "icu:StandaloneRegistration--VerifyPIN--SkipPIN--skip-button": {
     "messageformat": "Geç ve yeni PIN oluştur"
@@ -7076,7 +7409,7 @@
     "messageformat": "Uyarı"
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--description": {
-    "messageformat": "PIN'i devre dışı bırakırsan, verilerini başka bir iOS cihazından aktarmadığın sürece Signal'a yeniden kaydolduğunda tüm verilerini kaybedersin. PIN devre dışıyken Kayıt Kilidi'ni etkinleştiremezsin."
+    "messageformat": "PIN'i devre dışı bırakırsan, Signal'a yeniden kaydolduğunda tüm verileri kaybedersin. PIN devre dışı kaldığında, Kaydolma Kilidini açamazsın."
   },
   "icu:StandaloneRegistration--CreatePIN--DisableWarning--disable-button": {
     "messageformat": "PIN'i devre dışı bırak"
@@ -7284,6 +7617,12 @@
   },
   "icu:MediaPermissionsModal__step-2": {
     "messageformat": "\"Signal\"i aç"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--microphone": {
+    "messageformat": "Signal için mikrofon erişimini etkinleştir"
+  },
+  "icu:MediaPermissionsModal__step-2--windows--camera": {
+    "messageformat": "Signal için kamera erişimini etkinleştir"
   },
   "icu:MediaPermissionsModal__open": {
     "messageformat": "Ayarlara git"
@@ -7825,11 +8164,17 @@
   "icu:ContextMenu--button": {
     "messageformat": "İçerik menüsü"
   },
+  "icu:EditUsernameModalBody__username-label": {
+    "messageformat": "Kullanıcı adı"
+  },
   "icu:EditUsernameModalBody__username-placeholder": {
     "messageformat": "Kullanıcı adı"
   },
   "icu:EditUsernameModalBody__username-helper": {
     "messageformat": "Kullanıcı adları daima bir dizi sayı ile eşleştirilir."
+  },
+  "icu:EditUsernameModalBody__discriminator-label": {
+    "messageformat": "Kullanıcı adı haneleri"
   },
   "icu:EditUsernameModalBody__learn-more": {
     "messageformat": "Daha Fazlasını Öğren"
@@ -7928,14 +8273,83 @@
   "icu:UsernameMegaphone__dismiss": {
     "messageformat": "Kapat"
   },
+  "icu:PinReminderMegaphone__title": {
+    "messageformat": "Signal PIN'ini doğrula"
+  },
+  "icu:PinReminderMegaphone__body": {
+    "messageformat": "Hatırlamanız için arada sırada PIN'inizi doğrulamanızı isteyeceğiz."
+  },
+  "icu:PinReminderMegaphone__verify": {
+    "messageformat": "Doğrula"
+  },
+  "icu:PinReminderMegaphone__not-now": {
+    "messageformat": "Şimdi değil"
+  },
+  "icu:PinReminderModal__title": {
+    "messageformat": "Signal PIN'ini gir"
+  },
+  "icu:PinReminderModal__body": {
+    "messageformat": "PIN'inizi hatırlamanıza yardımcı olmak için, arada sırada girmenizi isteyeceğiz. Zaman geçtikçe daha az soracağız."
+  },
+  "icu:PinReminderModal__pin-input-placeholder": {
+    "messageformat": "PIN'ini gir"
+  },
+  "icu:PinReminderModal__pin-input-error": {
+    "messageformat": "Hatalı PIN. Tekrar dene"
+  },
+  "icu:PinReminderModal__forgot": {
+    "messageformat": "PIN'imi unuttum"
+  },
+  "icu:PinReminderModal__confirm": {
+    "messageformat": "Onayla"
+  },
+  "icu:PinReminderCompletedToast": {
+    "messageformat": "PIN doğru. Sana sonra tekrar hatırlatacağız."
+  },
+  "icu:PinChangeModal__title--create": {
+    "messageformat": "Signal PIN'ini değiştir"
+  },
+  "icu:PinChangeModal__title--create--without-pin": {
+    "messageformat": "Signal PIN'ini oluştur"
+  },
+  "icu:PinChangeModal__body--create": {
+    "messageformat": "Bu cihaz kayıtlı olduğu sürece PIN'ini değiştirebilirsin. <learnMoreLink>Dahasını öğren</learnMoreLink>"
+  },
+  "icu:PinChangeModal__body--create--without-pin": {
+    "messageformat": "PIN'ler, Signal'da saklanan bilgilerini yalnızca senin erişebileceğin şekilde şifrelenmiş halde tutar. Yeniden yüklediğinde; profilin, ayarların ve kişilerin geri yüklenir. Uygulamayı açmak için PIN'e ihtiyaç duymazsın. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>"
+  },
+  "icu:PinChangeModal__title--confirm": {
+    "messageformat": "Signal PIN'ini onayla"
+  },
+  "icu:PinChangeModal__body--confirm": {
+    "messageformat": "Az önce oluşturduğun PIN'i gir."
+  },
+  "icu:PinChangeModal__pin-input-placeholder--create": {
+    "messageformat": "Yeni PIN gir"
+  },
+  "icu:PinChangeModal__pin-input-placeholder--confirm": {
+    "messageformat": "PIN'i onayla"
+  },
+  "icu:PinChangeModal__cancel": {
+    "messageformat": "İptal"
+  },
+  "icu:PinChangeModal__continue": {
+    "messageformat": "Devam"
+  },
+  "icu:PinChangeModal__confirm": {
+    "messageformat": "Onayla"
+  },
+  "icu:PinChangeCompletedToast": {
+    "messageformat": "Yeni PIN oluşturuldu."
+  },
   "icu:UnsupportedOSWarningDialog__body": {
-    "messageformat": "Signal masaüstü, yakında bilgisayarının {OS} sürümünü artık desteklemeyecek. Signal'i kullanmaya devam etmek için {expirationDate} tarihine kadar bilgisayarının işletim sistemini güncelle. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>"
+    "messageformat": "Signal Desktop, yakında bilgisayarının {OS} sürümünü artık desteklemeyecek. Signal'ı kullanmaya devam etmek için {expirationDate} tarihine kadar bilgisayarının işletim sistemini güncelle. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorDialog__body": {
-    "messageformat": "Signal masaüstü artık bu bilgisayarda çalışmıyor. Signal masaüstünü tekrar kullanmak için bilgisayarının {OS} sürümünü güncelle. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>"
+    "messageformat": "Signal Desktop artık bu bilgisayarda çalışmıyor. Signal Desktop'ı tekrar kullanmak için bilgisayarının {OS} sürümünü güncelle. <learnMoreLink>Daha fazlasını öğren</learnMoreLink>"
   },
   "icu:UnsupportedOSErrorToast": {
-    "messageformat": "Signal masaüstü artık bu bilgisayarda çalışmıyor. Signal masaüstünü tekrar kullanmak için bilgisayarının {OS} sürümünü güncelle."
+    "messageformat": "Signal Desktop artık bu bilgisayarda çalışmıyor. Signal Desktop'ı tekrar kullanmak için bilgisayarının {OS} sürümünü güncelle."
   },
   "icu:MessageMetadata__edited": {
     "messageformat": "Düzenlendi"
@@ -8144,12 +8558,6 @@
   "icu:CallLinkPendingParticipantModal__DenyButtonLabel": {
     "messageformat": "Girişi reddet"
   },
-  "icu:CallLinkRestrictionsSelect__Option--Off": {
-    "messageformat": "Kapalı"
-  },
-  "icu:CallLinkRestrictionsSelect__Option--On": {
-    "messageformat": "Açık"
-  },
   "icu:CallLinkAddNameModal__Title": {
     "messageformat": "Arama adı ekle"
   },
@@ -8197,6 +8605,39 @@
   },
   "icu:SaveMultiDialog__title": {
     "messageformat": "Ekleri kaydet"
+  },
+  "icu:EmbeddedContact__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__message": {
+    "messageformat": "Message"
+  },
+  "icu:ContactDetail__add-to-group": {
+    "messageformat": "Add to a group"
+  },
+  "icu:ContactDetail__nickname": {
+    "messageformat": "Nickname"
+  },
+  "icu:ContactDetail__note": {
+    "messageformat": "Notes"
+  },
+  "icu:email-v2": {
+    "messageformat": "Email"
+  },
+  "icu:home-v2": {
+    "messageformat": "Home"
+  },
+  "icu:mobile-v2": {
+    "messageformat": "Mobile"
+  },
+  "icu:work-v2": {
+    "messageformat": "Work"
+  },
+  "icu:phone-v2": {
+    "messageformat": "Phone"
+  },
+  "icu:address-v2": {
+    "messageformat": "Address"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Neler Yeni"
@@ -8360,11 +8801,11 @@
   "icu:DonationReceipt__type-value--one-time": {
     "messageformat": "Bir kez"
   },
-  "icu:DonationReceipt__footer-text": {
-    "messageformat": "Signal'ı desteklediğin için teşekkürler. Katkın açık kaynak gizlilik teknolojisi aracılığıyla, ifade özgürlüğünü koruma ve dünya çapında milyonlarca kişi için güvenli küresel iletişim sağlama misyonunu desteklemeye yardımcı olur. Amerika Birleşik Devletleri'nde ikamet ediyorsan, lütfen bu makbuzu vergi kayıtların için sakla. Signal Technology Foundation, Amerika Birleşik Devletleri'nde İç Gelir Yasası'nın 501c3 numaralı bölümü kapsamında vergiden muaf, kar amacı gütmeyen bir kuruluştur. Federal Vergi Kimlik Numaramız 82-4506840'tır."
-  },
   "icu:DonationReceipt__footer-text-v2": {
-    "messageformat": "Thank you for supporting Signal. Your contribution helps fuel the mission of protecting free expression and enabling secure global communication for millions around the world, through open source privacy technology. If you’re a resident of the United States, please retain this receipt for your tax records. Signal Technology Foundation is a tax-exempt nonprofit organization in the United States under section 501c3 of the Internal Revenue Code. Our Federal Tax ID is 82-4506840. Signal did not provide any goods or services in consideration of this contribution."
+    "messageformat": "Signal'ı desteklediğin için teşekkürler. Katkın açık kaynak gizlilik teknolojisi aracılığıyla, ifade özgürlüğünü koruma ve dünya çapında milyonlarca kişi için güvenli küresel iletişim sağlama misyonunu desteklemeye yardımcı olur. Amerika Birleşik Devletleri'nde ikamet ediyorsan, lütfen bu makbuzu vergi kayıtların için sakla. Signal Technology Foundation, Amerika Birleşik Devletleri'nde İç Gelir Yasası'nın 501c3 numaralı bölümü kapsamında vergiden muaf, kar amacı gütmeyen bir kuruluştur. Federal Vergi Kimlik Numaramız 82-4506840'tır. Signal bu katkı karşılığında herhangi bir mal veya hizmet sağlamamıştır."
+  },
+  "icu:MessageCta__Donate": {
+    "messageformat": "Şimdi Bağış Yap"
   },
   "icu:Donations__OfflineTooltip": {
     "messageformat": "Çevrim dışısın. Lütfen bağış işlemini tamamlamak için internete bağlan."
@@ -8673,16 +9114,19 @@
     "messageformat": "Küçük ince ayarlar, hata düzeltmeleri ve performans geliştirmeleri yaptık. Signal'i kullandığın için teşekkürler!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.18--0": {
-    "messageformat": "Anketler artık bireysel sohbetlerde de oluşturulabiliyor. Kararsız bir arkadaşına seçenek listesi sunabilir veya hoşlandığın kişiyi \"Beni beğeniyor musun? Evet/Hayır/Belki\" şeklinde bir anketle şaşırtabilirsin."
+  "icu:WhatsNew__8.30--0": {
+    "messageformat": "Görüntülü aramalar için performans iyileştirmeleri."
   },
-  "icu:WhatsNew__8.19--0": {
-    "messageformat": "Grup yöneticileri artık grup ayarlarındaki yeni \"Grubu sonlandır\" seçeneğiyle sohbetleri sona erdirebiliyor. Bir grubun sonlandırılmasıyla, grup üyelerinin mesaj göndermeleri veya arama başlatmaları engellenir ve davetler de devre dışı kalır. Artık kullanılmayan grubu sonlandırıp, herkesin yeni grupta devam etmesini sağlayabilirsin."
+  "icu:WhatsNew__8.30--1": {
+    "messageformat": "Bir görüntülü aramaya katılmaya çalışırsan ve Signal'ın kameraya erişim izni bulunmuyorsa, sistem ayarlarını Windows'ta açman için uygun bir kısayol da ekledik. Artık insanların seni görebilmesi için ne yapman gerektiğini anlaman daha kolay."
   },
-  "icu:WhatsNew__8.20--0": {
-    "messageformat": "Kaybolan arama etkinlikleri: Bu güncellemeyi yükledikten sonra gerçekleşen cevapsız, yapılan ve gelen arama kayıtları, kaybolan mesajların etkinleştirildiği sohbetlerde otomatik olarak kaybolur."
+  "icu:WhatsNew__8.32--0": {
+    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
   },
-  "icu:WhatsNew__8.20--1": {
-    "messageformat": "Bundan sonra yüklenen çıkartma paketlerini yeniden sipariş edebilirsin böylece yeni favorilerin sıranın gerisine düşmez."
+  "icu:WhatsNew__8.32--1": {
+    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
+  },
+  "icu:WhatsNew__8.32--2": {
+    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
   }
 }

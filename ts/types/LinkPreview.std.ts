@@ -71,7 +71,7 @@ export function shouldPreviewHref(href: string): boolean {
     url &&
     url.protocol === 'https:' &&
     !isDomainExcluded(url) &&
-    !isLinkSneaky(href)
+    isLinkSneaky(href) === false
   );
 }
 
@@ -211,66 +211,72 @@ export function getDomain(href: string): string {
 }
 
 // See <https://tools.ietf.org/html/rfc3986>.
-const VALID_URI_CHARACTERS = new Set([
-  '%',
-  // "gen-delims"
-  ':',
-  '/',
-  '?',
-  '#',
-  '[',
-  ']',
-  '@',
-  // "sub-delims"
-  '!',
-  '$',
-  '&',
-  "'",
-  '(',
-  ')',
-  '*',
-  '+',
-  ',',
-  ';',
-  '=',
-  // unreserved
-  // oxlint-disable-next-line typescript/no-misused-spread
-  ...String.fromCharCode(...range(65, 91), ...range(97, 123)),
-  ...range(10).map(String),
-  '-',
-  '.',
-  '_',
-  '~',
-]);
+const VALID_URI_CHARACTERS = new RegExp(
+  '^(' +
+    [
+      '%',
+      // "gen-delims"
+      ':',
+      '/',
+      '?',
+      '#',
+      '[',
+      ']',
+      '@',
+      // "sub-delims"
+      '!',
+      '$',
+      '&',
+      "'",
+      '(',
+      ')',
+      '*',
+      '+',
+      ',',
+      ';',
+      '=',
+      // unreserved
+      // oxlint-disable-next-line typescript/no-misused-spread
+      ...String.fromCharCode(...range(65, 91), ...range(97, 123)),
+      ...range(10).map(String),
+      '-',
+      '.',
+      '_',
+      '~',
+    ]
+      .map(ch => RegExp.escape(ch))
+      .join('|') +
+    ')*$'
+);
 const ASCII_PATTERN = /[\u0020-\u007F]/g;
 const MAX_HREF_LENGTH = 2 ** 12;
 
-export function isLinkSneaky(href: string): boolean {
+export function isLinkSneaky(href: string): 'yes' | 'maybe' | false {
   // This helps users avoid extremely long links (which could be hiding something
   //   sketchy) and also sidesteps the performance implications of extremely long hrefs.
   if (href.length > MAX_HREF_LENGTH) {
-    return true;
+    return 'yes';
   }
 
   if (UNICODE_DRAWING.test(href)) {
-    return true;
+    return 'yes';
   }
 
   const url = maybeParseUrl(href);
 
   // If we can't parse it, it's sneaky.
   if (!url) {
-    return true;
+    return 'yes';
   }
 
   // Any links which contain auth are considered sneaky
   if (url.username || url.password) {
-    return true;
+    return 'yes';
   }
 
   // If the domain is falsy, something fishy is going on
   if (!url.hostname) {
-    return true;
+    return 'yes';
   }
 
   // To quote [RFC 1034][0]: "the total number of octets that represent a
@@ -279,18 +285,18 @@ export function isLinkSneaky(href: string): boolean {
   //   which isn't exactly the same thing as the number of octets.)
   // [0]: https://tools.ietf.org/html/rfc1034
   if (url.hostname.length > 2048) {
-    return true;
+    return 'yes';
   }
 
   // Domains cannot contain encoded characters
   if (url.hostname.includes('%')) {
-    return true;
+    return 'yes';
   }
 
   // There must be at least 2 domain labels, and none of them can be empty.
   const labels = url.hostname.split('.');
   if (labels.length < 2 || labels.some(isEmpty)) {
-    return true;
+    return 'yes';
   }
 
   // This is necessary because getDomain returns domains in punycode form.
@@ -305,7 +311,7 @@ export function isLinkSneaky(href: string): boolean {
 
   const isMixed = hasASCII && withoutASCII.length > 0;
   if (isMixed) {
-    return true;
+    return 'yes';
   }
 
   // We can't use `url.pathname` (and so on) because it automatically encodes strings.
@@ -313,8 +319,9 @@ export function isLinkSneaky(href: string): boolean {
   const startOfPathAndHash = href.indexOf('/', url.protocol.length + 4);
   const pathAndHash =
     startOfPathAndHash === -1 ? '' : href.substr(startOfPathAndHash);
-  // oxlint-disable-next-line typescript/no-misused-spread
-  return [...pathAndHash].some(
-    character => !VALID_URI_CHARACTERS.has(character)
-  );
+  if (!VALID_URI_CHARACTERS.test(pathAndHash)) {
+    return 'maybe';
+  }
+
+  return false;
 }

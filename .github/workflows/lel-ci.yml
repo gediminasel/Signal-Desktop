@@ -17,65 +17,37 @@ jobs:
     timeout-minutes: 30
 
     steps:
-    - run: lsb_release -a
-    - run: uname -a
-    - uses: actions/checkout@v6
-    - name: Setup pnpm
-      uses: pnpm/action-setup@v4
-    - name: Setup node.js
-      uses: actions/setup-node@v6
-      with:
-        node-version-file: '.nvmrc'
-        cache: 'pnpm'
-        cache-dependency-path: 'pnpm-lock.yaml'
-    - name: Cache .electron-gyp
-      uses: actions/cache@v5.0.4
-      with:
-        path: ~/.electron-gyp
-        key: electron-gyp-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
 
-    # - name: Setup sccache
-    #   uses: mozilla-actions/sccache-action@v0.0.7
-    # - name: Restore sccache
-    #   uses: actions/cache@v5.0.4
-    #   with:
-    #     path: ${{ env.SCCACHE_PATH }}
-    #     key: sccache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'patches/**') }}
+      - name: Setup environment
+        uses: ./.github/actions/setup
+        with:
+          apt-packages: libpulse0
 
-    - name: Install Desktop node_modules
-      run: pnpm install
-      env:
-        # CC: sccache gcc
-        # CXX: sccache g++
-        # SCCACHE_GHA_ENABLED: "true"
-        NPM_CONFIG_LOGLEVEL: verbose
-        # We rebuild in `electron:install-app-deps` that doesn't look at this
-        # environment variable
-        NPM_CONFIG_NODE_GYP: echo
+      - name: Install Sticker Creator node_modules
+        run: pnpm install
+        working-directory: sticker-creator
 
-    - name: Install Sticker Creator node_modules
-      run: pnpm install
-      working-directory: sticker-creator
+      - run: pnpm run generate
+      - run: pnpm run build:db-schema --check
+      - run: pnpm run lint-prettier
+      - run: pnpm run lint-css
+      - run: pnpm run check:types
+      - run: pnpm run oxlint:ci
+      - run: pnpm run lint-deps
+      # - run: pnpm run lint-license-comments
+      # - run: pnpm run lint-intl
+      - run: pnpm run lint-knip:all --reporter github-actions
+      - run: pnpm run lint-knip:prod --reporter github-actions
+      - name: Check acknowledgments file is up to date
+        run: pnpm run build:acknowledgments
+        env:
+          REQUIRE_SIGNAL_LIB_FILES: 1
 
-    - name: Install libpulse0
-      run: sudo apt-get install -y libpulse0 || (sudo apt-get update && sudo apt-get install -y libpulse0)
-    - run: pnpm run generate
-    - run: pnpm run build:db-schema --check
-    - run: pnpm run lint-prettier
-    - run: pnpm run lint-css
-    - run: pnpm run check:types
-    - run: pnpm run oxlint:ci
-    - run: pnpm run lint-deps
-    # - run: pnpm run lint-license-comments
-    # - run: pnpm run lint-intl
-    - run: pnpm run lint-knip:all --reporter github-actions
-    - run: pnpm run lint-knip:prod --reporter github-actions
-    - name: Check acknowledgments file is up to date
-      run: pnpm run build:acknowledgments
-      env:
-        REQUIRE_SIGNAL_LIB_FILES: 1
-
-    - run: git diff --exit-code
+      - run: git diff --exit-code
 
   linux:
     needs: lint
@@ -83,149 +55,115 @@ jobs:
     timeout-minutes: 30
 
     steps:
-    - run: lsb_release -a
-    - run: uname -a
-    - uses: actions/checkout@v6
-    - name: Setup pnpm
-      uses: pnpm/action-setup@v4
-    - name: Setup node.js
-      uses: actions/setup-node@v6
-      with:
-        node-version-file: '.nvmrc'
-        cache: 'pnpm'
-        cache-dependency-path: 'pnpm-lock.yaml'
-    - name: Cache .electron-gyp
-      uses: actions/cache@v5.0.4
-      with:
-        path: ~/.electron-gyp
-        key: electron-gyp-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-    
-    - name: Install xvfb and libpulse0
-      run: sudo apt-get install xvfb libpulse0 || (sudo apt-get update && sudo apt-get install xvfb libpulse0)
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    # - name: Setup sccache
-    #   uses: mozilla-actions/sccache-action@v0.0.7
-    # - name: Restore sccache
-    #   uses: actions/cache@v5.0.4
-    #   with:
-    #     path: ${{ env.SCCACHE_PATH }}
-    #     key: sccache-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'patches/**') }}
+      - name: Setup environment
+        uses: ./.github/actions/setup
+        with:
+          apt-packages: xvfb libpulse0
 
-    - name: Install Desktop node_modules
-      run: pnpm install
-      env:
-        # CC: sccache gcc
-        # CXX: sccache g++
-        # SCCACHE_GHA_ENABLED: "true"
-        NPM_CONFIG_LOGLEVEL: verbose
-        # We rebuild in `electron:install-app-deps` that doesn't look at this
-        # environment variable
-        NPM_CONFIG_NODE_GYP: echo
+      - name: Prepare beta build
+        run: pnpm run prepare-beta-build
 
-    - run: pnpm run prepare-beta-build
-    - run: pnpm run generate
+      - name: Run generate
+        run: pnpm run generate
 
-    # - name: Create preload cache
-    #   run: xvfb-run --auto-servernum pnpm run build:preload-cache
-    #   continue-on-error: true
-    #   env:
-    #     ARTIFACTS_DIR: artifacts/linux
+      # - name: Create preload cache
+      #   run: xvfb-run --auto-servernum pnpm run build:preload-cache
+      #   continue-on-error: true
+      #   env:
+      #     ARTIFACTS_DIR: artifacts/linux
 
-    - name: Set Linux build target architecture
-      run: pnpm run prepare-linux-build deb x64
+      - name: Set Linux build target architecture
+        run: pnpm run prepare-linux-build deb x64
 
-    - name: Build with packaging .deb file
-      run: pnpm run build:release --publish=never
-      env:
-        # CC: sccache gcc
-        # CXX: sccache g++
-        # SCCACHE_GHA_ENABLED: "true"
-        DISABLE_INSPECT_FUSE: on
+      - name: Build with packaging .deb file
+        run: pnpm run build:release --publish=never
+        env:
+          CC: sccache gcc
+          CXX: sccache g++
+          SCCACHE_GHA_ENABLED: true
+          DISABLE_INSPECT_FUSE: on
 
-    # - run: xvfb-run --auto-servernum pnpm run test-node
+      # - run: xvfb-run --auto-servernum pnpm run test-node
 
-    # - name: Clone backup integration tests
-    #   uses: actions/checkout@v5
-    #   with:
-    #     repository: 'signalapp/Signal-Message-Backup-Tests'
-    #     ref: '2e22808478e08c72e11a7483900c9af6c9b1acf4'
-    #     path: 'backup-integration-tests'
+      # - name: Clone backup integration tests
+      #   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      #   with:
+      #     repository: 'signalapp/Signal-Message-Backup-Tests'
+      #     ref: '2e22808478e08c72e11a7483900c9af6c9b1acf4'
+      #     path: 'backup-integration-tests'
 
-    # - run: xvfb-run --auto-servernum pnpm run test-electron
-    #   timeout-minutes: 5
-    #   env:
-    #     ARTIFACTS_DIR: artifacts/linux
-    #     LANG: en_US
-    #     LANGUAGE: en_US
-    #     BACKUP_INTEGRATION_DIR: 'backup-integration-tests/test-cases'
-    #     WORKER_COUNT: 8
-    # - run: xvfb-run --auto-servernum pnpm run test-release
-    #   env:
-    #     NODE_ENV: production
+      # - run: xvfb-run --auto-servernum pnpm run test-electron
+      #   timeout-minutes: 5
+      #   env:
+      #     ARTIFACTS_DIR: artifacts/linux
+      #     LANG: en_US
+      #     LANGUAGE: en_US
+      #     BACKUP_INTEGRATION_DIR: 'backup-integration-tests/test-cases'
+      #     WORKER_COUNT: 8
+      # - run: xvfb-run --auto-servernum pnpm run test-release
+      #   env:
+      #     NODE_ENV: production
 
-    - name: Upload artifacts
-      id: upload-artifacts
-      uses: actions/upload-artifact@v7.0.0
-      with:
-        name: deb-package
-        path: release//signal-desktop*.deb
+      - name: Upload artifacts
+        id: upload-artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: deb-package
+          path: release//signal-desktop*.deb
 
   windows:
     needs: lint
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-    - run: systeminfo
-    - uses: actions/checkout@v6
-    - name: Setup pnpm
-      uses: pnpm/action-setup@v4
-    - name: Setup node.js
-      uses: actions/setup-node@v6
-      with:
-        node-version-file: '.nvmrc'
-        cache: 'pnpm'
-        cache-dependency-path: 'pnpm-lock.yaml'
-    - name: Cache .electron-gyp
-      uses: actions/cache@v5.0.4
-      with:
-        path: ~/.electron-gyp
-        key: electron-gyp-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-    - run: touch noop.js
-    - name: Install Desktop node_modules
-      run: pnpm install
-      env:
-        NPM_CONFIG_LOGLEVEL: verbose
-        NPM_CONFIG_NODE_GYP: ${{ github.workspace }}\noop.js
+      - name: Setup environment
+        uses: ./.github/actions/setup
 
-    - run: copy package.json temp.json
-    - run: del package.json
-    - run: type temp.json | findstr /v certificateSubjectName | findstr /v certificateSha1 > package.json
-    - run: pnpm run prepare-beta-build
-    - run: pnpm run generate
-    - run: pnpm run test-node
+      - name: Remove certificate fields from package.json
+        run: |
+          copy package.json temp.json
+          del package.json
+          type temp.json | findstr /v certificateSubjectName | findstr /v certificateSha1 > package.json
 
-    - name: Create preload cache
-      run: pnpm run build:preload-cache
-      env:
-        ARTIFACTS_DIR: artifacts/win
+      - name: Prepare beta build
+        run: pnpm run prepare-beta-build
 
-    - name: Build with NSIS
-      run: pnpm run build:release
-      env:
-        DISABLE_INSPECT_FUSE: on
+      - name: Run generate
+        run: pnpm run generate
 
-    - run: pnpm run test-electron
-      env:
-        ARTIFACTS_DIR: artifacts/windows
-      timeout-minutes: 5
-    - run: pnpm run test-release
-      env:
-        SIGNAL_ENV: production
+      - name: Run node tests
+        run: pnpm run test-node
 
-    - name: Upload artifacts
-      id: upload-artifacts
-      uses: actions/upload-artifact@v7.0.0
-      with:
-        name: installer-exe
-        path: release//signal-desktop*.exe
+      - name: Create preload cache
+        run: pnpm run build:preload-cache
+        env:
+          ARTIFACTS_DIR: artifacts/win
+
+      - name: Build with NSIS
+        run: pnpm run build:release
+        env:
+          DISABLE_INSPECT_FUSE: on
+
+      - name: Run electron tests
+        run: pnpm run test-electron
+        env:
+          ARTIFACTS_DIR: artifacts/windows
+        timeout-minutes: 5
+
+      - name: Run release tests
+        run: pnpm run test-release
+        env:
+          SIGNAL_ENV: production
+
+      - name: Upload artifacts
+        id: upload-artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: installer-exe
+          path: release//signal-desktop*.exe

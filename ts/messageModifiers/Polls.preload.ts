@@ -24,6 +24,7 @@ import { getMessageIdForLogging } from '../util/idForLogging.preload.ts';
 import { drop } from '../util/drop.std.ts';
 import { maybeNotify } from '../messages/maybeNotify.preload.ts';
 import type { DurationInSeconds } from '../util/durations/duration-in-seconds.std.ts';
+import { isValidSenderAciForConversation } from './helpers/isValidSenderAciForConversation.preload.ts';
 
 const log = createLogger('Polls');
 
@@ -53,6 +54,7 @@ export type PollTerminateAttributesType = {
   source: PollSource;
   targetTimestamp: number;
   timestamp: number;
+  receivedAtCounter: number;
   receivedAtDate: number;
   expireTimer: DurationInSeconds | undefined;
   expirationStartTimestamp: number | undefined;
@@ -115,6 +117,26 @@ function doesVoteModifierMatchMessage({
     return true;
   }
 
+  const messageConversation = window.ConversationController.get(
+    message.conversationId
+  );
+  if (!messageConversation) {
+    return false;
+  }
+
+  if (messageConversation.isBlocked() || voteSenderConversation.isBlocked()) {
+    return false;
+  }
+
+  const voteSenderAci = voteSenderConversation.getAci();
+  if (!voteSenderAci) {
+    return false;
+  }
+
+  if (!isValidSenderAciForConversation(messageConversation, voteSenderAci)) {
+    return false;
+  }
+
   if (isOutgoing(message)) {
     const sendStateByConversationId = getPropForTimestamp({
       log,
@@ -127,22 +149,7 @@ function doesVoteModifierMatchMessage({
     return !!sendState && isSent(sendState.status);
   }
 
-  if (isIncoming(message)) {
-    const messageConversation = window.ConversationController.get(
-      message.conversationId
-    );
-    if (!messageConversation) {
-      return false;
-    }
-
-    const voteSenderServiceId = voteSenderConversation.getServiceId();
-    return (
-      voteSenderServiceId != null &&
-      messageConversation.hasMember(voteSenderServiceId)
-    );
-  }
-
-  return false;
+  return isIncoming(message);
 }
 
 async function findPollMessage({
@@ -586,6 +593,8 @@ export async function handlePollTerminate(
     pollSource: terminate.source,
     terminatorId: terminate.fromConversationId,
     timestamp: terminate.timestamp,
+    receivedAtCounter: terminate.receivedAtCounter,
+    receivedAtDate: terminate.receivedAtDate,
     isMeTerminating: isMe(author.attributes),
     expireTimer: terminate.expireTimer,
     expirationStartTimestamp: terminate.expirationStartTimestamp,

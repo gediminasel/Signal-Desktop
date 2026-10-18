@@ -87,7 +87,6 @@ const defaultMessageProps: TimelineMessagesProps = {
   canSendPollVote: true,
   canDeleteForEveryone: true,
   canDownload: true,
-  checkForAccount: action('checkForAccount'),
   clearTargetedMessage: action('default--clearTargetedMessage'),
   containerElementRef: createRef<HTMLElement | null>(),
   containerWidthBreakpoint: WidthBreakpoint.Wide,
@@ -106,7 +105,6 @@ const defaultMessageProps: TimelineMessagesProps = {
   id: 'messageId',
   // renderingContext: 'storybook',
   interactivity: MessageInteractivity.Normal,
-  interactionMode: 'keyboard',
   isBlocked: false,
   isMessageRequestAccepted: true,
   isPinned: false,
@@ -115,7 +113,11 @@ const defaultMessageProps: TimelineMessagesProps = {
   isSignalConversation: false,
   isSMS: false,
   isSpoilerExpanded: {},
+  isTargeted: false,
+  isTargetedCounter: null,
+  isTargetedSource: null,
   isVoiceMessagePlayed: false,
+  handleClickCtaButton: action('handleClickCtaButton'),
   handleDebugMessage: action('debugMessage'),
   toggleSelectMessage: action('toggleSelectMessage'),
   cancelAttachmentDownload: action('default--cancelAttachmentDownload'),
@@ -162,7 +164,9 @@ const defaultMessageProps: TimelineMessagesProps = {
   toggleDeleteMessagesModal: action('default--toggleDeleteMessagesModal'),
   toggleForwardMessagesModal: action('default--toggleForwardMessagesModal'),
   showLightbox: action('default--showLightbox'),
-  startConversation: action('default--startConversation'),
+  startConversationWithSharedContact: action(
+    'default--startConversationWithSharedContact'
+  ),
   status: 'sent',
   text: 'This is really interesting.',
   textDirection: TextDirection.Default,
@@ -284,6 +288,31 @@ ImageOnly.args = {
 
 export const ImageAttachment = Template.bind({});
 ImageAttachment.args = {
+  rawAttachment: {
+    contentType: IMAGE_PNG,
+    fileName: 'sax.png',
+    isVoiceMessage: false,
+    thumbnail: {
+      contentType: IMAGE_PNG,
+      height: 100,
+      width: 100,
+      size: 100,
+      path: pngUrl,
+      url: pngUrl,
+    },
+  },
+};
+
+const LONG_UNBREAKABLE_TEXT = 'thisisthewordthatneverends'.repeat(10);
+
+export const LongUnbreakableWord = Template.bind({});
+LongUnbreakableWord.args = {
+  text: LONG_UNBREAKABLE_TEXT,
+};
+
+export const LongUnbreakableWordWithImageAttachment = Template.bind({});
+LongUnbreakableWordWithImageAttachment.args = {
+  text: LONG_UNBREAKABLE_TEXT,
   rawAttachment: {
     contentType: IMAGE_PNG,
     fileName: 'sax.png',
@@ -605,7 +634,7 @@ IsStoryReply.args = {
   text: 'Wow!',
   authorTitle: 'Amanda',
   isStoryReply: true,
-  moduleClassName: 'StoryReplyQuote',
+  className: 'StoryReplyQuote',
   onClose: undefined,
   rawAttachment: {
     contentType: VIDEO_MP4,
@@ -618,7 +647,7 @@ export const IsStoryReplyEmoji = Template.bind({});
 IsStoryReplyEmoji.args = {
   authorTitle: getDefaultConversation().firstName,
   isStoryReply: true,
-  moduleClassName: 'StoryReplyQuote',
+  className: 'StoryReplyQuote',
   onClose: undefined,
   rawAttachment: {
     contentType: IMAGE_PNG,

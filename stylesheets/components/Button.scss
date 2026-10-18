@@ -15,11 +15,8 @@
     -webkit-app-region: no-drag;
   }
 
-  &:focus {
-    outline: none;
-    @include mixins.keyboard-mode {
-      @include mixins.axo-focus-ring;
-    }
+  &:focus-visible {
+    @include mixins.axo-focus-ring;
   }
 
   @include mixins.disabled {
@@ -51,7 +48,7 @@
     }
 
     &[disabled],
-    &--discouraged {
+    &.module-Button--discouraged {
       color: var(--axo-color-label-disabled-oncolor);
     }
   }
@@ -65,7 +62,7 @@
     }
 
     &[disabled],
-    &--discouraged {
+    &.module-Button--discouraged {
       color: var(--axo-color-label-disabled-oncolor);
     }
 
@@ -73,7 +70,7 @@
       color: var(--axo-color-label-accent);
 
       &[disabled],
-      &--discouraged {
+      &.module-Button--discouraged {
         color: var(--axo-color-label-accent-disabled);
       }
     }
@@ -82,7 +79,7 @@
       color: var(--axo-color-label-destructive);
 
       &[disabled],
-      &--discouraged {
+      &.module-Button--discouraged {
         color: var(--axo-color-label-destructive-disabled);
       }
     }
@@ -97,7 +94,7 @@
     }
 
     &[disabled],
-    &--discouraged {
+    &.module-Button--discouraged {
       color: var(--axo-color-label-disabled-oncolor);
     }
   }
@@ -111,7 +108,7 @@
     }
 
     &[disabled],
-    &--discouraged {
+    &.module-Button--discouraged {
       color: var(--axo-color-label-disabled-oncolor);
     }
   }
@@ -121,14 +118,14 @@
     color: var(--axo-color-label-accent);
     @include mixins.rounded-corners;
 
-    &:not(:disabled, &--discouraged) {
+    &:not(:disabled, &.module-Button--discouraged) {
       &:active {
         background: var(--axo-color-fill-primary-pressed);
       }
     }
 
     &:disabled,
-    &--discouraged {
+    &.module-Button--discouraged {
       color: var(--axo-color-label-accent-disabled);
     }
 
@@ -136,76 +133,6 @@
       padding-top: 5px;
       padding-bottom: 5px;
       font-weight: 500;
-    }
-  }
-
-  &--details {
-    align-items: center;
-    border-radius: 8px;
-    display: flex;
-    flex-direction: column;
-    font-size: 11px;
-    justify-content: center;
-    line-height: 10px;
-    min-height: 44px;
-    min-width: 68px;
-    padding: 8px;
-
-    background: var(--axo-color-fill-secondary);
-    color: var(--axo-color-label-primary);
-
-    &:not([disabled]):active {
-      background: var(--axo-color-fill-secondary-pressed);
-    }
-
-    &[disabled],
-    &--discouraged {
-      color: var(--axo-color-label-disabled);
-    }
-
-    &:focus {
-      outline: none;
-      @include mixins.keyboard-mode {
-        @include mixins.axo-focus-ring;
-      }
-    }
-
-    &::before {
-      margin-bottom: 6px;
-    }
-  }
-
-  &--icon {
-    @mixin button-icon($icon) {
-      content: '';
-      display: block;
-      height: 18px;
-      width: 18px;
-      @include mixins.color-svg($icon, currentColor);
-    }
-
-    &--audio::before {
-      @include button-icon('../images/icons/v3/phone/phone-compact.svg');
-    }
-
-    &--message::before {
-      @include button-icon('../images/icons/v3/chat/chat-compact.svg');
-    }
-
-    &--muted::before {
-      @include button-icon('../images/icons/v3/bell/bell-slash-compact.svg');
-    }
-
-    &--search::before {
-      @include button-icon('../images/icons/v3/search/search-compact.svg');
-    }
-
-    &--unmuted::before {
-      @include button-icon('../images/icons/v3/bell/bell-compact.svg');
-    }
-
-    &--video::before {
-      @include button-icon('../images/icons/v3/video/video-compact.svg');
     }
   }
 }

@@ -29,36 +29,46 @@ trustPolicyExclude:
   - 'semver@5.7.2 || 6.3.1'
   - 'undici-types@6.21.0'
   - 'vite@4.5.14'
+  - 'webpack-dev-middleware@7.4.6'
 
 auditConfig:
   ignoreGhsas:
-    - GHSA-3xgq-45jj-v275 # react-devtools > cross-spawn
     - GHSA-hfvx-25r5-qc3w # fabric (toSVG)
-    - GHSA-5c6j-r48x-rmvq # @storybook/addon-webpack5-compiler-swc > serialize-javascript
-    - GHSA-532v-xpq5-8h95 # react-devtools > electron
-    - GHSA-8337-3p73-46f4 # react-devtools > electron
-    - GHSA-jjp3-mq3x-295m # react-devtools > electron
-    - GHSA-9wfr-w7mm-pc7f # react-devtools > electron
-    - GHSA-c27g-q93r-2cwf # sticker-creator > vite
-    - GHSA-2w69-qvjg-hvjx # sticker-creator > @remix-run/router
-    - GHSA-23hp-3jrh-7fpw # dev-time usage
-    - GHSA-3jxr-9vmj-r5cp # dev tools
-    - GHSA-52cp-r559-cp3m # dev tools
-    - GHSA-8x88-c5mf-7j5w # dev-time usage
-    - GHSA-395f-4hp3-45gv # dev tools
-    - GHSA-gcfj-64vw-6mp9 # storybook
+    - GHSA-7g7r-gx96-252g # electron-builder > app-builder-lib
+    - GHSA-vfj7-8cjw-p6xm # stylelint > fast-glob > micromatch > braces
+    - GHSA-w22m-hvvm-xmwx # fabric
+    - GHSA-hp3w-g68c-fv3c # @storybook/test-runner > ... > sprintf-js
 
 overrides:
   '@electron/rebuild>node-gyp': '12.4.0'
+  '@electron/rebuild>node-abi': '4.34.0'
+  '@xmldom/xmldom@0.8': '^0.8.15'
+  'axios@1': '^1.20.0'
+  'brace-expansion@5': '^5.0.11'
+  'brace-expansion@2': '^2.1.6'
+  'brace-expansion@1': '^1.1.20'
+  'builder-util-runtime': '9.7.0'
   'canvas': '-'
+  'danger@13.0.10>undici@<6.28.1': '^6.28.1'
+  'js-yaml@3': '^3.15.2'
   'jsdom': '-'
   'react-popper@2.3.0>react-dom': '19.2.4'
   'react-popper@2.3.0>react': '19.2.4'
   'thenify-all>thenify': '3.3.1'
-  'danger@13.0.10>undici': '6.27.0'
+  electron@<39.8.10: ^39.8.10
+  electron@<39.8.9: ^39.8.9
+  http-cache-semantics: ^4.3.0
+  ip-address@<=10.3.0: ^10.3.1
+  nanoid@<3.3.17: 3.3.18
+  shell-quote: ^1.12.0
+  source-map-js: ^1.2.2
+  webpack-dev-middleware@<7.4.5: ^7.4.5
+  csv-parse@<7.0.2: ^7.0.2
+  diff@>=6.0.0 <8.0.3: ^8.0.3
+  serialize-javascript@>=5.0.0 <7.0.5: ^7.0.5
+  uuid@<11.1.1: ^11.1.1
 
 allowUnusedPatches: false
-ignorePatchFailures: false
 patchedDependencies:
   # Note: Prefer adding without version so that pnpm attempts to re-apply the patch after an upgrade
   '@electron/universal': 'patches/@electron__universal.patch'
@@ -70,11 +80,13 @@ patchedDependencies:
   'casual@1.6.2': 'patches/casual+1.6.2.patch'
   'dmg-builder': 'patches/dmg-builder.patch'
   'fabric@4.6.0': 'patches/fabric+4.6.0.patch'
+  'fs-extra@11.3.4': 'patches/fs-extra+11.3.4.patch'
   'fs-xattr': 'patches/fs-xattr.patch'
   'growing-file@0.1.3': 'patches/growing-file+0.1.3.patch'
   'node-fetch@3.3.2': 'patches/node-fetch@3.3.2.patch'
   'playwright-core': 'patches/playwright-core.patch'
   'qrcode-generator': 'patches/qrcode-generator.patch'
+  'react-popper@2.3.0': 'patches/react-popper@2.3.0.patch'
   'zod@4.3.6': 'patches/zod@4.3.6.patch'
 
 strictDepBuilds: true
@@ -84,15 +96,14 @@ allowBuilds:
   '@indutny/mac-screen-share@1.0.13': true
   '@indutny/simple-windows-notifications@2.0.16': true
   '@parcel/watcher@2.5.6': true
-  '@signalapp/libsignal-client@0.92.2': true # duplicate package
-  '@signalapp/libsignal-client@0.97.3': true
-  '@signalapp/ringrtc@2.69.4': true
-  '@signalapp/sqlcipher@4.0.3': true
+  '@signalapp/libsignal-client@0.100.0': true # duplicate for @signalapp/mock-server
+  '@signalapp/libsignal-client@0.105.0': true
+  '@signalapp/ringrtc@2.72.1': true
+  '@signalapp/sqlcipher@4.1.0': true
   '@signalapp/windows-ucv@1.0.1': true
   '@swc/core@1.10.16': true
   '@tailwindcss/oxide@4.3.0': true
-  'electron@23.3.13': false # duplicate package
-  'electron@42.3.0': true
+  'electron@44.7.0': true
   'fs-xattr@0.4.0': true
 
   # Disabled Builds: Use wildcard version
@@ -103,7 +114,7 @@ allowBuilds:
   'es5-ext': false
   'esbuild': false
   'utf-8-validate': false
-  '@signalapp/ringrtc': true
+  'electron@23.3.13': false # duplicate package
 
 dedupePeers: true
 dedupePeerDependents: true
@@ -115,17 +126,16 @@ peerDependencyRules:
     '@storybook/test@8.6.15>storybook': '8.4.4'
     '@storybook/test@8.6.14>storybook': '8.4.4'
     '@storybook/addon-interactions@8.6.14>storybook': '8.4.4'
-    '@formatjs/intl@4.1.4>typescript': '6.0.3'
-    'react-intl@10.1.0>typescript': '6.0.3'
+    '@formatjs/intl@4.1.4>typescript': '6.0.2'
+    'react-intl@10.1.0>typescript': '6.0.2'
     '@storybook/react@8.4.4>@storybook/test': '8.6.15'
     'stylelint-use-logical-spec@5.0.1>stylelint': '17.11.1'
-    'react-popper@2.3.0>react': '18.3.1'
-    'react-popper@2.3.0>react-dom': '18.3.1'
+    'react-popper@2.3.0>react': '19.3.0'
+    'react-popper@2.3.0>react-dom': '19.3.0'
 
 allowedDeprecatedVersions:
   '@humanwhocodes/config-array': '0.11.14'
   '@humanwhocodes/object-schema': '2.0.3'
-  '@xmldom/xmldom': '0.8.10'
   'boolean': '3.2.0'
   'deep-diff': '0.3.8'
   'eslint': '8.38.0'
@@ -140,3 +150,27 @@ allowedDeprecatedVersions:
   'uuid': '8.3.2 || 9.0.1'
   'whatwg-encoding': '2.0.0'
   'yaeti': '0.0.6'
+  '@yuku-parser/binding-win32-x64': '0.8.7'
+  '@yuku-parser/binding-darwin-x64': '0.8.7'
+  '@yuku-parser/binding-freebsd-x64': '0.8.7'
+  '@yuku-parser/binding-win32-arm64': '0.8.7'
+  '@yuku-parser/binding-darwin-arm64': '0.8.7'
+  '@yuku-parser/binding-android-arm64': '0.8.7'
+  '@yuku-parser/binding-linux-arm-gnu': '0.8.7'
+  '@yuku-parser/binding-linux-x64-gnu': '0.8.7'
+  '@yuku-parser/binding-linux-arm-musl': '0.8.7'
+  '@yuku-parser/binding-linux-x64-musl': '0.8.7'
+  '@yuku-parser/binding-linux-arm64-gnu': '0.8.7'
+  '@yuku-parser/binding-linux-arm64-musl': '0.8.7'
+  '@yuku-codegen/binding-win32-x64': '0.8.7'
+  '@yuku-codegen/binding-darwin-x64': '0.8.7'
+  '@yuku-codegen/binding-freebsd-x64': '0.8.7'
+  '@yuku-codegen/binding-win32-arm64': '0.8.7'
+  '@yuku-codegen/binding-darwin-arm64': '0.8.7'
+  '@yuku-codegen/binding-android-arm64': '0.8.7'
+  '@yuku-codegen/binding-linux-arm-gnu': '0.8.7'
+  '@yuku-codegen/binding-linux-x64-gnu': '0.8.7'
+  '@yuku-codegen/binding-linux-arm-musl': '0.8.7'
+  '@yuku-codegen/binding-linux-x64-musl': '0.8.7'
+  '@yuku-codegen/binding-linux-arm64-gnu': '0.8.7'
+  '@yuku-codegen/binding-linux-arm64-musl': '0.8.7'

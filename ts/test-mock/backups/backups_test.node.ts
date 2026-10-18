@@ -24,6 +24,7 @@ import {
   getMessageInTimelineByTimestamp,
   sendTextMessage,
   sendReaction,
+  getLoadedImagesInside,
 } from '../helpers.node.ts';
 import { toBase64 } from '../../Bytes.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
@@ -200,9 +201,7 @@ describe('backups', function (this: Mocha.Suite) {
       await conversationStack
         .getByRole('button', { name: 'Chat color' })
         .click();
-      await conversationStack
-        .locator('.ChatColorPicker__bubble--infrared')
-        .click();
+      await conversationStack.getByRole('option', { name: 'infrared' }).click();
 
       const backButton = conversationStack.locator(
         '.ConversationPanel__header__back-button'
@@ -286,9 +285,9 @@ describe('backups', function (this: Mocha.Suite) {
     let catPlaintextHash: string;
     {
       const window = await app.getWindow();
-      await getMessageInTimelineByTimestamp(window, catTimestamp)
-        .locator('img')
-        .waitFor();
+      await getLoadedImagesInside(
+        getMessageInTimelineByTimestamp(window, catTimestamp)
+      ).waitFor();
 
       const [catMessage] = await app.getMessagesBySentAt(catTimestamp);
       const [image] = catMessage?.attachments ?? [];
@@ -314,6 +313,10 @@ describe('backups', function (this: Mocha.Suite) {
 
         debug('Waiting for messages to pinned contact to come through');
         await pinnedElem.click();
+        await window
+          .locator('.ConversationPanel')
+          .locator('.module-message', { hasText: 'cat photo' })
+          .waitFor();
 
         const contactElem = leftPane.locator(
           `[data-testid="${friend.device.aci}"] >> "respond 4"`
@@ -335,7 +338,8 @@ describe('backups', function (this: Mocha.Suite) {
         debug('Going into the conversation');
         await contactElem.click();
         await window
-          .locator('.ConversationView .module-message >> "respond 4"')
+          .locator('.ConversationPanel')
+          .locator('.module-message', { hasText: 'respond 4' })
           .waitFor();
 
         debug('Waiting for conversation to be marked read');
@@ -347,21 +351,27 @@ describe('backups', function (this: Mocha.Suite) {
         debug('Opening story privacy');
         await window.locator('.StoriesTab__MoreActionsIcon').click();
         await window.getByRole('menuitem', { name: 'Story Privacy' }).click();
+
+        const dialog = window.getByRole('dialog', { name: 'Story privacy' });
+        await dialog.waitFor();
         await expect(
-          window.locator('.StoriesSettingsModal__overlay')
+          window.locator('.StoriesSettingsModal .module-modal-host__overlay')
         ).toHaveCSS('opacity', '1');
 
         await snapshot('story privacy');
 
         debug('Closing story privacy dialog');
-        await window.locator('.module-Modal__close-button').click();
+        await dialog.getByRole('button', { name: 'Close' }).click();
+        await dialog.waitFor({ state: 'detached' });
 
         debug('Switching to settings tab');
-        await window.getByTestId('NavTabsItem--Settings').click();
+        await window.getByRole('tab', { name: 'Settings' }).click();
 
         debug('Opening Notification Profiles list screen');
         await window.getByRole('button', { name: 'Notifications' }).click();
-        await window.getByTestId('ManageNotificationProfiles').click();
+        await window
+          .getByRole('button', { name: 'Notification profiles' })
+          .click();
         await expect(
           window.getByTestId(`EditProfile--${notificationProfileName1}`)
         ).toBeVisible();

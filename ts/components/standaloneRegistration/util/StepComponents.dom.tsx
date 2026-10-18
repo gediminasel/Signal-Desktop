@@ -22,7 +22,7 @@ export function Container({
   return (
     <div
       className={classNames(
-        tw('flex h-99.5 min-h-0 grow flex-col items-center text-center'),
+        tw('flex h-88 min-h-0 grow flex-col items-center text-center'),
         className
       )}
     >
@@ -121,5 +121,20 @@ export function Buttons({
       <Spacer className={tw('grow')} />
       {children}
     </div>
+  );
+}
+
+export function PinLearnMoreLink(
+  parts: Array<JSX.Element | string>
+): JSX.Element {
+  return (
+    <a
+      className={tw('text-primary')}
+      href={PIN_ARTICLE_ON_SUPPORT}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {parts}
+    </a>
   );
 }

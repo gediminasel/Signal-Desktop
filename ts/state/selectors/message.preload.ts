@@ -54,7 +54,6 @@ import type {
 } from '../../types/ServiceId.std.ts';
 
 import type { EmbeddedContactForUIType } from '../../types/EmbeddedContact.std.ts';
-import { embeddedContactSelector } from '../../types/EmbeddedContact.std.ts';
 import {
   BodyRange,
   type HydratedBodyRangesType,
@@ -74,6 +73,7 @@ import {
   defaultBlurHash,
   isDownloadable,
   isDownloaded,
+  getValidMessageAttachments,
 } from '../../util/Attachment.std.ts';
 import type { MessageAttachmentType } from '../../types/AttachmentDownload.std.ts';
 import type {
@@ -102,7 +102,6 @@ import {
 } from '../../util/getLocalAttachmentUrl.std.ts';
 import { isVoiceMessagePlayed } from '../../util/isVoiceMessagePlayed.std.ts';
 
-import { getAccountSelector } from './accounts.std.ts';
 import {
   getDefaultConversationColor,
   getHasMediaBackups,
@@ -117,10 +116,10 @@ import {
   getCachedConversationMemberColorsSelector,
   getContactNameColor,
   getPinnedMessagesMessageIds,
+  getStoriesState,
 } from './conversations.dom.ts';
 import {
   getIntl,
-  getRegionCode,
   getUserACI,
   getUserPNI,
   getUserConversationId,
@@ -132,7 +131,6 @@ import type {
   MessageWithUIFieldsType,
 } from '../ducks/conversations.preload.ts';
 
-import type { AccountSelectorType } from './accounts.std.ts';
 import type { CallSelectorType, CallStateType } from './calling.std.ts';
 import type { GetConversationByIdType } from './conversations.dom.ts';
 import {
@@ -184,6 +182,10 @@ import type { PinnedMessageNotificationData } from '../../components/conversatio
 import type { PollTerminateNotificationDataType } from '../../components/conversation/PollTerminateNotification.dom.tsx';
 import { Emoji } from '../../axo/emoji.std.ts';
 import { isDownloadableOrBackfillable } from '../../util/downloadAttachment.preload.ts';
+import type { TargetedMessageSource } from '../ducks/conversationsEnums.std.ts';
+import { formatEmbeddedContactForUI } from '../../util/sharedContact.std.ts';
+import type { ResolveSharedContactType } from './sharedContact.dom.ts';
+import { getResolveSharedContactSelector } from './sharedContact.dom.ts';
 
 const { groupBy, isEmpty, isNumber, isObject, map } = lodash;
 
@@ -209,22 +211,25 @@ type PropsForUnsupportedMessage = {
 
 export type GetPropsForBubbleOptions = Readonly<{
   conversationSelector: GetConversationByIdType;
+  resolveSharedContact: ResolveSharedContactType;
   ourConversationId?: string;
   ourNumber?: string;
   ourAci: AciString | undefined;
   ourPni: PniString | undefined;
-  targetedMessageId?: string;
-  targetedMessageCounter?: number;
+  targetedMessageId: string | null;
+  targetedMessageCounter: number | null;
+  targetedMessageSource: TargetedMessageSource | null;
   pinnedMessagesMessageIds: ReadonlyArray<string> | null;
   selectedMessageIds: ReadonlyArray<string> | undefined;
-  regionCode?: string;
   callSelector: CallSelectorType;
   callHistorySelector: CallHistorySelectorType;
   activeCall?: CallStateType;
-  accountSelector: AccountSelectorType;
   contactNameColors: Map<string, ContactNameColorType>;
   defaultConversationColor: DefaultConversationColorType;
   hasMediaBackups: boolean;
+  getStoryReplyAttachment: (
+    storyMessageId: string
+  ) => AttachmentType | undefined;
 }>;
 
 export function hasErrors(
@@ -335,18 +340,21 @@ export const getAttachmentsForMessage = (
       },
     ];
   }
-  return (
-    attachments
-      // Long message attachments are removed from message.attachments quickly,
-      // but in case they are still around, let's make sure not to show them
-      .filter(attachment => attachment.contentType !== LONG_MESSAGE)
-      .map(attachment =>
-        getPropsForAttachment(attachment, 'attachment', message, {
-          hasMediaBackups,
-        })
-      )
-      .filter(isNotNil)
-  );
+  return [
+    ...getValidMessageAttachments(
+      attachments
+        // Long message attachments are removed from message.attachments
+        // quickly, but in case they are still around, let's make sure not to
+        // show them
+        .filter(attachment => attachment.contentType !== LONG_MESSAGE)
+        .map(attachment =>
+          getPropsForAttachment(attachment, 'attachment', message, {
+            hasMediaBackups,
+          })
+        )
+        .filter(isNotNil)
+    ),
+  ];
 };
 
 export const processBodyRanges = (
@@ -651,22 +659,42 @@ const getPollForMessage = (
   };
 };
 
+export const getStoryReplyAttachmentSelector = createSelector(
+  getStoriesState,
+  ({ stories }) =>
+    (storyMessageId: string): AttachmentType | undefined => {
+      if (!storyMessageId) {
+        return undefined;
+      }
+      const story = stories.find(item => item.messageId === storyMessageId);
+      return story?.attachment;
+    }
+);
+
 const getPropsForStoryReplyContext = (
   message: Pick<
     MessageWithUIFieldsType,
-    'body' | 'conversationId' | 'storyReaction' | 'storyReplyContext'
+    | 'body'
+    | 'conversationId'
+    | 'storyReaction'
+    | 'storyId'
+    | 'storyReplyContext'
   >,
   {
     conversationSelector,
     ourConversationId,
     defaultConversationColor,
+    getStoryReplyAttachment,
   }: {
     conversationSelector: GetConversationByIdType;
     ourConversationId?: string;
     defaultConversationColor: DefaultConversationColorType;
+    getStoryReplyAttachment: (
+      storyMessageId: string
+    ) => AttachmentType | undefined;
   }
 ): PropsData['storyReplyContext'] => {
-  const { storyReaction, storyReplyContext } = message;
+  const { storyReaction, storyId, storyReplyContext } = message;
   if (!storyReplyContext) {
     return undefined;
   }
@@ -682,6 +710,9 @@ const getPropsForStoryReplyContext = (
     conversation,
     defaultConversationColor
   );
+  const storyAttachment = storyId
+    ? getStoryReplyAttachment(storyId)
+    : undefined;
 
   return {
     authorTitle,
@@ -689,14 +720,12 @@ const getPropsForStoryReplyContext = (
     customColor,
     emoji: storyReaction?.emoji,
     isFromMe,
-    rawAttachment: storyReplyContext.attachment
-      ? processQuoteAttachment(storyReplyContext.attachment)
+    rawAttachment: storyAttachment
+      ? processQuoteAttachment(storyAttachment)
       : undefined,
-    storyId: storyReplyContext.messageId,
-    text: getStoryReplyText(
-      window.SignalContext.i18n,
-      storyReplyContext.attachment
-    ),
+    // Only expose the storyId (making the quote clickable) when the story is found.
+    storyId: storyAttachment ? storyId : undefined,
+    text: getStoryReplyText(window.SignalContext.i18n, storyAttachment),
   };
 };
 
@@ -789,19 +818,20 @@ export type GetPropsForMessageOptions = Pick<
   GetPropsForBubbleOptions,
   | 'activeCall'
   | 'conversationSelector'
+  | 'resolveSharedContact'
   | 'ourConversationId'
   | 'ourAci'
   | 'ourPni'
   | 'ourNumber'
   | 'targetedMessageId'
   | 'targetedMessageCounter'
+  | 'targetedMessageSource'
   | 'pinnedMessagesMessageIds'
   | 'selectedMessageIds'
-  | 'regionCode'
-  | 'accountSelector'
   | 'contactNameColors'
   | 'defaultConversationColor'
   | 'hasMediaBackups'
+  | 'getStoryReplyAttachment'
 >;
 
 function getTextAttachment(
@@ -893,21 +923,28 @@ const getPropsForMessage = (
 
   const {
     activeCall,
-    accountSelector,
     conversationSelector,
+    resolveSharedContact,
     ourConversationId,
     ourNumber,
     ourAci,
-    regionCode,
     targetedMessageId,
     targetedMessageCounter,
+    targetedMessageSource,
     pinnedMessagesMessageIds,
     selectedMessageIds,
     contactNameColors,
     defaultConversationColor,
   } = options;
 
-  const { expireTimer, expirationStartTimestamp, conversationId } = message;
+  const {
+    callToActionId,
+    callToActionText,
+    expireTimer,
+    expirationStartTimestamp,
+    conversationId,
+  } = message;
+
   const expirationLength = expireTimer
     ? DurationInSeconds.toMillis(expireTimer)
     : undefined;
@@ -980,6 +1017,8 @@ const getPropsForMessage = (
             hasMediaBackups,
           }),
     payment,
+    callToActionId,
+    callToActionText,
     canCopy: canCopy(message),
     canEditMessage: canEditMessage(message) && !isGroupTerminated,
     canDeleteForEveryone: canDeleteForEveryoneInSelector(message, {
@@ -1003,7 +1042,7 @@ const getPropsForMessage = (
       ourAci,
     }),
     canSendPollVote: !isGroupTerminated,
-    contact: getPropsForEmbeddedContact(message, regionCode, accountSelector),
+    contact: getPropsForEmbeddedContact(message, resolveSharedContact),
     contactLabel,
     contactNameColor,
     conversationColor,
@@ -1041,7 +1080,8 @@ const getPropsForMessage = (
     isSignalConversation: isSignalConversation(author),
     isSticker: Boolean(sticker),
     isTargeted,
-    isTargetedCounter: isTargeted ? targetedMessageCounter : undefined,
+    isTargetedCounter: isTargeted ? targetedMessageCounter : null,
+    isTargetedSource: isTargeted ? targetedMessageSource : null,
     isTapToView: isMessageTapToView,
     isTapToViewError:
       isMessageTapToView && isIncoming(message) && message.isTapToViewInvalid,
@@ -1065,52 +1105,53 @@ const getPropsForMessage = (
 // component that has access to selectors.
 export const getMessagePropsSelector = createSelector(
   getConversationSelector,
+  getResolveSharedContactSelector,
   getUserConversationId,
   getUserACI,
   getUserPNI,
   getUserNumber,
-  getRegionCode,
-  getAccountSelector,
   getCachedConversationMemberColorsSelector,
   getTargetedMessage,
   getPinnedMessagesMessageIds,
   getSelectedMessageIds,
   getDefaultConversationColor,
   getHasMediaBackups,
+  getStoryReplyAttachmentSelector,
   (
     conversationSelector,
+    resolveSharedContact,
     ourConversationId,
     ourAci,
     ourPni,
     ourNumber,
-    regionCode,
-    accountSelector,
     cachedConversationMemberColorsSelector,
     targetedMessage,
     pinnedMessagesMessageIds,
     selectedMessageIds,
     defaultConversationColor,
-    hasMediaBackups
+    hasMediaBackups,
+    getStoryReplyAttachment
   ) =>
     (message: MessageWithUIFieldsType) => {
       const contactNameColors = cachedConversationMemberColorsSelector(
         message.conversationId
       );
       return getPropsForMessage(message, {
-        accountSelector,
         contactNameColors,
         conversationSelector,
+        resolveSharedContact,
         ourConversationId,
         ourNumber,
         ourAci,
         ourPni,
-        regionCode,
-        targetedMessageCounter: targetedMessage?.counter,
-        targetedMessageId: targetedMessage?.id,
+        targetedMessageCounter: targetedMessage?.counter ?? null,
+        targetedMessageId: targetedMessage?.id ?? null,
+        targetedMessageSource: targetedMessage?.source ?? null,
         pinnedMessagesMessageIds,
         selectedMessageIds,
         defaultConversationColor,
         hasMediaBackups,
+        getStoryReplyAttachment,
       });
     }
 );
@@ -2211,24 +2252,17 @@ function getDeletedForEveryoneByAdmin(
 
 function getPropsForEmbeddedContact(
   message: MessageWithUIFieldsType,
-  regionCode: string | undefined,
-  accountSelector: (identifier?: string) => ServiceIdString | undefined
+  resolveSharedContact: ResolveSharedContactType
 ): ReadonlyDeep<EmbeddedContactForUIType> | undefined {
-  const contacts = message.contact;
-  if (!contacts || !contacts.length) {
-    return undefined;
+  const firstContact = message.contact?.[0];
+  if (!firstContact) {
+    return;
   }
 
-  // oxlint-disable-next-line typescript/no-non-null-assertion
-  const firstContact = contacts[0]!;
-  const numbers = firstContact?.number;
-  const firstNumber = numbers && numbers[0] ? numbers[0].value : undefined;
-
-  return embeddedContactSelector(firstContact, {
-    regionCode,
-    firstNumber,
-    serviceId: accountSelector(firstNumber),
-  });
+  return formatEmbeddedContactForUI(
+    firstContact,
+    resolveSharedContact(firstContact)
+  );
 }
 
 export function getPropsForAttachment(
@@ -2914,11 +2948,10 @@ function getMessageDetailRecipients(
 }
 
 export const getMessageDetailsSelector = createSelector(
-  getAccountSelector,
   getCachedConversationMemberColorsSelector,
   getConversationSelector,
+  getResolveSharedContactSelector,
   getIntl,
-  getRegionCode,
   getMessages,
   getUserACI,
   getUserPNI,
@@ -2929,12 +2962,12 @@ export const getMessageDetailsSelector = createSelector(
   getDefaultConversationColor,
   getHasUnidentifiedDeliveryIndicators,
   getHasMediaBackups,
+  getStoryReplyAttachmentSelector,
   (
-    accountSelector,
     cachedConversationMemberColorsSelector,
     conversationSelector,
+    resolveSharedContact,
     i18n,
-    regionCode,
     messageLookup,
     ourAci,
     ourPni,
@@ -2944,7 +2977,8 @@ export const getMessageDetailsSelector = createSelector(
     selectedMessageIds,
     defaultConversationColor,
     hasUnidentifiedDeliveryIndicators,
-    hasMediaBackups
+    hasMediaBackups,
+    getStoryReplyAttachment
   ): ((messageId: string) => SmartMessageDetailPropsType | undefined) =>
     (messageId: string) => {
       if (!messageLookup || !ourConversationId) {
@@ -2984,20 +3018,23 @@ export const getMessageDetailsSelector = createSelector(
         contacts,
         errors,
         message: getPropsForMessage(message, {
-          accountSelector,
           contactNameColors: cachedConversationMemberColorsSelector(
             message.conversationId
           ),
           conversationSelector,
+          resolveSharedContact,
           ourAci,
           ourPni,
           ourConversationId,
           ourNumber,
-          regionCode,
           pinnedMessagesMessageIds,
           selectedMessageIds,
+          targetedMessageId: null,
+          targetedMessageCounter: null,
+          targetedMessageSource: null,
           defaultConversationColor,
           hasMediaBackups,
+          getStoryReplyAttachment,
         }),
         receivedAt: message.received_at_ms ?? message.received_at ?? 0,
       };
