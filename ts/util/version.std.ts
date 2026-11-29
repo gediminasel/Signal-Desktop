@@ -14,7 +14,8 @@ export const isProduction = (version: string): boolean => {
 };
 
 export const isBeta = (version: string): boolean =>
-  semver.parse(version)?.prerelease[0] === 'beta';
+  semver.parse(version)?.prerelease[0] === 'beta' ||
+  semver.parse(version)?.prerelease[0] === 'lel';
 
 export const isNightly = (version: string): boolean =>
   isAlpha(version) || isAxolotl(version);

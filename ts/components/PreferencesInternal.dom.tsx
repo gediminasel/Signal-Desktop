@@ -13,7 +13,7 @@ import { SECOND } from '../util/durations/index.std.ts';
 import type { ValidationResultType as BackupValidationResultType } from '../services/backups/index.preload.ts';
 import { SettingsRow, FlowingSettingsControl } from './PreferencesUtil.dom.tsx';
 import type { MessageCountBySchemaVersionType } from '../sql/Interface.std.ts';
-import type { MessageAttributesType } from '../model-types.d.ts';
+import type { MessageAttributesType } from '../model-types.std.ts';
 import type { DonationReceipt } from '../types/Donations.std.ts';
 import type { StorageAccessType } from '../types/StorageKeys.std.ts';
 import { createLogger } from '../logging/log.std.ts';
@@ -84,7 +84,7 @@ export function PreferencesInternal({
   donationReceipts: ReadonlyArray<DonationReceipt>;
   internalAddDonationReceipt: (receipt: DonationReceipt) => void;
   saveAttachmentToDisk: (options: {
-    data: Uint8Array<ArrayBuffer>;
+    data: { type: 'bytes'; bytes: Iterable<Uint8Array<ArrayBuffer>> };
     name: string;
     baseDir?: string | undefined;
   }) => Promise<{ fullPath: string; name: string } | null>;
@@ -312,7 +312,7 @@ export function PreferencesInternal({
 
         const result = await saveAttachmentToDisk({
           name: `Signal_Receipt_${new Date(receipt.timestamp).toISOString().split('T')[0]}.png`,
-          data: new Uint8Array(buffer),
+          data: { type: 'bytes', bytes: [new Uint8Array(buffer)] },
         });
 
         if (result) {

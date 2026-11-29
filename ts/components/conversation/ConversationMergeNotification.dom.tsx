@@ -5,7 +5,7 @@ import type { LocalizerType } from '../../types/Util.std.ts';
 import { getStringForConversationMerge } from '../../util/getStringForConversationMerge.std.ts';
 import { Emojify } from './Emojify.dom.tsx';
 import { I18n } from '../I18n.dom.tsx';
-import { AxoDialog } from '../../axo/AxoDialog.dom.tsx';
+import { AxoDialog } from '../../axo/dialogs/AxoDialog.dom.tsx';
 import { AxoChatEvent } from '../../axo/chat/AxoChatEvent.dom.tsx';
 import { tw } from '../../axo/tw.dom.tsx';
 
@@ -32,12 +32,15 @@ export function ConversationMergeNotification(props: PropsType): ReactNode {
     i18n,
   });
 
+  const hasObsoleteConversationTitle =
+    obsoleteConversationTitle != null && obsoleteConversationTitle !== '';
+
   return (
     <AxoChatEvent.Root variant="secondary">
       <AxoChatEvent.Body symbol="merge">
         <Emojify text={message} />
       </AxoChatEvent.Body>
-      {obsoleteConversationTitle != null && (
+      {hasObsoleteConversationTitle && (
         <ConversationMergeNotificationDialog
           i18n={i18n}
           conversationTitle={conversationTitle}
@@ -75,7 +78,7 @@ function ConversationMergeNotificationDialog(
           <AxoDialog.Close />
         </AxoDialog.Header>
         <AxoDialog.Body>
-          <div className={tw('mb-4 flex justify-center')}>
+          <div className={tw('mb-2.5 flex justify-center')}>
             <img
               role="none"
               src="images/merged-chat.svg"

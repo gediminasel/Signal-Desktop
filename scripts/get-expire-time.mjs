@@ -15,7 +15,8 @@ const isNotUpdatable = !version.isUpdatable;
 
 // NB: Build expirations are also determined via users' auto-update settings; see
 // getExpirationTimestamp
-const validDuration = isNotUpdatable && version.channel !== 'lel' ? DAY * 30 : DAY * 90;
+const validDuration =
+  isNotUpdatable && version.channel !== 'lel' ? DAY * 30 : DAY * 90;
 const buildExpiration = buildCreation + validDuration;
 
 const localProductionPath = join(

@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-81IYGJ85pNcWDzbTUlq6rQPrOtetXo2Na4rMOPxoECY=";
   };
 
+  __structuredAttrs = true;
   strictDeps = true;
   nativeBuildInputs = [
     nodejs

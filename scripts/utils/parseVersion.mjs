@@ -54,9 +54,7 @@ export function parseVersion(version) {
       `Expected channel "${channel}" to have prepatch number in version: "${version}"`
     );
     prepatch = pre2;
-  } else if (
-    pre1 === 'lel'
-  ) {
+  } else if (pre1 === 'lel') {
     channel = pre1;
     prepatch = null;
   } else {

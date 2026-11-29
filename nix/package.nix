@@ -9,7 +9,7 @@
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
-  electron_44,
+  electron_45,
   python3,
   makeWrapper,
   callPackage,
@@ -34,7 +34,7 @@ assert lib.throwIf (commandLineArgs != "")
 let
   nodejs = nodejs_24;
   pnpm = pnpm_11;
-  electron = electron_44;
+  electron = electron_45;
 
   libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs; };
   signal-sqlcipher = callPackage ./signal-sqlcipher.nix {
@@ -42,10 +42,10 @@ let
     inherit nodejs;
   };
 
-  webrtc = callPackage ./webrtc.nix { };
+  webrtc = callPackage ./webrtc.nix { ringrtcSrc = ringrtc.src; };
   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
 
-  version = "8.34.0-lel";
+  version = "8.39.0-lel";
 
   src = lib.fileset.toSource {
     root = ../.;
@@ -54,7 +54,7 @@ let
 
   apple-emoji = fetchurl {
     url = "https://github.com/signalapp/Signal-Desktop/raw/refs/tags/v${version}/fonts/emoji.woff2";
-    hash = "sha256-8l4/Mk/EAozouNqUeeQ1XdpzDBHMKOCz9Aw54mUPj5g=";
+    hash = "sha256-NnkcLFuc5m2MJDDkuAF3IMWH+jD/O5vmMzDOj0Fxz1A=";
     meta.license = lib.licenses.unfree;
   };
 
@@ -78,13 +78,15 @@ let
         pnpm config set fetch-timeout 300000
       '';
       fetcherVersion = 4;
-      hash = "sha256-PYmuTeyQ5V1/Wnt8KTRBT4HQLarNU0NF/yfetoS0k/c=";
+      hash = "sha256-zqF3VTHysE+aqb7mQx+7cdEwAgznxWbS5MODVEDRsmc=";
     };
 
     postPatch = ''
     '';
 
+    __structuredAttrs = true;
     strictDeps = true;
+
     nativeBuildInputs = [
       nodejs
       pnpmConfigHook
@@ -103,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "signal-desktop";
   inherit src version;
 
+  __structuredAttrs = true;
   strictDeps = true;
   nativeBuildInputs = [
     actool
@@ -187,7 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpm config set fetch-timeout 300000
     '';
     fetcherVersion = 4;
-    hash = "sha256-PYmuTeyQ5V1/Wnt8KTRBT4HQLarNU0NF/yfetoS0k/c=";
+    hash = "sha256-zqF3VTHysE+aqb7mQx+7cdEwAgznxWbS5MODVEDRsmc=";
   };
 
   env = {
@@ -195,7 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
     SIGNAL_ENV = "production";
     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
     # We set the source-changed date to match the corresponding upstream release date.
-    SOURCE_DATE_EPOCH = 1792363971;
+    SOURCE_DATE_EPOCH = 1795916182;
   };
 
   preBuild = ''

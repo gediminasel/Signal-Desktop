@@ -217,6 +217,16 @@
   @include module-message__buttons__button('../images/icons/v3/save/save.svg');
 }
 
+.module-message__buttons__favorite {
+  @include module-message__buttons__button('../images/icons/v3/star/star.svg');
+}
+
+.module-message__buttons__unfavorite {
+  @include module-message__buttons__button(
+    '../images/icons/v3/star/star-slash.svg'
+  );
+}
+
 .module-message__buttons__react {
   @include module-message__buttons__button(
     '../images/icons/v3/heart/heart-plus.svg'
@@ -1754,37 +1764,6 @@ $timer-icons:
         variables.$color-gray-05
       );
     }
-  }
-}
-
-// Module: In Contacts Icon
-
-.module-in-contacts-icon__icon {
-  display: inline-block;
-  height: 14px;
-  width: 14px;
-
-  margin-bottom: 2px;
-  vertical-align: middle;
-
-  @include mixins.light-theme {
-    @include mixins.color-svg(
-      '../images/icons/v3/person/person-circle-compact.svg',
-      variables.$color-gray-60
-    );
-  }
-  @include mixins.dark-theme {
-    @include mixins.color-svg(
-      '../images/icons/v3/person/person-circle-compact.svg',
-      variables.$color-gray-25
-    );
-  }
-
-  &:focus-visible {
-    @include mixins.color-svg(
-      '../images/icons/v3/person/person-circle-compact.svg',
-      variables.$color-ultramarine
-    );
   }
 }
 
@@ -3603,7 +3582,8 @@ button.module-image__border-overlay:focus-visible {
 
   position: fixed;
   z-index: variables.$z-index-calling-pip;
-  overflow: hidden;
+  // Focusing the offscreen controls must not scroll the PiP
+  overflow: clip;
 
   & .module-ongoing-call__group-call-remote-participant {
     border-radius: 0;
@@ -3804,11 +3784,6 @@ button.module-image__border-overlay:focus-visible {
 
   &__title {
     @include mixins.font-body-2-bold;
-  }
-
-  &__contact-icon {
-    margin-inline-start: 0.3em;
-    background-color: variables.$color-gray-25;
   }
 
   &__list {
@@ -4664,84 +4639,8 @@ button.module-calling-participants-list__contact {
     padding-block: 15px;
 
     &__back-button {
-      @include mixins.button-reset;
-
-      & {
-        margin-inline-start: 16px;
-
-        width: 20px;
-        height: 20px;
-      }
-
-      &:disabled {
-        cursor: not-allowed;
-      }
-
-      @include mixins.light-theme {
-        &:dir(ltr) {
-          @include mixins.color-svg(
-            '../images/icons/v3/chevron/chevron-left.svg',
-            variables.$color-gray-60
-          );
-        }
-        &:dir(rtl) {
-          @include mixins.color-svg(
-            '../images/icons/v3/chevron/chevron-right.svg',
-            variables.$color-gray-60
-          );
-        }
-      }
-      @include mixins.light-theme {
-        &:dir(ltr) {
-          &:focus-visible {
-            @include mixins.color-svg(
-              '../images/icons/v3/chevron/chevron-left.svg',
-              variables.$color-ultramarine
-            );
-          }
-        }
-        &:dir(rtl) {
-          &:focus {
-            @include mixins.color-svg(
-              '../images/icons/v3/chevron/chevron-right.svg',
-              variables.$color-ultramarine
-            );
-          }
-        }
-      }
-
-      @include mixins.dark-theme {
-        &:dir(ltr) {
-          @include mixins.color-svg(
-            '../images/icons/v3/chevron/chevron-left.svg',
-            variables.$color-gray-25
-          );
-        }
-        &:dir(rtl) {
-          @include mixins.color-svg(
-            '../images/icons/v3/chevron/chevron-right.svg',
-            variables.$color-gray-25
-          );
-        }
-      }
-      @include mixins.dark-theme {
-        &:dir(ltr) {
-          &:focus-visible {
-            @include mixins.color-svg(
-              '../images/icons/v3/chevron/chevron-left.svg',
-              variables.$color-ultramarine-light
-            );
-          }
-        }
-        &:dir(rtl) {
-          &:focus-visible {
-            @include mixins.color-svg(
-              '../images/icons/v3/chevron/chevron-right.svg',
-              variables.$color-ultramarine-light
-            );
-          }
-        }
-      }
+      margin-block: -4px;
+      margin-inline-start: 12px;
 
       .NavSidebar--narrow & {
         margin-inline-start: 0;
@@ -4751,7 +4650,7 @@ button.module-calling-participants-list__contact {
     &__text {
       @include mixins.font-body-1-bold;
       flex-grow: 1;
-      padding-inline-end: 36px;
+      padding-inline-end: 40px;
       text-align: center;
 
       @include mixins.light-theme {
@@ -4788,42 +4687,6 @@ button.module-calling-participants-list__contact {
         margin-inline-end: 12px;
       }
     }
-  }
-}
-
-.module-left-pane__startComposingIcon {
-  display: block;
-  width: 20px;
-  height: 20px;
-  @include mixins.light-theme {
-    @include mixins.color-svg(
-      '../images/icons/v3/compose/compose.svg',
-      variables.$color-gray-75
-    );
-  }
-  @include mixins.dark-theme {
-    @include mixins.color-svg(
-      '../images/icons/v3/compose/compose.svg',
-      variables.$color-gray-15
-    );
-  }
-}
-
-.module-left-pane__moreActionsIcon {
-  display: block;
-  width: 20px;
-  height: 20px;
-  @include mixins.light-theme {
-    @include mixins.color-svg(
-      '../images/icons/v3/more/more.svg',
-      variables.$color-black
-    );
-  }
-  @include mixins.dark-theme {
-    @include mixins.color-svg(
-      '../images/icons/v3/more/more.svg',
-      variables.$color-gray-15
-    );
   }
 }
 
@@ -5072,54 +4935,6 @@ button.module-calling-participants-list__contact {
   }
 }
 
-/* Calling: Device Selection */
-
-.module-calling-device-selection {
-  position: relative;
-}
-
-.module-calling-device-selection__close-button {
-  @include mixins.button-reset;
-
-  & {
-    @include mixins.color-svg(
-      '../images/icons/v3/x/x.svg',
-      variables.$color-gray-15
-    );
-  }
-  & {
-    height: 24px;
-    position: absolute;
-    inset-inline-end: 5px;
-    top: 0;
-    width: 24px;
-    z-index: variables.$z-index-above-base;
-  }
-
-  &:focus-visible,
-  &:active,
-  &:hover {
-    background-color: variables.$color-ultramarine;
-  }
-}
-
-.module-calling-device-selection__title {
-  @include mixins.font-title-2;
-  margin-top: 12px;
-  margin-bottom: 20px;
-}
-
-.module-calling-device-selection__label {
-  @include mixins.font-body-1-bold;
-  display: block;
-  margin-bottom: 16px;
-}
-
-.module-calling-device-selection__select {
-  margin-bottom: 20px;
-  position: relative;
-}
-
 // Module: GroupV1 Disabled Actions
 
 .module-group-v1-disabled-actions {
@@ -5268,244 +5083,6 @@ button.module-calling-participants-list__contact {
   .module-modal-host__overlay,
   .module-modal-host__overlay-container {
     z-index: $loading-screen-modal-overlay;
-  }
-}
-
-// Module: GroupV2 Join Dialog
-
-.module-group-v2-join-dialog {
-  @include mixins.font-body-1;
-  border-radius: 8px;
-  width: 360px;
-  margin-inline: auto;
-  padding: 20px;
-
-  position: relative;
-
-  @include mixins.light-theme {
-    background-color: variables.$color-white;
-  }
-  @include mixins.dark-theme {
-    background-color: variables.$color-gray-95;
-  }
-}
-.module-group-v2-join-dialog__close-button {
-  @include mixins.button-reset;
-  & {
-    position: absolute;
-    inset-inline-end: 12px;
-    top: 12px;
-
-    height: 24px;
-    width: 24px;
-
-    @include mixins.light-theme {
-      @include mixins.color-svg(
-        '../images/icons/v3/x/x.svg',
-        variables.$color-gray-75
-      );
-    }
-
-    @include mixins.dark-theme {
-      @include mixins.color-svg(
-        '../images/icons/v3/x/x.svg',
-        variables.$color-gray-15
-      );
-    }
-  }
-
-  &:focus-visible {
-    @include mixins.light-theme {
-      background-color: variables.$color-ultramarine;
-    }
-    @include mixins.dark-theme {
-      background-color: variables.$color-ultramarine-light;
-    }
-  }
-}
-.module-group-v2-join-dialog__title {
-  @include mixins.font-title-2;
-  text-align: center;
-  margin-top: 12px;
-  margin-bottom: 2px;
-}
-.module-group-v2-join-dialog__avatar {
-  text-align: center;
-}
-.module-group-v2-join-dialog__metadata {
-  color: variables.$color-gray-60;
-  text-align: center;
-}
-.module-group-v2-join-dialog__prompt {
-  margin-top: 40px;
-
-  &--approval {
-    @include mixins.font-subtitle;
-    color: variables.$color-gray-45;
-    margin-top: 40px;
-  }
-}
-.module-group-v2-join-dialog__buttons {
-  margin-top: 16px;
-
-  text-align: center;
-
-  display: flex;
-}
-.module-group-v2-join-dialog__button {
-  // Start flex basis at zero so text width doesn't affect layout. We want the buttons
-  //   evenly distributed.
-  flex: 1 1 0px;
-
-  &:not(:first-of-type) {
-    margin-inline-start: 16px;
-  }
-}
-.module-group-v2-join-dialog__description {
-  color: variables.$color-gray-60;
-  margin-top: 12px;
-}
-
-// Module: Progress Dialog
-
-.module-progress-dialog {
-  width: 138px;
-  padding: 18px;
-  border-radius: 8px;
-  @include mixins.popper-shadow();
-
-  & {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    @include mixins.light-theme() {
-      background: variables.$color-white;
-      color: variables.$color-gray-90;
-    }
-
-    @include mixins.dark-theme() {
-      background: variables.$color-gray-80;
-      color: variables.$color-gray-05;
-    }
-  }
-}
-
-.module-progress-dialog__spinner {
-  padding: 10px;
-}
-
-.module-progress-dialog__text {
-  @include mixins.font-body-2;
-}
-
-.module-progress-dialog__overlay {
-  background: variables.$color-black-alpha-40;
-  position: fixed;
-  inset-inline-start: 0;
-  top: 0;
-  width: 100vw;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: variables.$z-index-popup-overlay;
-}
-
-.module-tooltip {
-  --tooltip-text-color: #{variables.$color-gray-75};
-  --tooltip-background-color: #{variables.$color-gray-02};
-
-  @mixin tooltip-dark-theme-variables {
-    --tooltip-text-color: #{variables.$color-gray-05};
-    --tooltip-background-color: #{variables.$color-gray-65};
-  }
-  &--dark-theme {
-    @include tooltip-dark-theme-variables;
-  }
-  @include mixins.dark-theme {
-    @include tooltip-dark-theme-variables;
-  }
-
-  & {
-    background-color: var(--tooltip-background-color);
-    border-radius: 8px;
-    color: var(--tooltip-text-color);
-    display: inline-block;
-    padding-block: 8px;
-    padding-inline: 21px;
-    position: fixed;
-    text-align: center;
-    z-index: variables.$z-index-tooltip;
-  }
-
-  .module-tooltip-arrow {
-    position: absolute;
-    /* stylelint-disable-next-line declaration-property-value-disallowed-list */
-    direction: ltr;
-  }
-
-  .module-tooltip-arrow::after {
-    border: solid 6px transparent;
-    content: '';
-    display: block;
-    height: 0;
-    /* stylelint-disable-next-line liberty/use-logical-spec */
-    margin-left: -6px;
-    margin-top: -6px;
-    position: absolute;
-    width: 0;
-  }
-
-  &[data-placement='top'] {
-    .module-tooltip-arrow {
-      bottom: 0;
-    }
-
-    .module-tooltip-arrow::after {
-      bottom: -12px;
-      border-top-color: var(--tooltip-background-color);
-    }
-  }
-
-  &[data-placement='right'] {
-    .module-tooltip-arrow {
-      /* stylelint-disable-next-line liberty/use-logical-spec */
-      left: 0;
-    }
-
-    .module-tooltip-arrow::after {
-      /* stylelint-disable-next-line liberty/use-logical-spec */
-      left: -6px;
-      /* stylelint-disable-next-line liberty/use-logical-spec */
-      border-right-color: var(--tooltip-background-color);
-    }
-  }
-
-  &[data-placement='bottom'] {
-    .module-tooltip-arrow {
-      top: 0;
-    }
-
-    .module-tooltip-arrow::after {
-      top: -6px;
-      border-bottom-color: var(--tooltip-background-color);
-    }
-  }
-
-  &[data-placement='left'] {
-    .module-tooltip-arrow {
-      /* stylelint-disable-next-line liberty/use-logical-spec */
-      right: 0;
-    }
-
-    .module-tooltip-arrow::after {
-      /* stylelint-disable-next-line liberty/use-logical-spec */
-      right: -12px;
-      /* stylelint-disable-next-line liberty/use-logical-spec */
-      border-left-color: var(--tooltip-background-color);
-    }
   }
 }
 

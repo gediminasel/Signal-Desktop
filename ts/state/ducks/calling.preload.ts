@@ -14,7 +14,7 @@ import {
 import { getOwn } from '../../util/getOwn.std.ts';
 import * as Errors from '../../types/errors.std.ts';
 import { getIntl, getPlatform } from '../selectors/user.std.ts';
-import { isConversationTooBigToRing } from '../../conversations/isConversationTooBigToRing.dom.ts';
+import { isConversationTooBigToRing } from '../../conversations/isConversationTooBigToRing.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
 import { drop } from '../../util/drop.std.ts';
 import {
@@ -30,11 +30,11 @@ import type {
   ActiveCallReactionsType,
   ChangeIODevicePayloadType,
   GroupCallVideoRequest,
-  MediaDeviceSettings,
   ObservedRemoteMuteType,
   PresentedSource,
   PresentableSource,
   RemoveClientType,
+  MediaDeviceSettings,
 } from '../../types/Calling.std.ts';
 import {
   isCallLinkAdmin,
@@ -51,6 +51,8 @@ import {
   CallState,
   GroupCallConnectionState,
   GroupCallJoinState,
+  getEmptyAudioDeviceList,
+  getDefaultAudioPreference,
 } from '../../types/Calling.std.ts';
 import { CallMode } from '../../types/CallDisposition.std.ts';
 import { callingTones } from '../../util/callingTones.preload.ts';
@@ -77,9 +79,9 @@ import { waitForOnline } from '../../util/waitForOnline.dom.ts';
 import * as mapUtil from '../../util/mapUtil.std.ts';
 import { isCallSafe } from '../../util/isCallSafe.dom.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
-import { SHOW_TOAST } from './toast.preload.ts';
-import { ToastType } from '../../types/Toast.dom.tsx';
-import type { ShowToastActionType } from './toast.preload.ts';
+import { SHOW_TOAST } from './toast.dom.ts';
+import { ToastType } from '../../types/Toast.std.ts';
+import type { ShowToastActionType } from './toast.dom.ts';
 import type { BoundActionCreatorsMapObject } from '../../hooks/useBoundActions.std.ts';
 import { useBoundActions } from '../../hooks/useBoundActions.std.ts';
 import {
@@ -106,7 +108,7 @@ import {
   hideCallQualitySurvey,
 } from './globalModals.preload.ts';
 import { CallQualitySurvey } from '../../types/CallQualitySurvey.std.ts';
-import { isCallFailure } from '../../util/callQualitySurvey.dom.ts';
+import { isCallFailure } from '../../util/callQualitySurvey.std.ts';
 import { ButtonVariant } from '../../components/Button.dom.tsx';
 import { getConversationIdForLogging } from '../../util/idForLogging.preload.ts';
 import { DataReader, DataWriter } from '../../sql/Client.preload.ts';
@@ -125,11 +127,11 @@ import { callLinkRefreshJobQueue } from '../../jobs/callLinkRefreshJobQueue.prel
 import {
   isOnline,
   submitCallQualitySurvey as submitCallQualitySurveyToServer,
+  type CallQualitySurveyType,
 } from '../../textsecure/WebAPI.preload.ts';
 import { itemStorage } from '../../textsecure/Storage.preload.ts';
 import type { SizeCallbackType } from '../../calling/VideoSupport.preload.ts';
 import { noopAction, type NoopActionType } from './noop.std.ts';
-import type { SignalService } from '../../protobuf/index.std.ts';
 import { Emoji } from '../../axo/emoji.std.ts';
 import type { ErrorModalDataProps } from '../../components/ErrorModal.dom.tsx';
 import { callLinkCleanupService } from '../../services/expiring/callLinkCleanupService.preload.ts';
@@ -138,6 +140,7 @@ import type {
   StateDispatch,
   SyncStateThunk,
 } from '../types.std.ts';
+import OS from '../../util/os/osMain.node.ts';
 
 const { omit } = lodash;
 
@@ -262,14 +265,16 @@ export type CQSSubmissionStateType = ReadonlyDeep<{
 }>;
 
 // oxlint-disable-next-line signal-desktop/enforce-type-alias-readonlydeep
-export type CallingStateType = MediaDeviceSettings & {
-  callsByConversation: CallsByConversationType;
-  adhocCalls: AdhocCallsType;
-  callLinks: CallLinksByRoomIdType;
-  activeCallState?: ActiveCallStateType | WaitingCallStateType;
-  capturerBaton?: DesktopCapturerBaton;
-  callQualitySurveySubmission: CQSSubmissionStateType;
-};
+export type CallingStateType = Readonly<
+  MediaDeviceSettings & {
+    callsByConversation: CallsByConversationType;
+    adhocCalls: AdhocCallsType;
+    callLinks: CallLinksByRoomIdType;
+    activeCallState?: ActiveCallStateType | WaitingCallStateType;
+    capturerBaton?: DesktopCapturerBaton;
+    callQualitySurveySubmission: CQSSubmissionStateType;
+  }
+>;
 
 export type AcceptCallType = ReadonlyDeep<{
   conversationId: string;
@@ -375,17 +380,9 @@ export type PeekNotConnectedGroupCallType = ReadonlyDeep<{
   conversationId: string;
 }>;
 
-type StartDirectCallType = ReadonlyDeep<{
+export type StartCallType = ReadonlyDeep<{
   conversationId: string;
-  hasLocalAudio: boolean;
-  hasLocalVideo: boolean;
 }>;
-
-export type StartCallType = ReadonlyDeep<
-  StartDirectCallType & {
-    callMode: CallMode.Direct | CallMode.Group | CallMode.Adhoc;
-  }
->;
 
 export type RemoteVideoChangeType = ReadonlyDeep<{
   conversationId: string;
@@ -690,7 +687,6 @@ const HANDLE_CALL_LINK_DELETE = 'calling/HANDLE_CALL_LINK_DELETE';
 const HANG_UP = 'calling/HANG_UP';
 const INCOMING_DIRECT_CALL = 'calling/INCOMING_DIRECT_CALL';
 const INCOMING_GROUP_CALL = 'calling/INCOMING_GROUP_CALL';
-const OUTGOING_CALL = 'calling/OUTGOING_CALL';
 const PEEK_GROUP_CALL_FULFILLED = 'calling/PEEK_GROUP_CALL_FULFILLED';
 const RAISE_HAND_GROUP_CALL = 'calling/RAISE_HAND_GROUP_CALL';
 const REFRESH_IO_DEVICES = 'calling/REFRESH_IO_DEVICES';
@@ -712,7 +708,6 @@ const SET_CAPTURER_BATON = 'calling/SET_CAPTURER_BATON';
 const SUGGEST_LOWER_HAND = 'calling/SUGGEST_LOWER_HAND';
 const TOGGLE_NEEDS_SCREEN_RECORDING_PERMISSIONS =
   'calling/TOGGLE_NEEDS_SCREEN_RECORDING_PERMISSIONS';
-const START_DIRECT_CALL = 'calling/START_DIRECT_CALL';
 const TOGGLE_PARTICIPANTS = 'calling/TOGGLE_PARTICIPANTS';
 const TOGGLE_PIP = 'calling/TOGGLE_PIP';
 const TOGGLE_SELF_VIEW_EXPANDED = 'calling/TOGGLE_SELF_VIEW_EXPANDED';
@@ -898,11 +893,6 @@ export type SendGroupCallReactionActionType = ReadonlyDeep<{
   payload: SendGroupCallReactionLocalCopyType;
 }>;
 
-type OutgoingCallActionType = ReadonlyDeep<{
-  type: 'calling/OUTGOING_CALL';
-  payload: StartDirectCallType;
-}>;
-
 export type PeekGroupCallFulfilledActionType = ReadonlyDeep<{
   type: 'calling/PEEK_GROUP_CALL_FULFILLED';
   payload: {
@@ -1000,10 +990,6 @@ type SetOutgoingRingActionType = ReadonlyDeep<{
   payload: boolean;
 }>;
 
-type StartDirectCallActionType = ReadonlyDeep<{
-  type: 'calling/START_DIRECT_CALL';
-  payload: StartDirectCallType;
-}>;
 type SuggestLowerHandActionType = ReadonlyDeep<{
   type: 'calling/SUGGEST_LOWER_HAND';
   payload: { suggestLowerHand: boolean };
@@ -1011,6 +997,7 @@ type SuggestLowerHandActionType = ReadonlyDeep<{
 
 type ToggleNeedsScreenRecordingPermissionsActionType = ReadonlyDeep<{
   type: 'calling/TOGGLE_NEEDS_SCREEN_RECORDING_PERMISSIONS';
+  payload: boolean;
 }>;
 
 type ToggleParticipantsActionType = ReadonlyDeep<{
@@ -1025,6 +1012,7 @@ type ToggleSelfViewExpandedActionType = ReadonlyDeep<{
 }>;
 type ToggleSettingsActionType = ReadonlyDeep<{
   type: 'calling/TOGGLE_SETTINGS';
+  payload: boolean;
 }>;
 
 type ChangeCallViewActionType = ReadonlyDeep<{
@@ -1084,7 +1072,6 @@ export type CallingActionType =
   | HangUpActionType
   | IncomingDirectCallActionType
   | IncomingGroupCallActionType
-  | OutgoingCallActionType
   | PeekGroupCallFulfilledActionType
   | RefreshIODevicesActionType
   | RemoteAudioChangeActionType
@@ -1101,7 +1088,6 @@ export type CallingActionType =
   | ObservedRemoteMuteActionType
   | SetPresentingSourcesActionType
   | SetOutgoingRingActionType
-  | StartDirectCallActionType
   | ToggleNeedsScreenRecordingPermissionsActionType
   | ToggleParticipantsActionType
   | TogglePipActionType
@@ -1339,13 +1325,13 @@ function changeIODevice(
   payload: ChangeIODevicePayloadType
 ): AsyncStateThunk<ChangeIODeviceFulfilledActionType> {
   return async dispatch => {
-    // Only `setPreferredCamera` returns a Promise.
+    // Only `setSelectedCamera` returns a Promise.
     if (payload.type === CallingDeviceType.CAMERA) {
-      await calling.setPreferredCamera(payload.selectedDevice);
+      await calling.setSelectedCamera(payload.selectedDevice);
     } else if (payload.type === CallingDeviceType.MICROPHONE) {
       calling.setPreferredMicrophone(payload.selectedDevice);
     } else if (payload.type === CallingDeviceType.SPEAKER) {
-      calling.setPreferredSpeaker(payload.selectedDevice);
+      calling.setSelectedSpeaker(payload.selectedDevice);
     }
     dispatch({
       type: CHANGE_IO_DEVICE_FULFILLED,
@@ -1486,9 +1472,7 @@ function getPresentingSources(): AsyncStateThunk<
     });
 
     if (needsPermission) {
-      dispatch({
-        type: TOGGLE_NEEDS_SCREEN_RECORDING_PERMISSIONS,
-      });
+      dispatch(toggleScreenRecordingPermissionsDialog(true));
     }
   };
 }
@@ -1820,13 +1804,6 @@ function receiveIncomingGroupCall(
 function openSystemPreferencesAction(): SyncStateThunk {
   return () => {
     drop(window.IPC.openSystemMediaPermissions('screenCapture'));
-  };
-}
-
-function outgoingCall(payload: StartDirectCallType): OutgoingCallActionType {
-  return {
-    type: OUTGOING_CALL,
-    payload,
   };
 }
 
@@ -2683,17 +2660,13 @@ function startCallingLobby({
   };
 }
 
-function startCall(
-  payload: StartCallType
-): AsyncStateThunk<StartDirectCallActionType> {
-  return async (dispatch, getState) => {
-    const { callMode, conversationId, hasLocalAudio, hasLocalVideo } = payload;
+function startCall(payload: StartCallType): AsyncStateThunk {
+  return async (_dispatch, getState) => {
+    const { conversationId } = payload;
 
     const logId = `startCall(${conversationId})`;
     const state = getState();
     const { activeCallState } = state.calling;
-
-    log.info(`${logId}: starting, mode ${callMode}`);
 
     if (
       !activeCallState ||
@@ -2704,16 +2677,15 @@ function startCall(
       return;
     }
 
+    const { callMode, hasLocalAudio, hasLocalVideo } = activeCallState;
+
+    log.info(`${logId}: starting, mode ${callMode}`);
+
     switch (callMode) {
       case CallMode.Direct:
-        await calling.startOutgoingDirectCall(
-          conversationId,
+        await calling.startOutgoingDirectCall(conversationId, {
           hasLocalAudio,
-          hasLocalVideo
-        );
-        dispatch({
-          type: START_DIRECT_CALL,
-          payload,
+          hasLocalVideo,
         });
         break;
       case CallMode.Group: {
@@ -2786,15 +2758,19 @@ function toggleSelfViewExpanded(): ToggleSelfViewExpandedActionType {
   };
 }
 
-function toggleScreenRecordingPermissionsDialog(): ToggleNeedsScreenRecordingPermissionsActionType {
+function toggleScreenRecordingPermissionsDialog(
+  open: boolean
+): ToggleNeedsScreenRecordingPermissionsActionType {
   return {
     type: TOGGLE_NEEDS_SCREEN_RECORDING_PERMISSIONS,
+    payload: open,
   };
 }
 
-function toggleSettings(): ToggleSettingsActionType {
+function toggleSettings(open: boolean): ToggleSettingsActionType {
   return {
     type: TOGGLE_SETTINGS,
+    payload: open,
   };
 }
 
@@ -2882,38 +2858,34 @@ function submitCallQualitySurvey(
       const callTelemetry: Uint8Array<ArrayBuffer> | null =
         callSummary.rawStats ?? null;
 
-      const surveyRequest: SignalService.SubmitCallQualitySurveyRequest.Params =
-        {
-          userSatisfied,
-          callQualityIssues: userSatisfied ? [] : Array.from(callQualityIssues),
-          additionalIssuesDescription:
-            !userSatisfied &&
-            callQualityIssues.includes(CallQualitySurvey.Issue.OTHER)
-              ? additionalIssuesDescription
-              : null,
-          debugLogUrl: debugLogUrl ?? null,
-          startTimestamp: BigInt(callSummary.startTime),
-          endTimestamp: BigInt(callSummary.endTime),
-          callType,
-          success: !isCallFailure(callSummary.callEndReasonText),
-          callEndReason: callSummary.callEndReasonText,
-          connectionRttMedian: qualityStats.rttMedianConnectionMillis ?? null,
-          audioRttMedian: audioStats.rttMedianMillis ?? null,
-          videoRttMedian: videoStats.rttMedianMillis ?? null,
-          audioRecvJitterMedian: audioStats.jitterMedianRecvMillis ?? null,
-          videoRecvJitterMedian: videoStats.jitterMedianRecvMillis ?? null,
-          audioSendJitterMedian: audioStats.jitterMedianSendMillis ?? null,
-          videoSendJitterMedian: videoStats.jitterMedianSendMillis ?? null,
-          audioRecvPacketLossFraction:
-            audioStats.packetLossFractionRecv ?? null,
-          videoRecvPacketLossFraction:
-            videoStats.packetLossFractionRecv ?? null,
-          audioSendPacketLossFraction:
-            audioStats.packetLossFractionSend ?? null,
-          videoSendPacketLossFraction:
-            videoStats.packetLossFractionSend ?? null,
-          callTelemetry,
-        };
+      const surveyRequest: CallQualitySurveyType = {
+        userSatisfied,
+        callQualityIssues: userSatisfied ? [] : Array.from(callQualityIssues),
+        additionalIssuesDescription:
+          !userSatisfied &&
+          callQualityIssues.includes(CallQualitySurvey.Issue.OTHER)
+            ? additionalIssuesDescription
+            : null,
+        debugLogUrl: debugLogUrl ?? null,
+        startTimestamp: callSummary.startTime,
+        endTimestamp: callSummary.endTime,
+        callType,
+        success: !isCallFailure(callSummary.callEndReasonText),
+        callEndReason: callSummary.callEndReasonText,
+        connectionRttMedian: qualityStats.rttMedianConnectionMillis ?? null,
+        audioRttMedian: audioStats.rttMedianMillis ?? null,
+        videoRttMedian: videoStats.rttMedianMillis ?? null,
+        audioRecvJitterMedian: audioStats.jitterMedianRecvMillis ?? null,
+        videoRecvJitterMedian: videoStats.jitterMedianRecvMillis ?? null,
+        audioSendJitterMedian: audioStats.jitterMedianSendMillis ?? null,
+        videoSendJitterMedian: videoStats.jitterMedianSendMillis ?? null,
+        audioRecvPacketLossFraction: audioStats.packetLossFractionRecv ?? null,
+        videoRecvPacketLossFraction: videoStats.packetLossFractionRecv ?? null,
+        audioSendPacketLossFraction: audioStats.packetLossFractionSend ?? null,
+        videoSendPacketLossFraction: videoStats.packetLossFractionSend ?? null,
+        callTelemetry,
+        callIdHash: callSummary.callIdHash ?? null,
+      };
 
       await submitCallQualitySurveyToServer(surveyRequest);
 
@@ -2996,7 +2968,6 @@ export const actions = {
   onOutgoingVideoCallInConversation,
   onOutgoingAudioCallInConversation,
   openSystemPreferencesAction,
-  outgoingCall,
   peekNotConnectedGroupCall,
   receiveGroupCallReactions,
   receiveIncomingDirectCall,
@@ -3051,11 +3022,11 @@ export type ActionsType = ReadonlyDeep<typeof actions>;
 export function getEmptyState(): CallingStateType {
   return {
     availableCameras: [],
-    availableMicrophones: [],
-    availableSpeakers: [],
-    selectedCamera: undefined,
-    selectedMicrophone: undefined,
-    selectedSpeaker: undefined,
+    availableMicrophones: getEmptyAudioDeviceList(OS.isWindows()),
+    availableSpeakers: getEmptyAudioDeviceList(OS.isWindows()),
+    selectedCamera: null,
+    selectedMicrophone: getDefaultAudioPreference(OS.isWindows()),
+    selectedSpeaker: getDefaultAudioPreference(OS.isWindows()),
 
     callsByConversation: {},
     adhocCalls: {},
@@ -3340,53 +3311,6 @@ export function reducer(
     };
   }
 
-  if (action.type === START_DIRECT_CALL) {
-    const { conversationId } = action.payload;
-
-    const { activeCallState } = state;
-    if (
-      activeCallState &&
-      (activeCallState.state === 'Waiting' ||
-        activeCallState.conversationId !== conversationId)
-    ) {
-      log.warn(
-        `${action.type}: Cannot start call; activeCall doesn't match conversation`,
-        activeCallState
-      );
-      return state;
-    }
-
-    return {
-      ...state,
-      callsByConversation: {
-        ...callsByConversation,
-        [conversationId]: {
-          callMode: CallMode.Direct,
-          conversationId,
-          callState: CallState.Prering,
-          isIncoming: false,
-          isVideoCall: action.payload.hasLocalVideo,
-          remoteAudioLevel: 0,
-        },
-      },
-      activeCallState: {
-        state: 'Active',
-        callMode: CallMode.Direct,
-        conversationId,
-        hasLocalAudio: action.payload.hasLocalAudio,
-        hasLocalVideo: action.payload.hasLocalVideo,
-        localAudioLevel: 0,
-        viewMode: CallViewMode.Paginated,
-        pip: false,
-        selfViewExpanded: false,
-        settingsDialogOpen: false,
-        showParticipantsList: false,
-        outgoingRing: true,
-        joinedAt: null,
-      },
-    };
-  }
-
   if (action.type === ACCEPT_CALL_PENDING) {
     const { conversationId } = action.payload;
     const call = getOwn(state.callsByConversation, conversationId);
@@ -3582,52 +3506,6 @@ export function reducer(
       callsByConversation: {
         ...callsByConversation,
         [conversationId]: groupCall,
-      },
-    };
-  }
-
-  if (action.type === OUTGOING_CALL) {
-    const { conversationId } = action.payload;
-
-    const { activeCallState } = state;
-    if (
-      activeCallState &&
-      (activeCallState.state === 'Waiting' ||
-        activeCallState.conversationId !== conversationId)
-    ) {
-      log.warn(
-        `${action.type}: Cannot start call; activeCall doesn't match conversation`
-      );
-      return state;
-    }
-
-    return {
-      ...state,
-      callsByConversation: {
-        ...callsByConversation,
-        [conversationId]: {
-          callMode: CallMode.Direct,
-          conversationId,
-          callState: CallState.Prering,
-          isIncoming: false,
-          isVideoCall: action.payload.hasLocalVideo,
-          remoteAudioLevel: 0,
-        },
-      },
-      activeCallState: {
-        state: 'Active',
-        callMode: CallMode.Direct,
-        conversationId,
-        hasLocalAudio: action.payload.hasLocalAudio,
-        hasLocalVideo: action.payload.hasLocalVideo,
-        localAudioLevel: 0,
-        viewMode: CallViewMode.Paginated,
-        pip: false,
-        settingsDialogOpen: false,
-        selfViewExpanded: false,
-        showParticipantsList: false,
-        outgoingRing: true,
-        joinedAt: null,
       },
     };
   }
@@ -4348,7 +4226,7 @@ export function reducer(
       ...state,
       activeCallState: {
         ...activeCallState,
-        settingsDialogOpen: !activeCallState.settingsDialogOpen,
+        settingsDialogOpen: action.payload,
       },
     };
   }
@@ -4496,8 +4374,7 @@ export function reducer(
       ...state,
       activeCallState: {
         ...activeCallState,
-        showNeedsScreenRecordingPermissionsWarning:
-          !activeCallState.showNeedsScreenRecordingPermissionsWarning,
+        showNeedsScreenRecordingPermissionsWarning: action.payload,
       },
     };
   }

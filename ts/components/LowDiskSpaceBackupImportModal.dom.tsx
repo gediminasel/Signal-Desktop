@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import type { LocalizerType } from '../types/Util.std.ts';
 import { formatFileSize } from '../util/formatFileSize.std.ts';
-import { AxoAlertDialog } from '../axo/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
 import { AxoSymbol } from '../axo/AxoSymbol.dom.tsx';
 import { tw } from '../axo/tw.dom.tsx';
 
@@ -21,7 +21,7 @@ export function LowDiskSpaceBackupImportModal(
     <AxoAlertDialog.Root open onOpenChange={props.onClose}>
       <AxoAlertDialog.Content escape="cancel-is-noop">
         <AxoAlertDialog.Body>
-          <div className={tw('flex justify-center text-warning')}>
+          <div className={tw('mb-2.5 flex justify-center text-warning')}>
             <div className={tw('size-fit rounded-full bg-warning-bright p-4')}>
               <AxoSymbol.Icon label={null} symbol="backup-error" size={36} />
             </div>
@@ -36,9 +36,7 @@ export function LowDiskSpaceBackupImportModal(
           </AxoAlertDialog.Description>
         </AxoAlertDialog.Body>
         <AxoAlertDialog.Footer>
-          <AxoAlertDialog.Action variant="strong-primary">
-            {i18n('icu:Confirmation--confirm')}
-          </AxoAlertDialog.Action>
+          <AxoAlertDialog.Ok />
         </AxoAlertDialog.Footer>
       </AxoAlertDialog.Content>
     </AxoAlertDialog.Root>

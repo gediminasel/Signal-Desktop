@@ -1,7 +1,7 @@
 {
   "name": "@signalapp/mock-server",
   "packageManager": "pnpm@10.18.1",
-  "version": "27.0.0",
+  "version": "29.0.0",
   "description": "Mock Signal Server for writing tests",
   "main": "src/index.js",
   "types": "src/index.d.ts",
@@ -27,7 +27,8 @@
     "lint:prettier": "pprettier --check '**/*.ts'",
     "lint": "npm run lint:prettier",
     "test": "npm run mocha && npm run lint",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "sync-grpc-protos": "node scripts/sync-grpc-protos.mjs"
   },
   "repository": {
     "type": "git",
@@ -50,7 +51,8 @@
   "dependencies": {
     "@indutny/parallel-prettier": "^3.0.0",
     "@indutny/protopiler": "4.0.0",
-    "@signalapp/libsignal-client": "0.105.0",
+    "@signalapp/libsignal-client": "0.108.0",
+    "@signalapp/types": "workspace:*",
     "@tus/file-store": "^1.5.1",
     "@tus/server": "^1.10.2",
     "debug": "^4.4.3",
@@ -61,8 +63,8 @@
     "type-fest": "^4.26.1",
     "url-pattern": "^1.0.3",
     "uuid": "^11.1.1",
-    "ws": "^8.21.0",
-    "zod": "^3.25.76"
+    "ws": "^8.22.0",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/debug": "^4.1.13",

@@ -38,11 +38,12 @@ import { TargetedMessageSource } from '../ducks/conversationsEnums.std.ts';
 import { MessageInteractivity } from '../../components/conversation/Message.dom.tsx';
 import { useNavActions } from '../ducks/nav.std.ts';
 import { DataReader } from '../../sql/Client.preload.ts';
-import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.dom.ts';
+import { isInternalFeaturesEnabled } from '../../util/isInternalFeaturesEnabled.std.ts';
 import type { CollapseSet } from '../../util/CollapseSet.std.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
 import { NavTab, SettingsPage } from '../../types/Nav.std.ts';
 import { createLogger } from '../../logging/log.std.ts';
+import { useStickersActions } from '../ducks/stickers.preload.ts';
 
 const log = createLogger('TimelineItem');
 
@@ -188,6 +189,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
     reactToMessage,
     scrollToPinnedMessage,
     scrollToPollMessage,
+    replyPrivately,
     scrollToQuotedMessage,
     setQuoteByMessageId,
   } = useComposerActions();
@@ -210,6 +212,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
     onOutgoingVideoCallInConversation,
     returnToActiveCall,
   } = useCallingActions();
+  const { markStickerAsFavorite } = useStickersActions();
 
   const onOpenEditNicknameAndNoteModal = useCallback(
     (contactId: string) => {
@@ -291,6 +294,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
       cancelAttachmentDownload={cancelAttachmentDownload}
       kickOffAttachmentDownload={kickOffAttachmentDownload}
       markAttachmentAsCorrupted={markAttachmentAsCorrupted}
+      markStickerAsFavorite={markStickerAsFavorite}
       messageExpanded={messageExpanded}
       openGiftBadge={openGiftBadge}
       pushPanelForConversation={pushPanelForConversation}
@@ -320,6 +324,7 @@ export const SmartTimelineItem = memo(function SmartTimelineItem(
       targetMessage={targetMessage}
       targetedMessage={targetedMessage}
       setQuoteByMessageId={setQuoteByMessageId}
+      replyPrivately={replyPrivately}
       setMessageToEdit={setMessageToEdit}
       showContactModal={showContactModal}
       showConversation={showConversation}

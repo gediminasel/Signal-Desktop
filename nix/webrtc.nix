@@ -18,16 +18,10 @@
   xcodebuild,
   llvmPackages,
   fetchFromGitHub,
+  ringrtcSrc,
 }:
 
 let
-  ringrtcSource = fetchFromGitHub {
-    owner = "signalapp";
-    repo = "ringrtc";
-    tag = "v2.72.1";
-    hash = "sha256-F3o/Cls+e65dXvHWrP4K7EdZeYBobHIqDrDRDUdO/dc=";
-  };
-
   llvmCcAndBintools = symlinkJoin {
     name = "signal-webrtc-llvm-cc-and-bintools";
     paths = [
@@ -114,23 +108,13 @@ stdenv.mkDerivation (finalAttrs: {
     # clang++: error: unknown argument: '-fdiagnostics-show-inlining-chain'
     # clang++: error: unknown argument: '-fsanitize-ignore-for-ubsan-feature=array-bounds'
     # clang++: error: unknown argument: '-fsanitize-ignore-for-ubsan-feature=return'
-    ./chromium-149-llvm-22.patch
-
-    # ninja: error: 'ar', needed by 'obj/third_party/protobuf/libprotoc_lib.a',
-    # missing and no known rule to make it
-    (fetchpatch {
-      name = "chromium-150-backport-build--Omit-ar-from-inputs-when-resolved-via--PATH.patch";
-      # https://chromium-review.googlesource.com/c/chromium/src/+/7904982
-      url = "https://chromium.googlesource.com/chromium/src/+/60f987d8d5f7272793a40290d060b8f50933f825^!?format=TEXT";
-      decode = "base64 -d";
-      hash = "sha256-MryWxSwBxSIONhl3X1cDxTWwNWy8a4yt/sqkrueSUNs=";
-    })
+    ./chromium-153-llvm-22.patch
   ];
 
   postPatch = ''
-    mkdir -p ringrtc/rffi
-    cp -R ${ringrtcSource}/src/rust/src/webrtc_include \
-      ringrtc/rffi/api
+    # The RingRTC FFI headers live in the ringrtc repo; upstream symlinks them
+    # into the webrtc checkout from ringrtc's bin/env.sh.
+    cp -r ${ringrtcSrc}/src/rust/src/webrtc_include ringrtc/rffi/api
 
     substituteInPlace build/toolchain/linux/BUILD.gn \
       --replace-fail 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'

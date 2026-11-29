@@ -6,8 +6,8 @@ let
   stdenv = pkgs.stdenv;
   lib = pkgs.lib;
   nodejs = pkgs.nodejs_24;
-  pnpm = pkgs.pnpm_10;
-  electron = pkgs.electron_42;
+  pnpm = pkgs.pnpm_11;
+  electron = pkgs.electron_45;
 
   libsignal-node = pkgs.callPackage ./libsignal-node.nix { inherit nodejs; };
   signal-sqlcipher = pkgs.callPackage ./signal-sqlcipher.nix { inherit pnpm nodejs; };

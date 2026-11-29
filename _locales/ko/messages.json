@@ -2,8 +2,20 @@
   "icu:AxoAlertDialog.Cancel": {
     "messageformat": "취소"
   },
+  "icu:AxoAlertDialog.Ok": {
+    "messageformat": "확인"
+  },
   "icu:AxoButton.Pending": {
     "messageformat": "대기 중"
+  },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "색상"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "채도"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "밝기"
   },
   "icu:AxoDialog.Back": {
     "messageformat": "뒤로"
@@ -11,8 +23,44 @@
   "icu:AxoDialog.Close": {
     "messageformat": "닫기"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "불러오는 중"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "재생"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "일시 정지"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "다운로드"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "다운로드 취소"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "보내는 중"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "보낸 시간:"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "전달됨"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "읽음"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "전송이 일시 중지됨"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "전송 실패"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "비밀번호 표시"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "불러오는 중"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "지우기"
@@ -73,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "연동 기기는 기본 기기에서 관리하며, 최대 5대까지 연동할 수 있습니다."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "계정 설정과 백업은 기본 기기에서만 관리할 수 있습니다."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "계정 설정 및 Signal 안전 백업은 기본 기기에서만 관리할 수 있습니다."
@@ -257,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "옵션 더 보기"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "즐겨찾기에 추가하기"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "즐겨찾기에서 삭제하기"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "링크 복사"
   },
@@ -277,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "보관된 대화"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "옵션 더 보기"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "대화 폴더 추가"
@@ -396,7 +450,7 @@
     "messageformat": "뒤로"
   },
   "icu:archiveHelperText": {
-    "messageformat": "이 대화들은 보관 처리되었으며 새 메시지를 받을 때에만 받은 메시지에 표시됩니다."
+    "messageformat": "이 대화들은 보관 처리되었으며, 새 메시지가 도착할 때만 받은 메시지함에 다시 보여집니다."
   },
   "icu:noArchivedConversations": {
     "messageformat": "보관된 대화가 없습니다."
@@ -450,7 +504,7 @@
     "messageformat": "{title} 님을 삭제할까요?"
   },
   "icu:ContactListItem__remove--body": {
-    "messageformat": "검색 시 이 사용자가 표시되지 않습니다. 향후 해당 사용자가 메시지를 보내는 경우 메시지 요청이 수신됩니다."
+    "messageformat": "검색 시 이 사용자가 표시되지 않습니다. 상대방이 나중에 메시지를 보내면 메시지 요청으로 받게 됩니다."
   },
   "icu:ContactListItem__remove--confirm": {
     "messageformat": "삭제"
@@ -459,7 +513,7 @@
     "messageformat": "{title} 님을 삭제할 수 없습니다"
   },
   "icu:ContactListItem__remove-system--body": {
-    "messageformat": "이 사용자가 내 기기 연락처에 저장되어 있습니다. 모바일 기기 연락처에서 삭제한 다음 다시 시도하세요."
+    "messageformat": "휴대폰 연락처에 저장된 사용자입니다.모바일 기기 연락처에서 삭제한 다음 다시 시도하세요."
   },
   "icu:moveConversationToInbox": {
     "messageformat": "보관 해제"
@@ -489,7 +543,7 @@
     "messageformat": "하단의 새 메시지"
   },
   "icu:mentionsBelow": {
-    "messageformat": "새 멘션 확인"
+    "messageformat": "아래에 새로운 멘션이 있습니다"
   },
   "icu:unreadMessages": {
     "messageformat": "{count, plural, other {읽지 않은 메시지 {count,number}개}}"
@@ -555,7 +609,7 @@
     "messageformat": "무시하고 전화 걸기"
   },
   "icu:joinAnyway": {
-    "messageformat": "보내기"
+    "messageformat": "그래도 참가하기"
   },
   "icu:debugLogExplanation": {
     "messageformat": "로그를 제출하면 별도의 비공개 URL에 30일 동안 게시됩니다. 필요하시면 먼저 기기에 저장해 두세요."
@@ -600,7 +654,7 @@
     "messageformat": "{name} 님과 종단간 암호화가 적용되었는지 확인하려면 위 번호를 상대방의 기기와 대조해 보세요. 아니면 상대방 기기로 내 코드를 스캔하는 방법도 있습니다."
   },
   "icu:SafetyNumberViewer__learn_more": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:SafetyNumberViewer__KeyTransparency__title": {
     "messageformat": "자동 키 인증"
@@ -621,7 +675,7 @@
     "messageformat": "일부 채팅에서는 자동 인증을 사용할 수 없습니다."
   },
   "icu:SafetyNumberViewer__KeyTransparency__learn_more": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:SafetyNumberViewer__KeyTransparency__popup--ok__title": {
     "messageformat": "이 채팅에 대한 암호화가 자동 인증되었습니다 "
@@ -638,14 +692,11 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal은 상대방과 전화번호를 통해 연결한 채팅에서만 자동으로 암호화를 인증할 수 있습니다. 사용자 이름이나 공통으로 속한 그룹을 통해 채팅을 시작한 경우, 이전 화면의 숫자를 대조하거나 상대방 기기에 있는 코드를 스캔하여 종단간 암호화를 인증해 주세요."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "확인"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "메시지를 주고받은 후 상대와의 메시지 보안을 위한 안전 번호가 생성됩니다."
   },
   "icu:SafetyNumberNotReady__learn-more": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:KeyTransparencyErrorDialog__Title-v2": {
     "messageformat": "현재 기기에서 자동 키 인증을 사용할 수 없습니다. 앱 서비스 개선을 위해 리포트를 제출하시겠어요?"
@@ -668,17 +719,17 @@
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "이제 암호화를 자동 인증할 수 있어요"
   },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "전화번호를 통해 연결된 연락처의 경우, Signal은 키 투명성이라는 프로세스를 사용하여 연결이 안전한지 자동으로 확인할 수 있습니다. 하지만 더 강력한 보안을 원한다면, QR 코드를 사용하거나 안전 번호를 대조하여 수동으로 연결을 인증하는 것도 가능합니다."
+  "icu:KeyTransparencyOnboardingDialog__Description-v2": {
+    "messageformat": "<paragraph>전화번호를 통해 연결된 연락처의 경우, Signal은 키 투명성이라는 프로세스를 사용하여 연결이 안전한지 자동으로 확인합니다.</paragraph> <paragraph>더 강력한 보안을 원한다면, QR 코드를 사용하거나 안전 번호를 대조하여 수동으로 연결을 인증하는 것도 가능합니다.</paragraph>"
   },
   "icu:KeyTransparencyOnboardingDialog__Continue": {
     "messageformat": "계속"
   },
   "icu:KeyTransparencyOnboardingDialog__LearnMore": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:verified": {
-    "messageformat": "검증됨"
+    "messageformat": "인증 완료"
   },
   "icu:newIdentity": {
     "messageformat": "새 안전 번호"
@@ -696,10 +747,10 @@
     "messageformat": "어제"
   },
   "icu:thisWeek": {
-    "messageformat": "이번주"
+    "messageformat": "이번 주"
   },
   "icu:thisMonth": {
-    "messageformat": "이번달"
+    "messageformat": "이번 달"
   },
   "icu:unsupportedAttachment": {
     "messageformat": "지원되지 않는 첨부파일 유형입니다. 저장하려면 클릭하세요."
@@ -708,7 +759,7 @@
     "messageformat": "음성 메시지"
   },
   "icu:dangerousFileType": {
-    "messageformat": "보안상 이유로 첨부 파일 유형이 허용되지 않음"
+    "messageformat": "보안상의 이유로 이 형식의 파일은 첨부할 수 없습니다."
   },
   "icu:loadingPreview": {
     "messageformat": "미리보기 불러오는 중…"
@@ -717,13 +768,13 @@
     "messageformat": "{domain}의 링크 미리보기 임시 썸네일"
   },
   "icu:previewThumbnail": {
-    "messageformat": "{domain}의 섬네일 링크 미리보기"
+    "messageformat": "{domain}의 썸네일 링크 미리보기"
   },
   "icu:stagedImageAttachment": {
     "messageformat": "임시 첨부 이미지: {path}"
   },
   "icu:decryptionErrorToast": {
-    "messageformat": "{deviceId} 기기, {name}에서 데스크톱에 암호 해독 문제가 발생했습니다."
+    "messageformat": "데스크톱 앱에서 {name}의 기기 {deviceId}에서 보낸 메시지를 복호화하는 중 오류가 발생했습니다"
   },
   "icu:Toast__ActionLabel--SubmitLog": {
     "messageformat": "로그 제출"
@@ -752,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "{chatFolderName} 폴더를 추가했습니다"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "New device \"{name}\" successfully linked"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" unlinked"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Device name updated"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Message sync complete"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "파일과 함께 사진이나 동영상을 선택할 수 없습니다."
   },
@@ -767,11 +830,14 @@
   "icu:videoFileTooLargeWarning": {
     "messageformat": "동영상 파일이 너무 커서 전송할 수 없습니다. 최대 {limit,number}{units}까지 동영상 파일 전송이 가능합니다."
   },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "동영상 길이가 {maxDuration}을(를) 초과하여 전송할 수 없습니다."
+  },
   "icu:unableToLoadAttachment": {
     "messageformat": "선택된 첨부 파일을 불러올 수 없습니다."
   },
   "icu:disconnected": {
-    "messageformat": "연결 끊김"
+    "messageformat": "연결 해제됨"
   },
   "icu:connecting": {
     "messageformat": "연결 중…"
@@ -780,7 +846,7 @@
     "messageformat": "다시 연결하려면 클릭하세요."
   },
   "icu:connectingHangOn": {
-    "messageformat": "오래 걸리지 않을 거예요"
+    "messageformat": "곧 연결됩니다"
   },
   "icu:offline": {
     "messageformat": "오프라인"
@@ -807,10 +873,10 @@
     "messageformat": "문의하기"
   },
   "icu:goToReleaseNotes": {
-    "messageformat": "릴리스 노트로"
+    "messageformat": "릴리스 노트로 이동"
   },
   "icu:goToForums": {
-    "messageformat": "포럼으로"
+    "messageformat": "포럼으로 이동"
   },
   "icu:goToSupportPage": {
     "messageformat": "고객 지원 페이지로 이동"
@@ -825,13 +891,13 @@
     "messageformat": "Signal Desktop 정보"
   },
   "icu:screenShareWindow": {
-    "messageformat": "화면 공유하기"
+    "messageformat": "화면 공유 중"
   },
   "icu:speech": {
     "messageformat": "말하기"
   },
   "icu:show": {
-    "messageformat": "보이기"
+    "messageformat": "표시"
   },
   "icu:hide": {
     "messageformat": "숨기기"
@@ -864,7 +930,7 @@
     "messageformat": "안 읽은 대화 없음"
   },
   "icu:noSearchResultsInConversation": {
-    "messageformat": "{conversationName}에 {searchTerm}가 검색되지 않았습니다."
+    "messageformat": "{conversationName}에 ''{searchTerm}' 검색 결과가 없습니다"
   },
   "icu:conversationsUnreadHeader": {
     "messageformat": "읽지 않은 메시지로 필터링함"
@@ -909,31 +975,13 @@
     "messageformat": "이 대화의 입력 애니메이션"
   },
   "icu:contactInAddressBook": {
-    "messageformat": "이 사용자는 내 연락처에 없습니다."
+    "messageformat": "내 연락처에 있는 사용자입니다."
   },
   "icu:contactAvatarAlt": {
-    "messageformat": "{name} 연락처의 아바타"
+    "messageformat": "{name} 님의 아바타"
   },
   "icu:sendMessageToContact": {
     "messageformat": "메시지 보내기"
-  },
-  "icu:home": {
-    "messageformat": "집"
-  },
-  "icu:work": {
-    "messageformat": "직장"
-  },
-  "icu:mobile": {
-    "messageformat": "모바일"
-  },
-  "icu:email": {
-    "messageformat": "이메일"
-  },
-  "icu:phone": {
-    "messageformat": "휴대전화"
-  },
-  "icu:address": {
-    "messageformat": "주소"
   },
   "icu:poBox": {
     "messageformat": "사서함"
@@ -960,13 +1008,13 @@
     "messageformat": "음성 메시지 녹음 시작"
   },
   "icu:voiceRecordingInterruptedMax": {
-    "messageformat": "음성 통화 녹음 시간이 다 되어서 녹음을 종료했습니다."
+    "messageformat": "최대 녹음 시간이 초과되어 녹음이 종료되었습니다."
   },
   "icu:voiceNoteLimit": {
     "messageformat": "음성 메시지는 1시간으로 제한됩니다. 다른 앱으로 전환하면 녹음이 중단됩니다."
   },
   "icu:voiceNoteMustBeOnlyAttachment": {
-    "messageformat": "음성 메시지에는 첨부 파일이 하나만 있어야 합니다."
+    "messageformat": "음성 메시지에는 파일을 하나만 첨부할 수 있습니다."
   },
   "icu:voiceNoteError": {
     "messageformat": "음성 녹음기에 오류가 발생했습니다."
@@ -978,7 +1026,7 @@
     "messageformat": "폴더에서 표시"
   },
   "icu:attachmentStillDownloading": {
-    "messageformat": "{count, plural, other {첨부 파일 {count,number}개를 아직 다운로드하는 중이라 저장할 수 없습니다.}}"
+    "messageformat": "{count, plural, other {아직 다운로드 중인 파일이 {count,number}개 있어 첨부 파일을 저장할 수 없습니다.}}"
   },
   "icu:you": {
     "messageformat": "나"
@@ -990,7 +1038,7 @@
     "messageformat": "통화하려면 Signal Desktop이 마이크에 액세스하도록 허용해야 합니다."
   },
   "icu:videoCallingPermissionNeeded": {
-    "messageformat": "영상 통화의 경우 Signal Desktop이 카메라에 액세스하도록 허용해야 합니다."
+    "messageformat": "영상 통화를 사용하려면 Signal Desktop의 카메라 접근을 허용해야 합니다."
   },
   "icu:allowAccess": {
     "messageformat": "권한 허용"
@@ -1023,7 +1071,7 @@
     "messageformat": "Signal을 업데이트하지 못했습니다. {url} 링크를 방문하여 수동으로 설치하세요. 그런 다음 <contactSupportLink>지원팀</contactSupportLink>에 이 문제에 관해 문의해 주세요."
   },
   "icu:readOnlyVolume": {
-    "messageformat": "Signal Desktop이 macOS 검역에 걸렸을 가능성이 크며 자동 업데이트할 수 없습니다. 탐색기를 사용하여 {app} 앱을 {folder} 폴더로 이동하세요."
+    "messageformat": "Signal Desktop이 macOS 격리 상태에 있어 자동으로 업데이트할 수 없습니다. Finder를 사용하여 {app} 앱을 {folder} 폴더로 이동해 보세요."
   },
   "icu:ok": {
     "messageformat": "확인"
@@ -1050,7 +1098,7 @@
     "messageformat": "전달"
   },
   "icu:done": {
-    "messageformat": "확인"
+    "messageformat": "완료"
   },
   "icu:update": {
     "messageformat": "업데이트"
@@ -1065,25 +1113,25 @@
     "messageformat": "꺼짐"
   },
   "icu:deleteWarning": {
-    "messageformat": "이 기기에서 대화가 삭제됩니다."
+    "messageformat": "기기에서 이 메시지가 삭제됩니다."
   },
   "icu:deleteForEveryoneWarning": {
-    "messageformat": "이 메시지는 최신 Signal을 설치한 모두에게서 삭제됩니다. 멤버는 내가 메시지를 삭제했다는 것을 확인할 수 있습니다."
+    "messageformat": "이 메시지는 최신 Signal을 설치한 모든 멤버에게서 삭제됩니다. 멤버는 내가 메시지를 삭제했다는 것을 확인할 수 있습니다."
   },
   "icu:from": {
-    "messageformat": "보낸이:"
+    "messageformat": "보낸 사람:"
   },
   "icu:searchResultHeader--sender-to-group": {
-    "messageformat": "보낸 사람: {sender} 님, 받는 사람: {receiverGroup}"
+    "messageformat": "{sender} 님이 {receiverGroup}에 전송"
   },
   "icu:searchResultHeader--sender-to-you": {
-    "messageformat": "보낸 사람: {sender} 님, 받는 사람: 나"
+    "messageformat": "{sender} 님이 나에게 전송"
   },
   "icu:searchResultHeader--you-to-group": {
-    "messageformat": "보낸 사람: 나, 받는 사람: {receiverGroup} 님"
+    "messageformat": "내가 {receiverGroup}에 전송"
   },
   "icu:searchResultHeader--you-to-receiver": {
-    "messageformat": "보낸 사람: 나, 받는 사람: {receiverContact} 님"
+    "messageformat": "내가 {receiverContact} 님에게 전송"
   },
   "icu:sent": {
     "messageformat": "보낸 시간:"
@@ -1110,10 +1158,10 @@
     "messageformat": "{nickname}<muted>({titleNoNickname})</muted>"
   },
   "icu:AboutContactModal__TitleWithoutNickname__Tooltip": {
-    "messageformat": "''{title}'(은)는 상대방이 Signal에서 직접 설정한 프로필 이름입니다."
+    "messageformat": "해당 이름(''{title}')은 상대방이 Signal에서 직접 설정한 프로필 이름입니다."
   },
   "icu:AboutContactModal__verified": {
-    "messageformat": "검증됨"
+    "messageformat": "인증 완료"
   },
   "icu:AboutContactModal__blocked": {
     "messageformat": "{name} 님을 차단함"
@@ -1209,7 +1257,7 @@
     "messageformat": "투표 결과 보기"
   },
   "icu:PollMessage--YouVoted": {
-    "messageformat": "투표했습니다."
+    "messageformat": "내가 투표했습니다"
   },
   "icu:PollTerminate--you": {
     "messageformat": "\"{poll}\" 투표를 종료했습니다."
@@ -1269,10 +1317,10 @@
     "messageformat": "투표는 최소 2개의 선택지가 필요합니다."
   },
   "icu:PollCreateModal__Error--QuestionTooLong": {
-    "messageformat": "질문이 너무 깁니다."
+    "messageformat": "질문이 글자수 제한을 초과했습니다"
   },
   "icu:PollCreateModal__Error--OptionTooLong": {
-    "messageformat": "옵션이 너무 깁니다."
+    "messageformat": "옵션이 글자수 제한을 초과했습니다"
   },
   "icu:deleteConversation": {
     "messageformat": "삭제"
@@ -1345,9 +1393,6 @@
   },
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "자동 삭제 메시지는 타이머가 만료되어 채팅에서 메시지가 삭제되면 고정이 해제됩니다."
-  },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "확인"
   },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, other {고정 메시지}}"
@@ -1428,10 +1473,10 @@
     "messageformat": "고정 해제"
   },
   "icu:sessionEnded": {
-    "messageformat": "보안 세션 초기화"
+    "messageformat": "보안 세션이 초기화되었습니다"
   },
   "icu:ChatRefresh--notification": {
-    "messageformat": "대화 세션 새로고침됨"
+    "messageformat": "대화 세션이 새로고침되었습니다"
   },
   "icu:ChatRefresh--learnMore": {
     "messageformat": "자세히 알아보기"
@@ -1446,7 +1491,7 @@
     "messageformat": "전송 문제"
   },
   "icu:DeliveryIssue--notification": {
-    "messageformat": "{sender}로부터 온 메시지가 전달되지 않았습니다."
+    "messageformat": "{sender} 님이 보낸 메시지가 전달되지 않았습니다"
   },
   "icu:DeliveryIssue--learnMore": {
     "messageformat": "자세히 알아보기"
@@ -1467,25 +1512,25 @@
     "messageformat": "연락처에 있는 사용자가 Signal에 가입함"
   },
   "icu:ConversationMerge--notification": {
-    "messageformat": "{obsoleteConversationTitle} 님과 {conversationTitle} 님은 같은 계정입니다. 두 대화의 메시지 기록을 여기서 확인하세요."
+    "messageformat": "{obsoleteConversationTitle} 님과 {conversationTitle} 님은 같은 계정입니다.두 대화의 메시지 기록을 여기서 확인하세요."
   },
   "icu:ConversationMerge--notification--with-e164": {
-    "messageformat": "{conversationTitle} 님과 해당 사용자 번호 {obsoleteConversationNumber}의 메시지 기록을 병합했습니다."
+    "messageformat": "{conversationTitle} 님과 해당 사용자 번호 {obsoleteConversationNumber}의 메시지 기록을 통합했습니다."
   },
   "icu:ConversationMerge--notification--no-title": {
-    "messageformat": "{conversationTitle} 님과의 메시지 기록과 해당 사용자가 속하는 다른 대화의 메시지 기록을 병합했습니다."
+    "messageformat": "{conversationTitle} 님과의 메시지 기록과 해당 사용자가 속한 다른 대화의 기록이 하나로 통합되었습니다."
   },
   "icu:ConversationMerge--learn-more": {
     "messageformat": "자세히 알아보기"
   },
   "icu:ConversationMerge--explainer-dialog--label": {
-    "messageformat": "Message history merged"
+    "messageformat": "메시지 기록이 통합되었습니다"
   },
   "icu:ConversationMerge--explainer-dialog--line-1": {
-    "messageformat": "{obsoleteConversationTitle} 님과 메시지를 주고받은 후 이 번호가 {conversationTitle} 님의 전화번호라는 걸 알게 됐습니다. 해당 전화번호는 비공개 상태입니다."
+    "messageformat": "{obsoleteConversationTitle} 님과 대화한 후 이 번호가 {conversationTitle} 님의 번호임을 확인했습니다. 해당 사용자의 번호는 비공개 상태입니다."
   },
   "icu:ConversationMerge--explainer-dialog--line-2": {
-    "messageformat": "두 대화의 메시지 기록이 여기에 병합됩니다."
+    "messageformat": "두 대화의 메시지 기록이 여기에 통합됩니다."
   },
   "icu:PhoneNumberDiscovery--notification--withSharedGroup": {
     "messageformat": "{phoneNumber}번은 {conversationTitle} 님의 전화번호입니다. 두 사람 다 {sharedGroup}의 멤버입니다."
@@ -1500,7 +1545,7 @@
     "messageformat": "메시지에 첨부된 이미지"
   },
   "icu:videoAttachmentAlt": {
-    "messageformat": "메시지에 첨부된 비디오의 스크린샷"
+    "messageformat": "메시지에 첨부된 동영상 스크린샷"
   },
   "icu:lightboxImageAlt": {
     "messageformat": "대화에 첨부된 이미지"
@@ -1509,7 +1554,7 @@
     "messageformat": "{downloaded}/{total} 다운로드 중"
   },
   "icu:imageCaptionIconAlt": {
-    "messageformat": "이 이미지가 자막이 있다는 아이콘"
+    "messageformat": "이미지 캡션 표시 아이콘"
   },
   "icu:imageOpenAlt": {
     "messageformat": "이 첨부 파일 더 크게 보기"
@@ -1524,16 +1569,16 @@
     "messageformat": "{count, plural, other {항목 {count,number}개}}"
   },
   "icu:mediaNotAvailable": {
-    "messageformat": "이 미디어는 사용할 수 없습니다"
+    "messageformat": "미디어를 사용할 수 없음"
   },
   "icu:attachmentNoLongerAvailable__learnMore": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:attachmentNotAvailable__file": {
     "messageformat": "파일을 사용할 수 없음"
   },
   "icu:attachmentNotAvailable__longMessage": {
-    "messageformat": "메시지가 불완전함"
+    "messageformat": "만료된 메시지입니다"
   },
   "icu:attachmentNotAvailable__sticker": {
     "messageformat": "스티커를 사용할 수 없음"
@@ -1557,10 +1602,10 @@
     "messageformat": "미디어를 다운로드할 수 없음"
   },
   "icu:BackfillFailureModal__body--timeout": {
-    "messageformat": "데스크톱과 휴대폰의 인터넷 연결을 확인하세요. 휴대폰에서 Signal을 연 다음 다시 다운로드해 보세요."
+    "messageformat": "데스크톱과 휴대폰의 인터넷 연결 상태를 확인하세요. 휴대폰에서 Signal을 연 다음 다시 다운로드해 보세요."
   },
   "icu:BackfillFailureModal__body--not-found": {
-    "messageformat": "이 미디어는 더 이상 휴대폰에서 사용할 수 없으며, 다운로드할 수 없습니다."
+    "messageformat": "해당 미디어가 휴대폰에 더 이상 존재하지 않아 다운로드할 수 없습니다."
   },
   "icu:save": {
     "messageformat": "저장"
@@ -1575,13 +1620,13 @@
     "messageformat": "새 기기 연동"
   },
   "icu:Install__learn-more": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:Install__scan-this-code": {
     "messageformat": "휴대전화의 Signal 앱에서 이 코드를 스캔하세요."
   },
   "icu:Install__instructions__1": {
-    "messageformat": "휴대전화에서 Signal을 여세요."
+    "messageformat": "휴대전화에서 Signal을 열어주세요"
   },
   "icu:Install__instructions__2": {
     "messageformat": "{settings} 및 {linkedDevices}을(를) 차례로 탭하세요."
@@ -1593,7 +1638,7 @@
     "messageformat": "{linkNewDevice}을 탭하세요."
   },
   "icu:Install__qr-failed-load__error--timeout": {
-    "messageformat": "QR 코드를 로드할 수 없습니다. 연결을 확인하고 다시 시도하세요."
+    "messageformat": "QR 코드를 불러올 수 없습니다. 연결을 확인하고 다시 시도해 주세요."
   },
   "icu:Install__qr-failed-load__error--unknown": {
     "messageformat": "<paragraph>예기치 못한 오류가 발생했어요.</paragraph><paragraph>다시 시도해 주세요.</paragraph>"
@@ -1605,7 +1650,7 @@
     "messageformat": "재시도"
   },
   "icu:Install__qr-max-rotations__retry": {
-    "messageformat": "코드 새로 고침"
+    "messageformat": "코드 새로고침"
   },
   "icu:Install__qr-failed-load__get-help": {
     "messageformat": "도움 받기"
@@ -1742,6 +1787,9 @@
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__Search__Placeholder": {
     "messageformat": "검색"
   },
+  "icu:Preferences__EditChatFolderPage__SelectChatsDialog__NoChats": {
+    "messageformat": "대화 없음"
+  },
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__ChatTypesSection__Title": {
     "messageformat": "대화 유형"
   },
@@ -1805,6 +1853,15 @@
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "취소"
   },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "발신자 암호화"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "모두에게 허용"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "연락처에 없거나 프로필을 공유하지 않은 상대가 보내는 메시지에 발신자 암호화 기능을 적용합니다. <learnMoreLink>자세히 알아보기</learnMoreLink>."
+  },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "상태 아이콘 표시하기"
   },
@@ -1824,7 +1881,7 @@
     "messageformat": "연락처와 그룹 동기화 중"
   },
   "icu:initialSync__subtitle": {
-    "messageformat": "참고: 대화 기록이 이 장치와 동기화되지 않습니다."
+    "messageformat": "참고: 대화 기록이 이 기기와 동기화되지 않습니다."
   },
   "icu:installConnectionFailed": {
     "messageformat": "서버에 연결할 수 없습니다."
@@ -1836,13 +1893,13 @@
     "messageformat": "휴대전화를 연동하려면 기기에서 Signal을 업데이트하세요."
   },
   "icu:installErrorHeader": {
-    "messageformat": "오류가 발생했습니다!"
+    "messageformat": "오류가 발생했습니다"
   },
   "icu:installUnknownError": {
     "messageformat": "예기치 못한 오류가 발생했어요. 다시 시도해 주세요."
   },
   "icu:installTryAgain": {
-    "messageformat": "다시 시도해 주세요."
+    "messageformat": "다시 시도하기"
   },
   "icu:Preferences--theme": {
     "messageformat": "테마"
@@ -1872,7 +1929,7 @@
     "messageformat": "통화 정원 도달"
   },
   "icu:calling__cant-join": {
-    "messageformat": "통화에 참여할 수 없습니다."
+    "messageformat": "통화에 참여할 수 없어요"
   },
   "icu:calling__call-link-connection-issues": {
     "messageformat": "통화 링크 정보를 가져오지 못했습니다. 네트워크 연결을 확인하고 다시 시도해 주세요."
@@ -1902,7 +1959,7 @@
     "messageformat": "통화에서 제외되었습니다"
   },
   "icu:calling__has-max-devices": {
-    "messageformat": "이 통화에 대한 최대 참가자 수에 도달했습니다. 나중에 다시 시도하세요."
+    "messageformat": "통화 최대 정원을 초과했습니다. 나중에 다시 시도해 주세요."
   },
   "icu:calling__has-max-devices--title": {
     "messageformat": "통화 정원 도달"
@@ -1929,7 +1986,7 @@
     "messageformat": "참여 요청"
   },
   "icu:calling__button--video-disabled": {
-    "messageformat": "카메라 비활성화"
+    "messageformat": "카메라 비활성화됨"
   },
   "icu:calling__button--video-off": {
     "messageformat": "카메라 끄기"
@@ -1938,7 +1995,7 @@
     "messageformat": "카메라 켜기"
   },
   "icu:calling__button--audio-disabled": {
-    "messageformat": "마이크 비활성화"
+    "messageformat": "마이크 비활성화됨"
   },
   "icu:calling__button--audio-off": {
     "messageformat": "마이크 음소거"
@@ -1962,10 +2019,10 @@
     "messageformat": "그룹 인원이 너무 많아 전화를 걸 수 없습니다."
   },
   "icu:CallingButton__ring-off": {
-    "messageformat": "통화 끄기"
+    "messageformat": "벨소리 끄기"
   },
   "icu:CallingButton--ring-on": {
-    "messageformat": "통화 켜기"
+    "messageformat": "벨소리 켜기"
   },
   "icu:CallingButton--more-options": {
     "messageformat": "옵션 더 보기"
@@ -2019,7 +2076,7 @@
     "messageformat": "{count, plural, other {{count,number}명이 통화 참여를 요청함}}"
   },
   "icu:CallingPendingParticipants__WouldLikeToJoin": {
-    "messageformat": "참여하기를 원합니다..."
+    "messageformat": "통화 참여 요청 중…"
   },
   "icu:CallingPendingParticipants__AdditionalRequests": {
     "messageformat": "{count, plural, other {+요청 {count,number}개}}"
@@ -2034,16 +2091,16 @@
     "messageformat": "나"
   },
   "icu:calling__your-video-is-off": {
-    "messageformat": "카메라가 꺼졌습니다."
+    "messageformat": "카메라가 꺼져 있습니다"
   },
   "icu:calling__pre-call-info--empty-group": {
     "messageformat": "참가한 사람이 없어요"
   },
   "icu:calling__pre-call-info--1-person-in-call": {
-    "messageformat": "{first} 님이 통화 중입니다."
+    "messageformat": "{first} 님이 통화에 참여 중입니다"
   },
   "icu:calling__pre-call-info--another-device-in-call": {
-    "messageformat": "다른 기기 중 하나에서 통화 중입니다."
+    "messageformat": "다른 연동 기기에서 통화에 참여 중입니다"
   },
   "icu:calling__pre-call-info--2-people-in-call": {
     "messageformat": "{first} 님과 {second} 님이 이 통화에 참여 중입니다."
@@ -2094,16 +2151,16 @@
     "messageformat": "{name} 님을 차단함"
   },
   "icu:calling__block-info": {
-    "messageformat": "음성 또는 영상 통화를 더 이상 수신하지 않으며 차단된 사람도 나의 통화를 수신할 수 없습니다."
+    "messageformat": "상대방의 음성과 영상을 수신할 수 없으며, 내 음성과 영상도 상대방에게 전송되지 않습니다."
   },
   "icu:calling__missing-media-keys": {
-    "messageformat": "{name} 님의 음성 및 영상 통화를 수신할 수 없습니다."
+    "messageformat": "{name} 님의 음성과 영상을 수신할 수 없습니다."
   },
   "icu:calling__missing-media-keys--unknown-contact": {
-    "messageformat": "오디오와 비디오를 수신할 수 없음"
+    "messageformat": "음성 및 영상 수신 불가"
   },
   "icu:calling__missing-media-keys-info": {
-    "messageformat": "이는 해당 사용자가 안전 번호 변경을 확인하지 않았거나, 기기에 문제가 있거나 나를 차단했기 때문일 수 있습니다."
+    "messageformat": "상대방이 나의 안전 번호 변경을 확인하지 않았거나, 기기 오류 또는 차단 설정으로 인해 발생한 현상일 수 있습니다."
   },
   "icu:calling__overflow__scroll-up": {
     "messageformat": "위로 스크롤"
@@ -2121,10 +2178,10 @@
     "messageformat": "다시 연결 중…"
   },
   "icu:calling__presenting--reconnecting--notification-body": {
-    "messageformat": "연결이 끊어졌습니다. Signal이 다시 연결합니다."
+    "messageformat": "연결이 끊겼습니다. Signal에 다시 연결하는 중입니다."
   },
   "icu:calling__presenting--info": {
-    "messageformat": "Signal이 {window} 창을 공유하고 있습니다."
+    "messageformat": "Signal에서 {window} 창을 공유 중입니다."
   },
   "icu:calling__presenting--info--unknown": {
     "messageformat": "Signal 화면 공유를 사용 중입니다."
@@ -2133,7 +2190,7 @@
     "messageformat": "다시 연결 중…"
   },
   "icu:calling__presenting--stop": {
-    "messageformat": "공유 그만하기"
+    "messageformat": "공유 중단하기"
   },
   "icu:calling__presenting--you-stopped": {
     "messageformat": "화면 공유를 중단했습니다"
@@ -2157,13 +2214,13 @@
     "messageformat": "왼쪽 하단의 자물쇠 아이콘을 클릭하고 컴퓨터의 비밀번호를 입력하세요."
   },
   "icu:calling__presenting--permission-instruction-step3": {
-    "messageformat": "오른쪽에서 Signal 옆의 체크 박스를 선택하세요. 목록에 Signal이 표시되지 않으면 +를 클릭하여 추가하세요."
+    "messageformat": "오른쪽에서 Signal 옆의 체크박스를 선택하세요. 목록에 Signal이 표시되지 않으면 +를 클릭하여 추가하세요."
   },
   "icu:calling__presenting--permission-open": {
     "messageformat": "시스템 환경 설정 열기"
   },
   "icu:calling__presenting--permission-cancel": {
-    "messageformat": "취소"
+    "messageformat": "닫기"
   },
   "icu:alwaysRelayCallsDescription": {
     "messageformat": "통화 시 항상 서버 경유"
@@ -2196,7 +2253,7 @@
     "messageformat": "시스템 트레이로 최소화"
   },
   "icu:SystemTraySetting__minimize-to-and-start-in-system-tray": {
-    "messageformat": "트레이로 최소화 시작"
+    "messageformat": "시스템 트레이로 최소화하여 시작"
   },
   "icu:autoLaunchDescription": {
     "messageformat": "컴퓨터 로그인 시 열기"
@@ -2234,8 +2291,26 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "계정 정보와 프로필, 모든 메시지가 삭제되고, 모든 Signal 그룹에서 내보내기 처리됩니다. 이 절차가 완료되면 자동으로 앱이 종료됩니다."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "계정 삭제"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "계정 정보와 프로필, 모든 메시지가 삭제되고, 모든 Signal 그룹에서 내보내기 처리됩니다."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "전화번호 확인하기"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "국가 번호"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "전화번호"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "삭제"
+  },
   "icu:deleteOldIndexedDBData": {
-    "messageformat": "Signal Desktop의 이전 설치 버전에서 사용하지 않는 데이터가 있습니다. 계속하면 해당 데이터가 삭제되고 앱을 처음부터 시작합니다."
+    "messageformat": "이전 Signal Desktop 설치 버전의 오래된 데이터가 남아 있습니다. 계속 진행하면 해당 데이터가 삭제되고 처음부터 다시 시작합니다."
   },
   "icu:deleteOldData": {
     "messageformat": "오래된 데이터 삭제"
@@ -2253,7 +2328,7 @@
     "messageformat": "새 메시지"
   },
   "icu:notificationSenderInGroup": {
-    "messageformat": "{group} 내 {sender} 님"
+    "messageformat": "{group}의 {sender} 님"
   },
   "icu:notificationReactionMessage": {
     "messageformat": "{sender} 님이 \"{message}\" 메시지에 {emoji} 이모지로 공감했어요"
@@ -2268,7 +2343,7 @@
     "messageformat": "삭제 실패"
   },
   "icu:deleteFailedClickForDetails": {
-    "messageformat": "삭제 실패, 클릭하여 자세히 알아보기"
+    "messageformat": "삭제하지 못했습니다. 자세한 내용을 보려면 클릭하세요."
   },
   "icu:retryDeleteForEveryone--title": {
     "messageformat": "다시 삭제를 시도할까요?"
@@ -2286,16 +2361,16 @@
     "messageformat": "전송 일시 정지됨"
   },
   "icu:partiallySent": {
-    "messageformat": "부분적으로 전송되었습니다. 자세한 내용을 보려면 클릭하세요."
+    "messageformat": "일부만 전송됐습니다. 클릭하여 자세히 확인하세요."
   },
   "icu:partiallyDeleted--clickForDetails": {
-    "messageformat": "부분 삭제됨, 클릭하여 자세히 알아보기"
+    "messageformat": "일부만 삭제됐습니다. 클릭하여 자세히 확인하세요."
   },
   "icu:expiredWarning": {
     "messageformat": "이 버전의 Signal Desktop이 만료되었습니다. 계속 메시지를 보내려면 최신 버전으로 업데이트하세요."
   },
   "icu:upgrade": {
-    "messageformat": "클릭하여 signal.org/download로 이동"
+    "messageformat": "클릭하여 signal.org/download 링크로 이동"
   },
   "icu:mediaMessage": {
     "messageformat": "미디어 메시지"
@@ -2313,7 +2388,7 @@
     "messageformat": "가져오기에 실패했습니다. 컴퓨터와 휴대전화가 인터넷에 연결되어 있는지 확인하세요."
   },
   "icu:timestamp_s": {
-    "messageformat": "지금"
+    "messageformat": "방금"
   },
   "icu:timestamp_m": {
     "messageformat": "1분"
@@ -2322,13 +2397,13 @@
     "messageformat": "1시간"
   },
   "icu:hoursAgo": {
-    "messageformat": "{hours,number}h"
+    "messageformat": "{hours,number}시간"
   },
   "icu:minutesAgo": {
-    "messageformat": "{minutes,number}m"
+    "messageformat": "{minutes,number}분"
   },
   "icu:justNow": {
-    "messageformat": "지금"
+    "messageformat": "방금"
   },
   "icu:timestampFormat__long--today": {
     "messageformat": "오늘 {time}"
@@ -2337,7 +2412,7 @@
     "messageformat": "어제 {time}"
   },
   "icu:messageLoop": {
-    "messageformat": "Signal에서 수신 메시지를 처리하는 데 문제가 있을 수 있습니다."
+    "messageformat": "수신 메시지를 처리하는 중 문제가 발생했을 수 있습니다."
   },
   "icu:messageBodyTooLong": {
     "messageformat": "메시지 본문이 너무 깁니다."
@@ -2385,10 +2460,7 @@
     "messageformat": "푸시 알림 사운드"
   },
   "icu:callRingtoneNotificationDescription": {
-    "messageformat": "전화 발신음 켜기"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "통화 알림 표시"
+    "messageformat": "통화 연결음 켜기"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "수신 전화 활성화"
@@ -2400,7 +2472,7 @@
     "messageformat": "{oldProfile} 님이 프로필 이름을 {newProfile}(으)로 변경했습니다."
   },
   "icu:SafetyNumberModal__title": {
-    "messageformat": "안전 번호 검증"
+    "messageformat": "안전 번호 인증"
   },
   "icu:safetyNumberChanges": {
     "messageformat": "안전 번호 변경됨"
@@ -2421,7 +2493,7 @@
     "messageformat": "고객 지원"
   },
   "icu:ConversationDetails__GroupTerminatedBanner": {
-    "messageformat": "이 그룹은 종료되었습니다."
+    "messageformat": "종료된 그룹입니다"
   },
   "icu:SafetyNumberNotification__viewSafetyNumber": {
     "messageformat": "안전 번호 보기"
@@ -2460,13 +2532,13 @@
     "messageformat": "이름, 사용자 이름 또는 전화번호"
   },
   "icu:noContactsFound": {
-    "messageformat": "연락처가 없음"
+    "messageformat": "연락처 검색 결과 없음"
   },
   "icu:noGroupsFound": {
     "messageformat": "그룹 검색 결과 없음"
   },
   "icu:noConversationsFound": {
-    "messageformat": "대화가 없음"
+    "messageformat": "대화 없음"
   },
   "icu:Toast--ConversationRemoved": {
     "messageformat": "{title} 님을 삭제했습니다."
@@ -2499,7 +2571,7 @@
     "messageformat": "한 번만 보기 꺼짐"
   },
   "icu:ToastManager__CannotEditMessage_24": {
-    "messageformat": "메시지 수정은 발송 시간으로부터 24시간 이내에 해야 합니다."
+    "messageformat": "메시지 수정은 발송 시점으로부터 24시간 이내에만 가능합니다."
   },
   "icu:startConversation--username-not-found": {
     "messageformat": "{atUsername} 님은 Signal 사용자가 아닙니다. 사용자 이름을 제대로 입력했는지 확인해 주세요."
@@ -2508,10 +2580,10 @@
     "messageformat": "해당 이름({atUsername})은 올바른 사용자 이름이 아닙니다. 사용자 이름과 일련번호를 차례로 입력했는지 확인하세요."
   },
   "icu:startConversation--phone-number-not-found": {
-    "messageformat": "사용자를 찾을 수 없습니다. ''{phoneNumber}'은(는) Signal 사용자가 아닙니다."
+    "messageformat": "사용자를 찾을 수 없습니다. ''{phoneNumber}' 번호는 Signal 사용자가 아닙니다."
   },
   "icu:startConversation--phone-number-not-valid": {
-    "messageformat": "사용자를 찾을 수 없습니다. ''{phoneNumber}'은(는) 올바른 전화번호가 아닙니다."
+    "messageformat": "사용자를 찾을 수 없습니다. ''{phoneNumber}' 번호는 올바른 전화번호가 아닙니다."
   },
   "icu:chooseGroupMembers__title": {
     "messageformat": "멤버 선택"
@@ -2529,22 +2601,22 @@
     "messageformat": "그룹 정원 한도에 도달했어요"
   },
   "icu:chooseGroupMembers__maximum-group-size__body": {
-    "messageformat": "Signal 그룹에는 최대 {max,number}명의 구성원이 있을 수 있습니다."
+    "messageformat": "Signal 그룹은 최대 {max,number}명까지 참여할 수 있습니다."
   },
   "icu:chooseGroupMembers__maximum-recommended-group-size__title": {
     "messageformat": "권장 멤버 수 한도에 도달했어요"
   },
   "icu:chooseGroupMembers__maximum-recommended-group-size__body": {
-    "messageformat": "Signal 그룹은 {max,number}명 이하의 구성원이 있을 때 최고의 성능을 보여줍니다. 구성원을 더 많이 추가하면 메시지 송수신이 지연됩니다."
+    "messageformat": "Signal 그룹은 멤버가 {max,number}명 이하일 때 가장 원활하게 작동합니다. 멤버를 더 추가하면 메시지 송수신이 지연될 수 있습니다."
   },
   "icu:setGroupMetadata__title": {
-    "messageformat": "그룹 이름 입력"
+    "messageformat": "그룹 이름을 지정하세요"
   },
   "icu:setGroupMetadata__back-button": {
     "messageformat": "멤버 선택으로 돌아가기"
   },
   "icu:setGroupMetadata__group-name-placeholder": {
-    "messageformat": "그룹 이름 (필수)"
+    "messageformat": "그룹 이름(필수)"
   },
   "icu:setGroupMetadata__group-description-placeholder": {
     "messageformat": "설명"
@@ -2556,10 +2628,10 @@
     "messageformat": "멤버"
   },
   "icu:setGroupMetadata__error-message": {
-    "messageformat": "그룹을 생성할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요."
+    "messageformat": "그룹을 생성할 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요."
   },
   "icu:updateGroupAttributes__title": {
-    "messageformat": "그룹 편집"
+    "messageformat": "그룹 수정"
   },
   "icu:updateGroupAttributes__error-message": {
     "messageformat": "그룹을 업데이트하지 못했습니다. 연결 상태를 확인하고 다시 시도하세요."
@@ -2604,10 +2676,10 @@
     "messageformat": "{name} 님이 그룹을 나갔습니다."
   },
   "icu:updatedTheGroup": {
-    "messageformat": "{name}님이 그룹을 업데이트 하였습니다."
+    "messageformat": "{name} 님이 그룹을 업데이트했습니다."
   },
   "icu:youUpdatedTheGroup": {
-    "messageformat": "그룹을 업데이트했습니다."
+    "messageformat": "내가 그룹을 업데이트했습니다."
   },
   "icu:collapsedGroupUpdates": {
     "messageformat": "{count, plural, other {그룹 업데이트 {count,number}개}}"
@@ -2631,10 +2703,10 @@
     "messageformat": "{count, plural, other {통화 내역 {count,number}개}}"
   },
   "icu:updatedGroupAvatar": {
-    "messageformat": "그룹 아바타가 업데이트 되었습니다."
+    "messageformat": "그룹 아바타가 업데이트되었습니다."
   },
   "icu:titleIsNow": {
-    "messageformat": "이제 그룹 이름은 {name}입니다."
+    "messageformat": "그룹 이름이 ''{name}'(으)로 변경되었습니다."
   },
   "icu:youJoinedTheGroup": {
     "messageformat": "그룹에 참가했습니다."
@@ -2646,7 +2718,7 @@
     "messageformat": "{names} 님이 그룹에 참가했습니다."
   },
   "icu:ConversationList__aria-label": {
-    "messageformat": "{unreadCount, plural, other {{title}님과의 대화, 새 메시지 {unreadCount,number}개, 마지막 메시지: {lastMessage}.}}"
+    "messageformat": "{unreadCount, plural, other {{title} 님과의 대화, 새 메시지 {unreadCount,number}개, 마지막 메시지: {lastMessage}.}}"
   },
   "icu:ConversationList__last-message-undefined": {
     "messageformat": "마지막 메시지가 삭제되었을 수 있습니다."
@@ -2730,7 +2802,7 @@
     "messageformat": "후원 관련 정보를 가져오지 못했습니다"
   },
   "icu:message--donation--unopened--incoming": {
-    "messageformat": "모바일에서 이 메시지를 확인하여 선물을 열어 보세요."
+    "messageformat": "모바일에서 이 메시지를 열어 선물을 확인하세요"
   },
   "icu:message--donation--unopened--outgoing": {
     "messageformat": "후원 내역을 보려면 모바일에서 이 메시지를 탭하세요"
@@ -2790,7 +2862,7 @@
     "messageformat": "{author} 님이 보낸 메시지"
   },
   "icu:modal--donation--title": {
-    "messageformat": "지지와 성원에 감사드립니다!"
+    "messageformat": "따뜻한 후원에 감사드립니다!"
   },
   "icu:modal--donation--description": {
     "messageformat": "{name} 님을 대신해 Signal에 후원금을 보냈어요. 해당 사용자는 Signal 후원 사실을 프로필 배지로 표시할 수 있어요."
@@ -2808,7 +2880,7 @@
     "messageformat": "Signal 아티스트 시리즈"
   },
   "icu:stickers--StickerManager--BlessedPacks--Empty": {
-    "messageformat": "이용 가능한 Signal 아티스트 스티커가 없음"
+    "messageformat": "이용 가능한 Signal 아티스트 스티커가 없어요"
   },
   "icu:stickers--StickerManager--ReceivedPacks2": {
     "messageformat": "공유받은 스티커"
@@ -2826,7 +2898,16 @@
     "messageformat": "제거"
   },
   "icu:stickers--StickerManager--UninstallWarning": {
-    "messageformat": "원본 메시지가 없을 경우 이 스티커 팩을 다시 설치할 수 없게 됩니다."
+    "messageformat": "원본 메시지가 없으면 이 스티커 팩을 다시 설치하지 못할 수 있습니다."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Remove Sticker Pack?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Remove"
   },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "전체"
@@ -2834,11 +2915,23 @@
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "내 스티커"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Hide Sticker Pack?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Hide"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "추가"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "삭제"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Hide"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "드래그하여 스티커 팩 순서 바꾸기"
@@ -2856,7 +2949,7 @@
     "messageformat": "스티커 팩"
   },
   "icu:stickers--StickerPreview--Error": {
-    "messageformat": "스티커 팩을 열 수 없습니다. 인터넷 연결을 확인 후 다시 시도하세요."
+    "messageformat": "스티커 팩을 열 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요."
   },
   "icu:stickers--StickerPreview--Install": {
     "messageformat": "스티커 추가"
@@ -2876,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "이모지 없는 스티커"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "스티커 자세히 보기"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "스티커 상세 정보"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "즐겨찾기에 추가하기"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "즐겨찾기에서 삭제하기"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "{author} 님의 스티커 팩"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "즐겨찾기에 스티커를 추가했습니다"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "즐겨찾기에서 스티커를 삭제했습니다."
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Right click a sticker to add to Favorites"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, other {즐겨찾기에 추가할 수 있는 스티커는 최대 {count,number}개입니다.}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Sticker pack hidden"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Undo"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Sticker pack unhidden"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "팩 보기"
@@ -2907,10 +3033,10 @@
     "messageformat": "얼굴 표정 & 사람"
   },
   "icu:FunPanelEmojis__SubNavCategoryLabel--AnimalsAndNature": {
-    "messageformat": "동물과 자연"
+    "messageformat": "동물 & 자연"
   },
   "icu:FunPanelEmojis__SubNavCategoryLabel--FoodAndDrink": {
-    "messageformat": "음식과 음료"
+    "messageformat": "음식 & 음료"
   },
   "icu:FunPanelEmojis__SubNavCategoryLabel--Activities": {
     "messageformat": "활동"
@@ -2955,10 +3081,10 @@
     "messageformat": "얼굴 표정 & 사람"
   },
   "icu:FunPanelEmojis__SectionTitle--AnimalsAndNature": {
-    "messageformat": "동물과 자연"
+    "messageformat": "동물 & 자연"
   },
   "icu:FunPanelEmojis__SectionTitle--FoodAndDrink": {
-    "messageformat": "음식과 음료"
+    "messageformat": "음식 & 음료"
   },
   "icu:FunPanelEmojis__SectionTitle--TravelAndPlaces": {
     "messageformat": "여행 & 장소"
@@ -2987,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "스티커 팩"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "즐겨찾기"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "최근 사용"
   },
@@ -2999,14 +3128,23 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "최근 사용"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "즐겨찾기"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "추천"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "스티커 없음"
   },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "즐겨찾기에 추가하기"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "즐겨찾기에서 삭제하기"
+  },
   "icu:FunPanelStickers__LightboxDialog__Label": {
-    "messageformat": "스티커 미리 보기"
+    "messageformat": "스티커 미리보기"
   },
   "icu:FunPanelGifs__SearchLabel": {
     "messageformat": "GIF 검색"
@@ -3045,10 +3183,10 @@
     "messageformat": "화남"
   },
   "icu:FunPanelGifs__SearchResults__LoadingLabel": {
-    "messageformat": "GIF를 로드하는 중"
+    "messageformat": "GIF를 불러오는 중"
   },
   "icu:FunPanelGifs__SearchResults__ErrorHeading": {
-    "messageformat": "GIF를 로드할 수 없습니다. 연결을 확인하고 다시 시도하세요."
+    "messageformat": "GIF를 불러올 수 없습니다. 연결을 확인하고 다시 시도해 주세요."
   },
   "icu:FunPanelGifs__SearchResults__ErrorRetryButton": {
     "messageformat": "재시도"
@@ -3057,13 +3195,10 @@
     "messageformat": "GIF를 찾지 못함"
   },
   "icu:FunPanelGifs__LightboxDialog__Label": {
-    "messageformat": "GIF 미리 보기"
+    "messageformat": "GIF 미리보기"
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "GIPHY 제공"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "검색 기록 삭제"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "피부색"
@@ -3129,7 +3264,7 @@
     "messageformat": "메시지가 너무 길어 더 표시할 수 없습니다."
   },
   "icu:Message--unsupported-message": {
-    "messageformat": "{contact} 님이 처리하거나 표시할 수 없는 메시지를 보냈습니다. 이는 메시지에서 새로운 Signal 기능을 사용하기 때문입니다."
+    "messageformat": "{contact} 님이 전송한 메시지에 새로운 Signal 기능이 적용되어 있어 현재 버전에서 표시할 수 없습니다."
   },
   "icu:Message--unsupported-message-ask-to-resend": {
     "messageformat": "이제 최신 버전의 Signal을 이용하고 계시네요. {contact} 님에게 다시 메시지를 보내달라고 요청해보세요."
@@ -3141,7 +3276,7 @@
     "messageformat": "최신 버전의 Signal을 사용 중이므로 앞으로는 이와 같은 메시지도 정상적으로 동기화됩니다."
   },
   "icu:Message--update-signal": {
-    "messageformat": "시그널 최신 버전으로 업데이트"
+    "messageformat": "Signal 업데이트"
   },
   "icu:Message--tap-to-view--viewed": {
     "messageformat": "조회함"
@@ -3168,13 +3303,13 @@
     "messageformat": "(첨부 파일)"
   },
   "icu:Conversation--getDraftPreview--quote": {
-    "messageformat": "(인용문)"
+    "messageformat": "(인용)"
   },
   "icu:Conversation--getDraftPreview--draft": {
     "messageformat": "(임시 저장)"
   },
   "icu:Keyboard--focus-most-recent-message": {
-    "messageformat": "오래된 읽지 않은 메시지 또는 최근 메시지에 집중"
+    "messageformat": "가장 오래된 읽지 않은 메시지 또는 마지막 메시지로 이동"
   },
   "icu:Keyboard--navigate-by-section": {
     "messageformat": "섹션별로 탐색"
@@ -3213,7 +3348,7 @@
     "messageformat": "대화에서 검색"
   },
   "icu:Keyboard--focus-composer": {
-    "messageformat": "작곡가에 집중"
+    "messageformat": "메시지 입력란으로 이동"
   },
   "icu:Keyboard--open-all-media-view": {
     "messageformat": "모든 미디어 보기"
@@ -3228,13 +3363,13 @@
     "messageformat": "GIF 선택기 열기"
   },
   "icu:Keyboard--begin-recording-voice-note": {
-    "messageformat": "음성 녹음 시작하기"
+    "messageformat": "음성 메모 녹음 시작하기"
   },
   "icu:Keyboard--default-message-action": {
     "messageformat": "선택한 메시지에 대한 기본 작업"
   },
   "icu:Keyboard--view-details-for-selected-message": {
-    "messageformat": "선택된 메시지 자세히 보기"
+    "messageformat": "선택한 메시지 자세히 보기"
   },
   "icu:Keyboard--toggle-reply": {
     "messageformat": "선택한 메시지에 대한 답장 전환"
@@ -3243,7 +3378,7 @@
     "messageformat": "선택한 메시지에 대한 이모지 반응 선택기 토글"
   },
   "icu:Keyboard--save-attachment": {
-    "messageformat": "선택된 메시지에서 첨부 파일 저장하기"
+    "messageformat": "선택한 메시지에서 첨부 파일 저장하기"
   },
   "icu:Keyboard--delete-messages": {
     "messageformat": "선택한 메시지 삭제"
@@ -3252,13 +3387,13 @@
     "messageformat": "선택한 메시지 전달"
   },
   "icu:Keyboard--add-newline": {
-    "messageformat": "메시지에 줄 바꿈 추가"
+    "messageformat": "메시지에 줄바꿈 추가"
   },
   "icu:Keyboard--expand-composer": {
-    "messageformat": "작곡가 확장"
+    "messageformat": "메시지 입력란 확장"
   },
   "icu:Keyboard--send-in-expanded-composer": {
-    "messageformat": "전송(확장된 작곡가에서)"
+    "messageformat": "확장된 메시지 입력란에서 전송"
   },
   "icu:Keyboard--attach-file": {
     "messageformat": "파일 첨부"
@@ -3306,7 +3441,7 @@
     "messageformat": "메시지"
   },
   "icu:Keyboard--composer-header": {
-    "messageformat": "작곡가"
+    "messageformat": "메시지 입력란"
   },
   "icu:Keyboard--composer--bold": {
     "messageformat": "선택한 텍스트 굵게 표시"
@@ -3327,7 +3462,7 @@
     "messageformat": "선택한 메시지의 바로가기 메뉴 열기"
   },
   "icu:FormatMenu--guide--bold": {
-    "messageformat": "두껍게"
+    "messageformat": "굵게"
   },
   "icu:FormatMenu--guide--italic": {
     "messageformat": "기울임꼴"
@@ -3345,7 +3480,7 @@
     "messageformat": "맨 위로 스크롤하기"
   },
   "icu:Keyboard--scroll-to-bottom": {
-    "messageformat": "매 아래로 스크롤하기"
+    "messageformat": "맨 아래로 스크롤하기"
   },
   "icu:Keyboard--close-curent-conversation": {
     "messageformat": "현재 대화창 닫기"
@@ -3354,13 +3489,13 @@
     "messageformat": "통화"
   },
   "icu:Keyboard--toggle-audio": {
-    "messageformat": "음소거 켜기 및 끄기 전환"
+    "messageformat": "음소거 켜기/끄기 전환"
   },
   "icu:Keyboard--toggle-video": {
-    "messageformat": "토글 비디오 끄거나 켜기"
+    "messageformat": "비디오 켜기/끄기 전환"
   },
   "icu:Keyboard--toggle-preview": {
-    "messageformat": "미리 보기 펼치기 사용/사용 안 함 전환"
+    "messageformat": "확장된 미리보기 켜기/끄기 전환"
   },
   "icu:Keyboard--toggle-raise-hand": {
     "messageformat": "손들기 또는 손 내리기(그룹 통화만 해당)"
@@ -3393,7 +3528,7 @@
     "messageformat": "첨부 파일 제거"
   },
   "icu:backToInbox": {
-    "messageformat": "받은 편지함으로 돌아가기"
+    "messageformat": "받은 메시지함으로 돌아가기"
   },
   "icu:conversationArchived": {
     "messageformat": "대화 보관됨"
@@ -3402,7 +3537,7 @@
     "messageformat": "실행 취소"
   },
   "icu:conversationReturnedToInbox": {
-    "messageformat": "대화를 받은 편지함으로 이동"
+    "messageformat": "대화를 받은 메시지함으로 옮겼습니다"
   },
   "icu:conversationMarkedUnread": {
     "messageformat": "대화를 읽지 않음으로 표시"
@@ -3474,7 +3609,7 @@
     "messageformat": "웹사이트 링크가 포함된 메시지"
   },
   "icu:SafetyTipsModal__TipTitle--Business": {
-    "messageformat": "가짜 비즈니스 또는 기관"
+    "messageformat": "허위 사업체 또는 기관"
   },
   "icu:SafetyTipsModal__TipDescription--Business": {
     "messageformat": "기업이나 정부 기관을 사칭한 연락에 주의하세요. 국세청 등의 공공기관이나 배송 업체와 관련된 메시지는 스팸일 가능성이 높습니다."
@@ -3507,10 +3642,13 @@
     "messageformat": "{name} 님을 차단 해제할까요?"
   },
   "icu:MessageRequests--unblock-direct-confirm-body": {
-    "messageformat": "메시지와 전화를 주고받을 수 있게 됩니다."
+    "messageformat": "차단을 해제하면 메시지와 전화를 주고받을 수 있게 됩니다."
   },
   "icu:MessageRequests--unblock-group-confirm-body": {
     "messageformat": "그룹 멤버가 나를 다시 그룹에 추가할 수 있게 됩니다."
+  },
+  "icu:MessageRequests--unblock-signal-confirm-body": {
+    "messageformat": "Signal의 업데이트와 새로운 소식을 받아보실 수 있습니다."
   },
   "icu:MessageRequests--block-and-report-spam-success-toast": {
     "messageformat": "스팸으로 신고하고 차단했습니다."
@@ -3527,8 +3665,11 @@
   "icu:MessageRequests--block-group-confirm-body": {
     "messageformat": "이제 이 그룹에서 메시지나 업데이트를 받을 수 없으며, 다른 멤버가 다시 나를 그룹에 추가할 수 없습니다."
   },
+  "icu:MessageRequests--block-signal-confirm-body": {
+    "messageformat": "더 이상 Signal의 업데이트와 새로운 소식을 받아보실 수 없습니다."
+  },
   "icu:MessageRequests--reportAndMaybeBlock": {
-    "messageformat": "신고..."
+    "messageformat": "신고"
   },
   "icu:MessageRequests--ReportAndMaybeBlockModal-title": {
     "messageformat": "스팸으로 신고할까요?"
@@ -3573,7 +3714,7 @@
     "messageformat": "삭제하고 나가기"
   },
   "icu:MessageRequests--delete-group-confirm-body": {
-    "messageformat": "이 그룹에서 나가게 되며 모든 기기에서 삭제될 것입니다."
+    "messageformat": "이 그룹에서 나가게 되며, 연결된 모든 기기에서 해당 그룹이 삭제됩니다."
   },
   "icu:MessageRequests--accept": {
     "messageformat": "수락"
@@ -3591,7 +3732,7 @@
     "messageformat": "이 그룹과 대화를 계속하고 멤버들에게 이름과 사진을 공유하시겠어요? <learnMoreLink>자세히 알아보기.</learnMoreLink>"
   },
   "icu:MessageRequests--profile-sharing--direct--link": {
-    "messageformat": "{firstName}님과 대화를 계속하고 이름과 사진을 공유하시겠어요? <learnMoreLink>자세히 알아보기</learnMoreLink>"
+    "messageformat": "{firstName} 님과 대화를 계속하고 이름과 사진을 공유하시겠어요? <learnMoreLink>자세히 알아보기</learnMoreLink>"
   },
   "icu:ConversationHero--members": {
     "messageformat": "{count, plural, other {멤버 {count,number}명}}"
@@ -3669,7 +3810,7 @@
     "messageformat": "공통 그룹 없음"
   },
   "icu:no-groups-in-common-warning": {
-    "messageformat": "공통된 그룹이 없습니다. 요청을 주의 깊게 검토하세요."
+    "messageformat": "함께 속한 그룹이 없는 사용자입니다. 요청을 신중하게 확인하세요."
   },
   "icu:acceptCall": {
     "messageformat": "전화 수락"
@@ -3708,16 +3849,16 @@
     "messageformat": "미응답 음성 통화"
   },
   "icu:missedOrDeclinedOutgoingVideoCall": {
-    "messageformat": "응답하지 않은 영상 통화"
+    "messageformat": "미응답 영상 통화"
   },
   "icu:minimizeToTrayNotification--title": {
-    "messageformat": "Signal이 계속 실행 중입니다."
+    "messageformat": "Signal이 아직 실행 중입니다."
   },
   "icu:minimizeToTrayNotification--body": {
-    "messageformat": "Signal이 알림 영역에서 계속 실행됩니다. Signal 설정에서 이 설정을 변경할 수 있습니다."
+    "messageformat": "Signal이 알림 영역에서 계속 실행됩니다. 이 설정은 Signal 설정에서 변경할 수 있습니다."
   },
   "icu:incomingAudioCall": {
-    "messageformat": "수신 음성 통화"
+    "messageformat": "음성 통화 수신 중"
   },
   "icu:incomingVideoCall": {
     "messageformat": "영상 통화 수신 중"
@@ -3747,13 +3888,13 @@
     "messageformat": "연결 중…"
   },
   "icu:outgoingCallRinging": {
-    "messageformat": "전화를 거는 중…"
+    "messageformat": "통화 연결 중..."
   },
   "icu:makeOutgoingCall": {
-    "messageformat": "전화 시작하기"
+    "messageformat": "통화 시작"
   },
   "icu:makeOutgoingVideoCall": {
-    "messageformat": "영상 통화 시작하기"
+    "messageformat": "영상 통화 시작"
   },
   "icu:joinOngoingCall": {
     "messageformat": "참가"
@@ -3786,10 +3927,10 @@
     "messageformat": "나가기"
   },
   "icu:CallControls__JoinLeaveButton--hangup-1-1-tooltip": {
-    "messageformat": "전화 종료"
+    "messageformat": "통화 종료"
   },
   "icu:CallControls__JoinLeaveButton--hangup-group-tooltip": {
-    "messageformat": "통화 종료"
+    "messageformat": "통화 나가기"
   },
   "icu:CallControls__MutedToast--muted": {
     "messageformat": "마이크 꺼짐"
@@ -3816,10 +3957,10 @@
     "messageformat": "손 내리기"
   },
   "icu:CallControls__RingingToast--ringing-on": {
-    "messageformat": "통화 켜짐"
+    "messageformat": "벨소리 켜짐"
   },
   "icu:CallControls__RingingToast--ringing-off": {
-    "messageformat": "통화 꺼짐"
+    "messageformat": "벨소리 꺼짐"
   },
   "icu:CallControls__RaiseHandsToast--you": {
     "messageformat": "손을 들었습니다."
@@ -3840,7 +3981,7 @@
     "messageformat": "{overflowCount, plural, other {{name} 님과 {otherName} 님 외 {overflowCount,number}명이 손을 들었습니다.}}"
   },
   "icu:CallControls__RaiseHands--open-queue": {
-    "messageformat": "손 든 사람 열기"
+    "messageformat": "손 든 사람 보기"
   },
   "icu:CallControls__RaiseHands--lower": {
     "messageformat": "손 내리기"
@@ -3854,14 +3995,17 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "설정"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "통화 설정"
+  },
   "icu:calling__participants--pluralized": {
-    "messageformat": "{people, plural, other {{people,number}명이 통화 중}}"
+    "messageformat": "{people, plural, other {통화 참여자 {people,number}명}}"
   },
   "icu:calling__call-notification__ended": {
-    "messageformat": "영상 통화를 종료했습니다"
+    "messageformat": "영상 통화가 종료되었습니다"
   },
   "icu:calling__call-notification__started-by-someone": {
-    "messageformat": "영상 통화를 시작함"
+    "messageformat": "영상 통화가 시작되었습니다"
   },
   "icu:calling__call-notification__started-by-you": {
     "messageformat": "영상 통화를 시작했습니다"
@@ -3882,10 +4026,10 @@
     "messageformat": "전체화면 통화"
   },
   "icu:calling__preview--maximize": {
-    "messageformat": "미리 보기 최대화"
+    "messageformat": "미리보기 최대화"
   },
   "icu:calling__preview--minimize": {
-    "messageformat": "미리 보기 최소화"
+    "messageformat": "미리보기 최소화"
   },
   "icu:calling__view_mode--updated": {
     "messageformat": "보기 업데이트 완료"
@@ -3959,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "기본값"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "기본값: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "기본값: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "기본 통신 장치: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "알림 끄기"
   },
@@ -4014,7 +4167,7 @@
     "messageformat": "{duration}까지 알림 끔"
   },
   "icu:ErrorModal--title": {
-    "messageformat": "오류가 발생했습니다!"
+    "messageformat": "오류가 발생했어요"
   },
   "icu:ErrorModal--description": {
     "messageformat": "다시 시도하거나 지원팀에 문의하세요."
@@ -4026,19 +4179,16 @@
     "messageformat": "디버그 로그 제출"
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
-    "messageformat": "아니요"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "확인"
+    "messageformat": "안 할래요"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "메시지를 수정할 수 없습니다"
   },
   "icu:MessageMaxEditsModal__Description": {
-    "messageformat": "{max, plural, other {이 메시지는 오직 {max,number} 님만 수정할 수 있습니다.}}"
+    "messageformat": "{max, plural, other {이 메시지는 {max,number}번만 수정할 수 있습니다.}}"
   },
   "icu:unknown-sgnl-link": {
-    "messageformat": "죄송해요. 이 sgnl:// 링크가 잘못되었어요!"
+    "messageformat": "해당 sgnl:// 링크를 인식할 수 없어요"
   },
   "icu:GroupV2--cannot-send": {
     "messageformat": "해당 그룹에 메시지를 전송할 수 없습니다."
@@ -4056,10 +4206,10 @@
     "messageformat": "그룹에 참가하고 내 이름과 사진을 멤버들과 공유하시겠어요?"
   },
   "icu:GroupV2--join--already-in-group": {
-    "messageformat": "이미 이 그룹에 있습니다."
+    "messageformat": "이미 그룹 멤버입니다."
   },
   "icu:GroupV2--join--already-awaiting-approval": {
-    "messageformat": "이미 이 그룹에 대한 참가 승인을 요청하셨습니다."
+    "messageformat": "이미 이 그룹에 참가 승인을 요청했습니다."
   },
   "icu:GroupV2--join--unknown-link-version--title": {
     "messageformat": "알 수 없는 링크 버전"
@@ -4110,7 +4260,7 @@
     "messageformat": "이 그룹에 참여할 수 없습니다."
   },
   "icu:GroupV2--join--general-join-failure--title": {
-    "messageformat": "링크 에러"
+    "messageformat": "링크 오류"
   },
   "icu:GroupV2--join--general-join-failure": {
     "messageformat": "그룹에 참가할 수 없습니다. 나중에 다시 시도해 주세요."
@@ -4140,10 +4290,10 @@
     "messageformat": "내가 그룹을 생성했습니다."
   },
   "icu:GroupV2--create--other": {
-    "messageformat": "{memberName} 님이 그룹을 만들었습니다."
+    "messageformat": "{memberName} 님이 그룹을 생성했습니다."
   },
   "icu:GroupV2--create--unknown": {
-    "messageformat": "그룹이 만들어졌습니다."
+    "messageformat": "그룹이 생성되었습니다."
   },
   "icu:GroupV2--title--change--other": {
     "messageformat": "{memberName} 님이 그룹 이름을 ''{newTitle}'(으)로 변경했습니다."
@@ -4167,7 +4317,7 @@
     "messageformat": "{memberName} 님이 그룹 아바타를 변경했습니다."
   },
   "icu:GroupV2--avatar--change--you": {
-    "messageformat": "그룹 아바타를 변경하였습니다."
+    "messageformat": "내가 그룹 아바타를 변경했습니다."
   },
   "icu:GroupV2--avatar--change--unknown": {
     "messageformat": "멤버가 그룹 아바타를 변경했습니다."
@@ -4299,7 +4449,7 @@
     "messageformat": "내가 그룹 링크로 그룹에 참가했습니다."
   },
   "icu:GroupV2--member-add-from-link--other": {
-    "messageformat": "{memberName}가 그룹 링크를 통해 그룹에 참입장했습니다."
+    "messageformat": "{memberName} 님이 그룹 링크를 통해 그룹에 참가했습니다."
   },
   "icu:GroupV2--member-add-from-admin-approval--you--other": {
     "messageformat": "{adminName} 님이 그룹 참가 요청을 승인했습니다."
@@ -4308,13 +4458,13 @@
     "messageformat": "그룹 참가 요청이 승인되었습니다."
   },
   "icu:GroupV2--member-add-from-admin-approval--other--you": {
-    "messageformat": "{joinerName}의 그룹 참가 요청을 승인하셨습니다."
+    "messageformat": "{joinerName} 님의 그룹 참가 요청을 승인했습니다."
   },
   "icu:GroupV2--member-add-from-admin-approval--other--other": {
-    "messageformat": "{adminName}가 {joinerName}의 그룹 참가 요청을 승인했습니다."
+    "messageformat": "{adminName} 님이 {joinerName} 님의 그룹 참가 요청을 승인했습니다."
   },
   "icu:GroupV2--member-add-from-admin-approval--other--unknown": {
-    "messageformat": "{joinerName}의 그룹 참가 요청이 승인됐습니다."
+    "messageformat": "{joinerName} 님의 그룹 참가 요청이 승인됐습니다."
   },
   "icu:GroupV2--member-remove--other--other": {
     "messageformat": "{adminName} 님이 {memberName} 님을 내보냈습니다."
@@ -4356,7 +4506,7 @@
     "messageformat": "{adminName} 님이 {memberName} 님의 관리자 권한을 취소했습니다."
   },
   "icu:GroupV2--member-privilege--demote--other--you": {
-    "messageformat": "{memberName} 님의 관리자 권한을 취소했습니다."
+    "messageformat": "내가 {memberName} 님의 관리자 권한을 취소했습니다."
   },
   "icu:GroupV2--member-privilege--demote--other--unknown": {
     "messageformat": "관리자가 {memberName} 님의 관리자 권한을 취소했습니다."
@@ -4365,13 +4515,13 @@
     "messageformat": "{adminName} 님이 관리자 권한을 취소했습니다."
   },
   "icu:GroupV2--member-privilege--demote--you--unknown": {
-    "messageformat": "관리자가 관리자 권한을 취소했습니다."
+    "messageformat": "관리자가 내 관리자 권한을 취소했습니다."
   },
   "icu:GroupV2--pending-add--one--other--other": {
     "messageformat": "{memberName} 님이 그룹에 1명을 초대했습니다."
   },
   "icu:GroupV2--pending-add--one--other--you": {
-    "messageformat": "{inviteeName} 님을 그룹에 초대했습니다."
+    "messageformat": "내가 {inviteeName} 님을 그룹에 초대했습니다."
   },
   "icu:GroupV2--pending-add--one--other--unknown": {
     "messageformat": "1명이 그룹에 초대되었습니다."
@@ -4392,13 +4542,13 @@
     "messageformat": "{count, plural, other {{count,number}명을 그룹에 초대했습니다.}}"
   },
   "icu:GroupV2--pending-remove--decline--other": {
-    "messageformat": "{memberName} 님이 초대한 1명이 그룹 초대를 거부했습니다."
+    "messageformat": "{memberName} 님이 초대한 1명이 그룹 초대를 거절했습니다."
   },
   "icu:GroupV2--pending-remove--decline--you": {
-    "messageformat": "{inviteeName} 님이 그룹 초대를 거부했습니다."
+    "messageformat": "{inviteeName} 님이 그룹 초대를 거절했습니다."
   },
   "icu:GroupV2--pending-remove--decline--from-you": {
-    "messageformat": "그룹에 초대를 거부했습니다."
+    "messageformat": "내가 그룹 초대를 거절했습니다."
   },
   "icu:GroupV2--pending-remove--decline--unknown": {
     "messageformat": "1명이 그룹 초대를 거부했습니다."
@@ -4416,7 +4566,7 @@
     "messageformat": "{inviterName} 님이 1명에 대한 초대를 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke--one--unknown": {
-    "messageformat": "관리자가 1명의 그룹 초대를 취소했습니다."
+    "messageformat": "관리자가 1명에 대한 그룹 초대를 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke--many--other": {
     "messageformat": "{count, plural, other {{memberName} 님이 {count,number}명에 대한 그룹 초대를 취소했습니다.}}"
@@ -4428,31 +4578,31 @@
     "messageformat": "{count, plural, other {관리자가 {count,number}명에 대한 그룹 초대를 취소했습니다.}}"
   },
   "icu:GroupV2--pending-remove--revoke-invite-from--one--other": {
-    "messageformat": "{adminName} 님이 {memberName} 님이 초대한 1명의 그룹 초대를 취소했습니다."
+    "messageformat": "{adminName} 님이 {memberName} 님이 초대한 멤버 1명의 그룹 초대를 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke-invite-from--one--you": {
-    "messageformat": "{memberName} 님이 초대한 1명의 그룹 초대를 취소했습니다."
+    "messageformat": "{memberName} 님이 초대한 멤버 1명의 그룹 초대를 내가 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke-invite-from--one--unknown": {
     "messageformat": "관리자가{memberName} 님이 초대한 1명의 그룹 초대를 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke-invite-from-you--one--other": {
-    "messageformat": "{adminName} 님이 {inviteeName} 님에 보낸 그룹에 대한 초대를 취소했습니다."
+    "messageformat": "내가 {inviteeName} 님에게 보낸 그룹 초대를 {adminName} 님이 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke-invite-from-you--one--you": {
-    "messageformat": "{inviteeName} 님에 대한 초대를 취소했습니다."
+    "messageformat": "{inviteeName} 님에게 보낸 초대를 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke-invite-from-you--one--unknown": {
-    "messageformat": "관리자가 {inviteeName} 님에 보낸 그룹에 대한 초대를 취소했습니다."
+    "messageformat": "내가 {inviteeName} 님에게 보낸 그룹 초대를 관리자가 취소했습니다."
   },
   "icu:GroupV2--pending-remove--revoke-invite-from--many--other": {
-    "messageformat": "{count, plural, other {{adminName} 님이 {memberName} 님이 초대한 {count,number}명의 그룹에 대한 초대를 취소했습니다.}}"
+    "messageformat": "{count, plural, other {{memberName} 님이 초대한 {count,number}명의 그룹 초대를 {adminName} 님이 취소했습니다.}}"
   },
   "icu:GroupV2--pending-remove--revoke-invite-from--many--you": {
-    "messageformat": "{count, plural, other {{memberName} 님이 초대한 {count,number}명의 그룹에 대한 초대를 취소했습니다.}}"
+    "messageformat": "{count, plural, other {{memberName} 님이 초대한 {count,number}명의 그룹 초대를 내가 취소했습니다.}}"
   },
   "icu:GroupV2--pending-remove--revoke-invite-from--many--unknown": {
-    "messageformat": "{count, plural, other {관리자가 {count,number} 님이 초대한 {memberName}명의 그룹에 대한 초대를 취소했습니다.}}"
+    "messageformat": "{count, plural, other {{memberName} 님이 초대한 {count,number}명의 그룹 초대를 관리자가 취소했습니다.}}"
   },
   "icu:GroupV2--pending-remove--revoke-invite-from-you--many--other": {
     "messageformat": "{count, plural, other {{adminName} 님이 내가 보낸 그룹 초대 {count,number}건을 취소했습니다.}}"
@@ -4467,7 +4617,7 @@
     "messageformat": "그룹 참가 요청을 보냈습니다."
   },
   "icu:GroupV2--admin-approval-add-one--other": {
-    "messageformat": "{joinerName}가 그룹 링크를 통해 그룹 참가를 요청했습니다."
+    "messageformat": "{joinerName} 님이 그룹 링크를 통해 그룹 참가를 요청했습니다."
   },
   "icu:GroupV2--admin-approval-remove-one--you--you": {
     "messageformat": "내 그룹 참가 요청을 취소했습니다."
@@ -4479,16 +4629,16 @@
     "messageformat": "{joinerName} 님의 그룹 참가 요청을 거절했습니다."
   },
   "icu:GroupV2--admin-approval-remove-one--other--own": {
-    "messageformat": "{joinerName}가 그룹 참가 요청을 취소했습니다."
+    "messageformat": "{joinerName} 님이 그룹 참가 요청을 취소했습니다."
   },
   "icu:GroupV2--admin-approval-remove-one--other--other": {
-    "messageformat": "{adminName}가 {joinerName} 님의 그룹 참가 요청을 거절했습니다."
+    "messageformat": "{adminName} 님이 {joinerName} 님의 그룹 참가 요청을 거절했습니다."
   },
   "icu:GroupV2--admin-approval-remove-one--other--unknown": {
     "messageformat": "{joinerName} 님의 그룹 참가 요청이 거절되었습니다."
   },
   "icu:GroupV2--admin-approval-bounce--pluralized": {
-    "messageformat": "{numberOfRequests, plural, other {{joinerName} 님이 그룹 링크를 통한 참가를 {numberOfRequests,number}번 요청했다가 취소했습니다.}}"
+    "messageformat": "{numberOfRequests, plural, other {{joinerName} 님이 그룹 링크를 통해 참가 요청 {numberOfRequests,number}건을 보냈다가 취소했습니다.}}"
   },
   "icu:GroupV2--group-link-add--disabled--you": {
     "messageformat": "관리자 승인을 비활성화한 상태로 그룹 링크를 활성화했습니다."
@@ -4512,7 +4662,7 @@
     "messageformat": "내가 그룹 링크를 껐습니다."
   },
   "icu:GroupV2--group-link-remove--other": {
-    "messageformat": "{adminName}가 그룹 링크를 비활성화했습니다."
+    "messageformat": "{adminName} 님이 그룹 링크를 비활성화했습니다."
   },
   "icu:GroupV2--group-link-remove--unknown": {
     "messageformat": "그룹 링크가 해제되었습니다."
@@ -4521,7 +4671,7 @@
     "messageformat": "내가 그룹 링크를 초기화했습니다."
   },
   "icu:GroupV2--group-link-reset--other": {
-    "messageformat": "{adminName}가 그룹 링크를 초기화했습니다."
+    "messageformat": "{adminName} 님이 그룹 링크를 초기화했습니다."
   },
   "icu:GroupV2--group-link-reset--unknown": {
     "messageformat": "그룹 링크가 초기화되었습니다."
@@ -4530,7 +4680,7 @@
     "messageformat": "그룹 설명을 삭제했습니다."
   },
   "icu:GroupV2--description--remove--other": {
-    "messageformat": "{memberName}님이 그룹 설명을 삭제했습니다."
+    "messageformat": "{memberName} 님이 그룹 설명을 삭제했습니다."
   },
   "icu:GroupV2--description--remove--unknown": {
     "messageformat": "그룹 설명이 삭제되었습니다."
@@ -4539,7 +4689,7 @@
     "messageformat": "그룹 설명을 변경했습니다."
   },
   "icu:GroupV2--description--change--other": {
-    "messageformat": "{memberName}님이 그룹 설명을 변경했습니다."
+    "messageformat": "{memberName} 님이 그룹 설명을 변경했습니다."
   },
   "icu:GroupV2--description--change--unknown": {
     "messageformat": "그룹 설명이 변경되었습니다."
@@ -4554,13 +4704,13 @@
     "messageformat": "관리자만 메시지를 전송할 수 있도록 그룹이 변경되었습니다."
   },
   "icu:GroupV2--announcements--member--you": {
-    "messageformat": "모든 구성원이 메시지를 전송할 수 있도록 그룹 설정을 변경했습니다."
+    "messageformat": "모든 멤버가 메시지를 전송할 수 있도록 그룹 설정을 변경했습니다."
   },
   "icu:GroupV2--announcements--member--other": {
-    "messageformat": "{memberName} 님이 모든 구성원이 메시지를 전송할 수 있도록 그룹 설정을 변경했습니다."
+    "messageformat": "{memberName} 님이 모든 멤버가 메시지를 전송할 수 있도록 그룹 설정을 변경했습니다."
   },
   "icu:GroupV2--announcements--member--unknown": {
-    "messageformat": "모든 회원이 메시지를 전송할 수 있도록 그룹이 변경되었습니다."
+    "messageformat": "모든 멤버가 메시지를 전송할 수 있도록 그룹 설정이 변경되었습니다."
   },
   "icu:GroupV2--summary": {
     "messageformat": "이 그룹의 멤버 또는 설정이 바뀌었습니다."
@@ -4572,7 +4722,7 @@
     "messageformat": "{memberName} 님이 그룹을 종료했습니다"
   },
   "icu:GroupV2--terminated--unknown": {
-    "messageformat": "이 그룹은 종료되었습니다."
+    "messageformat": "종료된 그룹입니다"
   },
   "icu:GroupV1--Migration--disabled--link": {
     "messageformat": "그룹을 업그레이드하여 @멘션, 관리자와 같은 새로운 기능을 활성화하세요. 이 그룹에 이름이나 사진을 공유하지 않은 멤버도 초대되어 참여할 수 있습니다. <learnMoreLink>자세히 알아보기</learnMoreLink>"
@@ -4635,7 +4785,7 @@
     "messageformat": "새 그룹에 바로 추가될 수 없어 초대를 받았습니다."
   },
   "icu:GroupV1--Migration--invited--one": {
-    "messageformat": "{contact} 님을 새 그룹에 추가할 수 없었으며 가입하도록 초대되었습니다."
+    "messageformat": "{contact} 님을 새 그룹에 추가할 수 없어 그룹 참가 초대를 보냈습니다."
   },
   "icu:GroupV1--Migration--invited--many": {
     "messageformat": "{count, plural, other {{count,number}명의 멤버를 새 그룹에 바로 추가할 수 없어 초대를 보냈습니다.}}"
@@ -4656,7 +4806,7 @@
     "messageformat": "다음"
   },
   "icu:ClearingData__description": {
-    "messageformat": "몇 분 정도 소요됩니다"
+    "messageformat": "몇 분 정도 소요될 수 있습니다."
   },
   "icu:DeletingAccount__LeavingGroups__Title": {
     "messageformat": "그룹에서 나가는 중..."
@@ -4692,7 +4842,7 @@
     "messageformat": "다운로드를 준비하는 중..."
   },
   "icu:BackupImportScreen__description": {
-    "messageformat": "몇 분 정도 소요됩니다"
+    "messageformat": "몇 분 정도 소요될 수 있습니다."
   },
   "icu:BackupImportScreen__cancel": {
     "messageformat": "취소"
@@ -4773,7 +4923,7 @@
     "messageformat": "동기화 일시 중지됨"
   },
   "icu:BackupMediaDownloadProgressSettings__paused--description": {
-    "messageformat": "동기화를 계속하려면 \"{resumeButtonText}\" 버튼을 클릭하세요"
+    "messageformat": "동기화를 계속하려면 ''{resumeButtonText}' 버튼을 클릭하세요"
   },
   "icu:BackupMediaDownloadProgressSettings__button-resume": {
     "messageformat": "계속하기"
@@ -4800,7 +4950,7 @@
     "messageformat": "기기에 여유 공간이 부족합니다. 미디어를 복원하려면 {diskSpaceAmount}의 여유 공간을 확보하세요."
   },
   "icu:CompositionArea--expand": {
-    "messageformat": "확장"
+    "messageformat": "펼치기"
   },
   "icu:CompositionArea__AttachMenu__PhotosAndVideos": {
     "messageformat": "사진 및 동영상"
@@ -4810,6 +4960,69 @@
   },
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "투표"
+  },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "연락처"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "연락처 선택"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "검색"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "연락처 없음"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "“{searchQuery}” 검색 결과 없음"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "연락처 공유"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "이 프로필을 공유 받은 사람은 누구나 {name} 님에게 메시지를 보낼 수 있습니다."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "연락처 보내기"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "이름 수정"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "이름 수정"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "접두사"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "이름"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "중간 이름"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "성"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "접미사"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "조직"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "프로필 사진 수정하기"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "사진 선택하기"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "연락처 사진"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "프로필 사진"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "기본 아바타"
   },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "첨부 파일 또는 투표 추가"
@@ -4849,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "메시지 수정"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "알림 배지 숫자에 알림을 끈 대화 포함"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "별칭"
@@ -5316,10 +5526,10 @@
     "messageformat": "그룹 링크를 통해 초대하기"
   },
   "icu:PendingInvites--tab-requests": {
-    "messageformat": "요청 ({count,number})"
+    "messageformat": "요청({count,number})"
   },
   "icu:PendingInvites--tab-invites": {
-    "messageformat": "초대 ({count,number})"
+    "messageformat": "초대({count,number})"
   },
   "icu:PendingRequests--approve-for": {
     "messageformat": "''{name}' 님의 요청을 승인할까요?"
@@ -5334,10 +5544,10 @@
     "messageformat": "내가 초대한 멤버"
   },
   "icu:PendingInvites--invited-by-others": {
-    "messageformat": "다른 사람에 의해 초대됨"
+    "messageformat": "다른 멤버가 보낸 초대"
   },
   "icu:PendingInvites--invited-count": {
-    "messageformat": "{number,number}명을 초대했습니다"
+    "messageformat": "{number,number}명 초대"
   },
   "icu:PendingInvites--revoke-for-label": {
     "messageformat": "그룹 초대 취소"
@@ -5349,10 +5559,10 @@
     "messageformat": "{number, plural, other {''{name}' 님이 보낸 초대 {number,number}개를 취소할까요?}}"
   },
   "icu:PendingInvites--revoke": {
-    "messageformat": "철회하기"
+    "messageformat": "초대 취소"
   },
   "icu:PendingRequests--approve": {
-    "messageformat": "요청을 승인하기"
+    "messageformat": "요청 승인"
   },
   "icu:PendingRequests--deny": {
     "messageformat": "요청 거절"
@@ -5367,10 +5577,10 @@
     "messageformat": "요청 차단"
   },
   "icu:PendingRequests--block--title": {
-    "messageformat": "요청을 차단하시겠어요?"
+    "messageformat": "요청을 차단할까요?"
   },
   "icu:PendingRequests--block--contents": {
-    "messageformat": "{name} 님이 그룹 링크를 통해 이 그룹에 참가하거나 참가하도록 요청할 수 없게 됩니다. 하지만 수동으로 그룹에 추가될 수는 있습니다."
+    "messageformat": "{name} 님은 그룹 링크를 통해 이 그룹에 참여하거나 참여를 요청할 수 없게 됩니다. 단, 관리자가 직접 그룹에 추가하는 것은 가능합니다."
   },
   "icu:PendingRequests--block--confirm": {
     "messageformat": "요청 차단"
@@ -5433,9 +5643,6 @@
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "삭제"
   },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "취소"
-  },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "메시지는 최대 30개까지만 전달할 수 있습니다."
   },
@@ -5479,13 +5686,13 @@
     "messageformat": "새 그룹"
   },
   "icu:selectContact": {
-    "messageformat": "{name} 님 연락처 선택"
+    "messageformat": "{name} 님 선택"
   },
   "icu:deselectContact": {
-    "messageformat": "{name} 님 연락처 선택 취소"
+    "messageformat": "{name} 님 선택 취소"
   },
   "icu:cannotSelectContact": {
-    "messageformat": "{name} 님 연락처를 선택할 수 없습니다."
+    "messageformat": "{name} 님을 선택할 수 없습니다."
   },
   "icu:alreadyAMember": {
     "messageformat": "이미 멤버입니다"
@@ -5548,31 +5755,31 @@
     "messageformat": "신중하게 요청을 검토하세요. Signal에서 같은 이름을 가진 다른 연락처를 찾았습니다. <reviewRequestLink>요청 검토</reviewRequestLink>"
   },
   "icu:ContactSpoofing__same-name-in-group--link": {
-    "messageformat": "{count, plural, other {그룹 멤버 {count,number}명의 이름이 같습니다. <reviewRequestLink>멤버 검토</reviewRequestLink>}}"
+    "messageformat": "{count, plural, other {그룹 멤버 {count,number}명의 이름이 같습니다. <reviewRequestLink>멤버 목록 다시 살펴보기</reviewRequestLink>}}"
   },
   "icu:ContactSpoofing__same-names-in-group--link": {
-    "messageformat": "{count, plural, other {이 그룹에서 서로 충돌하는 이름 {count,number}개를 찾았습니다. <reviewRequestLink>멤버 검토</reviewRequestLink>}}"
+    "messageformat": "{count, plural, other {이 그룹에서 중복 이름 {count,number}개를 찾았습니다. <reviewRequestLink>멤버 목록 다시 살펴보기</reviewRequestLink>}}"
   },
   "icu:ContactSpoofingReviewDialog__title": {
     "messageformat": "검토 요청"
   },
   "icu:ContactSpoofingReviewDialog__description": {
-    "messageformat": "요청의 출처가 확실하지 않은 경우 아래 연락처를 검토하고 조치를 취하세요."
+    "messageformat": "요청을 보낸 사람이 누구인지 확실하지 않다면, 아래에서 연락처를 확인하고 필요한 조치를 취하세요."
   },
   "icu:ContactSpoofingReviewDialog__possibly-unsafe-title": {
     "messageformat": "요청"
   },
   "icu:ContactSpoofingReviewDialog__safe-title": {
-    "messageformat": "연락처"
+    "messageformat": "내 연락처"
   },
   "icu:ContactSpoofingReviewDialog__group__title": {
-    "messageformat": "구성원 검토"
+    "messageformat": "멤버 검토하기"
   },
   "icu:ContactSpoofingReviewDialog__group__description": {
     "messageformat": "{count, plural, other {그룹 멤버 {count,number}명의 이름이 같습니다. 아래 멤버를 검토하거나 원하는 조치를 선택하세요.}}"
   },
   "icu:ContactSpoofingReviewDialog__group__multiple-conflicts__description": {
-    "messageformat": "{count, plural, other {이 그룹에서 서로 충돌하는 이름 {count,number}개를 찾았습니다. 아래에서 멤버를 검토하거나 선택하여 조치를 취하세요.}}"
+    "messageformat": "{count, plural, other {이 그룹에서 중복되는 이름 {count,number}개를 찾았습니다. 아래에서 멤버 목록을 검토하거나 필요한 조치를 취해 주세요.}}"
   },
   "icu:ContactSpoofingReviewDialog__group__members__no-shared-groups": {
     "messageformat": "공통된 다른 그룹이 없습니다."
@@ -5614,7 +5821,7 @@
     "messageformat": "인증 건너뛰기"
   },
   "icu:verificationComplete": {
-    "messageformat": "검증이 완료되었습니다."
+    "messageformat": "인증 완료"
   },
   "icu:verificationFailed": {
     "messageformat": "인증에 실패했습니다. 나중에 다시 시도하세요."
@@ -5623,7 +5830,7 @@
     "messageformat": "모든 사람의 메시지를 삭제하지 못했습니다. 나중에 다시 시도하세요."
   },
   "icu:ChatColorPicker__delete--title": {
-    "messageformat": "색상 삭제하기"
+    "messageformat": "색상 삭제"
   },
   "icu:ChatColorPicker__delete--message": {
     "messageformat": "{num, plural, other {{num,number}개 대화에서 이 색상을 사용 중입니다. 모든 대화에서 삭제할까요?}}"
@@ -5665,7 +5872,7 @@
     "messageformat": "색상 편집"
   },
   "icu:ChatColorPicker__context--duplicate": {
-    "messageformat": "복사하기"
+    "messageformat": "복사"
   },
   "icu:ChatColorPicker__context--delete": {
     "messageformat": "삭제"
@@ -5731,7 +5938,7 @@
     "messageformat": "주"
   },
   "icu:settings__DisappearingMessages__footer": {
-    "messageformat": "내가 시작한 모든 새 대화에 대해 자동삭제 메시지 타이머를 기본으로 설정하세요."
+    "messageformat": "내가 시작한 모든 새 대화에 대해 자동 삭제 메시지 타이머를 기본으로 설정하세요."
   },
   "icu:settings__DisappearingMessages__timer__label": {
     "messageformat": "새 대화를 위한 기본 타이머"
@@ -5764,7 +5971,7 @@
     "messageformat": "연락처"
   },
   "icu:LinkPreviewItem__alt": {
-    "messageformat": "브라우저에서 링크를 엽니다."
+    "messageformat": "브라우저에서 링크 열기"
   },
   "icu:ListItem__show-message": {
     "messageformat": "대화에서 메시지 표시"
@@ -5851,22 +6058,22 @@
     "messageformat": "데이터를 더 쓰며 느리게"
   },
   "icu:MessageDetailsHeader--Failed": {
-    "messageformat": "보내지지 않음"
+    "messageformat": "전송 실패"
   },
   "icu:MessageDetailsHeader--Pending": {
     "messageformat": "대기 중"
   },
   "icu:MessageDetailsHeader--Sent": {
-    "messageformat": "보냄"
+    "messageformat": "전송됨"
   },
   "icu:MessageDetailsHeader--Delivered": {
-    "messageformat": "전달됨"
+    "messageformat": "전달 완료"
   },
   "icu:MessageDetailsHeader--Read": {
     "messageformat": "읽음"
   },
   "icu:MessageDetailsHeader--Viewed": {
-    "messageformat": "조회한 사람"
+    "messageformat": "조회함"
   },
   "icu:MessageDetail--disappears-in": {
     "messageformat": "자동 삭제까지 남은 시간"
@@ -5905,7 +6112,7 @@
     "messageformat": "사용자 이름 공유하기"
   },
   "icu:ProfileEditor__username-link__tooltip__body": {
-    "messageformat": "나와 채팅을 시작할 수 있도록 고유 QR 코드 또는 링크를 공유하세요."
+    "messageformat": "내 QR 코드나 링크를 공유해 다른 사람과 쉽게 대화를 시작해 보세요."
   },
   "icu:ProfileEditor--username--title": {
     "messageformat": "사용자 이름을 선택하세요."
@@ -5926,13 +6133,13 @@
     "messageformat": "사용자 이름이 잘못되었습니다. 2자 이상으로 입력해 주세요."
   },
   "icu:ProfileEditor--username--check-discriminator-all-zero": {
-    "messageformat": "이 번호는 00으로 끝날 수 없습니다. 1~9 중 하나를 입력하세요."
+    "messageformat": "00은 입력할 수 없습니다. 1~9 사이의 숫자를 입력하세요."
   },
   "icu:ProfileEditor--username--check-discriminator-leading-zero": {
-    "messageformat": "세 자리 이상 숫자는 0으로 시작할 수 없습니다."
+    "messageformat": "3자리 이상의 숫자는 0으로 시작할 수 없습니다."
   },
   "icu:ProfileEditor--username--too-many-attempts": {
-    "messageformat": "너무 많이 시도했습니다. 나중에 다시 시도해 주세요."
+    "messageformat": "시도 횟수를 초과했습니다. 나중에 다시 시도해 주세요."
   },
   "icu:ProfileEditor--username--unavailable": {
     "messageformat": "사용할 수 없는 사용자 이름입니다"
@@ -5971,7 +6178,7 @@
     "messageformat": "삭제"
   },
   "icu:ProfileEditor--about-placeholder": {
-    "messageformat": "자기소개를 적어주세요…"
+    "messageformat": "나를 표현하는 한마디를 적어보세요."
   },
   "icu:ProfileEditor--first-name": {
     "messageformat": "이름(필수)"
@@ -6025,13 +6232,13 @@
     "messageformat": "정보"
   },
   "icu:ProfileEditorModal--avatar": {
-    "messageformat": "내 아이콘"
+    "messageformat": "내 아바타"
   },
   "icu:ProfileEditorModal--username": {
     "messageformat": "사용자 이름"
   },
   "icu:ProfileEditorModal--error": {
-    "messageformat": "프로필을 업데이트할 수 없습니다. 다시 시도하세요."
+    "messageformat": "프로필을 업데이트할 수 없습니다. 다시 시도해 주세요."
   },
   "icu:ProfileEditorModal--sharing": {
     "messageformat": "공유"
@@ -6053,7 +6260,7 @@
     "messageformat": "아바타 선택"
   },
   "icu:AvatarColorPicker--choose": {
-    "messageformat": "색 선택"
+    "messageformat": "색상 선택"
   },
   "icu:AttachmentDetailPill__retryDownload": {
     "messageformat": "다운로드 재시도"
@@ -6062,13 +6269,13 @@
     "messageformat": "재시도"
   },
   "icu:LeftPaneSetGroupMetadataHelper__avatar-modal-title": {
-    "messageformat": "그룹 아이콘"
+    "messageformat": "그룹 아바타"
   },
   "icu:Preferences__message-audio-title": {
     "messageformat": "대화 내 메시지 사운드"
   },
   "icu:Preferences__message-audio-description": {
-    "messageformat": "대화 중에 보내거나 받는 메시지에 알림 사운드를 사용합니다."
+    "messageformat": "대화방을 열어둔 상태에서 메시지를 주고받을 때 알림 사운드를 사용합니다."
   },
   "icu:Preferences__reaction-notifications-title": {
     "messageformat": "반응 알림"
@@ -6079,8 +6286,11 @@
   "icu:Preferences__button--account": {
     "messageformat": "계정"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Linked Devices"
+  },
   "icu:Preferences__button--general": {
-    "messageformat": "일반 설정"
+    "messageformat": "일반"
   },
   "icu:Preferences__button--donate": {
     "messageformat": "Signal 후원하기"
@@ -6098,7 +6308,7 @@
     "messageformat": "알림"
   },
   "icu:Preferences__button--privacy": {
-    "messageformat": "개인정보"
+    "messageformat": "개인정보 보호"
   },
   "icu:Preferences__button--data-usage": {
     "messageformat": "데이터 사용량"
@@ -6128,7 +6338,7 @@
     "messageformat": "내부"
   },
   "icu:Preferences__button--manage": {
-    "messageformat": "관리"
+    "messageformat": "관리하기"
   },
   "icu:Preferences__button--choose-folder": {
     "messageformat": "폴더 선택"
@@ -6137,7 +6347,7 @@
     "messageformat": "설정"
   },
   "icu:Preferences__internal__validate-backup--description": {
-    "messageformat": "암호화된 백업을 메모리로 내보내고, 해당 백업에 유효성 검사 제품군을 실행합니다"
+    "messageformat": "암호화된 백업을 메모리로 내보내고, 해당 백업에 유효성 검사를 실행합니다."
   },
   "icu:Preferences__internal__validate-backup": {
     "messageformat": "유효성 검사"
@@ -6147,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "시스템"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "link a new device"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Verify your identity to link a new device."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Link a device"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Authentication is required to link a new device."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Linked devices"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Link a new device"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Linked devices"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Linked device"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Linked {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Last active {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Open menu"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Rename"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Unlink"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal on a linked device"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "All messaging on linked devices is private"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Edit device name"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Unlink \"{name}\""
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Unlink"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Scan QR code"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Scan the QR code displayed on the device to link"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Linking device failed"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Retry"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Finish linking"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Transfer Message History"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Transfer your text messages and your last 45 days of media"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Don't transfer"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "No old messages or media will be transferred to your linked device"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Syncing messages..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} complete"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Do not close Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Linking device"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Your device is being linked..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Linking device failed"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Contact support"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Learn more"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Retry"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Not enough storage space"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Message sync failed"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Contact support"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Learn more"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Continue"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Message sync failed"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Continue without transferring"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Retry"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Include a debug log?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Include debug log"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "View"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "No thanks"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Contact support"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6268,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "PIN 알림"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "사용할수록 확인 요청 횟수가 줄어듭니다."
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "등록 잠금"
   },
@@ -6288,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "소리"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "앱 배지"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "읽지 않은 배지"
@@ -6365,7 +6749,7 @@
     "messageformat": "내보내기 {currentBytes}/{totalBytes}({percentage,number,percent})..."
   },
   "icu:PlaintextExport--ProgressDialog--TimeWarning": {
-    "messageformat": "몇 분 정도 소요됩니다"
+    "messageformat": "몇 분 정도 소요될 수 있습니다."
   },
   "icu:PlaintextExport--CompleteDialog--Header": {
     "messageformat": "내보내기 완료"
@@ -6428,13 +6812,13 @@
     "messageformat": "달 아이콘"
   },
   "icu:NotificationProfile--copy-label": {
-    "messageformat": "{profileName}의 복사본"
+    "messageformat": "{profileName}의 사본"
   },
   "icu:NotificationProfile--am": {
-    "messageformat": "오전"
+    "messageformat": "AM"
   },
   "icu:NotificationProfile--pm": {
-    "messageformat": "오후"
+    "messageformat": "PM"
   },
   "icu:NotificationProfile--time-separator": {
     "messageformat": ":"
@@ -6548,7 +6932,7 @@
     "messageformat": "일정"
   },
   "icu:NotificationProfiles--schedule-from": {
-    "messageformat": "보낸이:"
+    "messageformat": "시작"
   },
   "icu:NotificationProfiles--schedule-until": {
     "messageformat": "종료"
@@ -6593,13 +6977,13 @@
     "messageformat": "화"
   },
   "icu:NotificationProfiles--schedule-wednesday-short": {
-    "messageformat": "수요일"
+    "messageformat": "수"
   },
   "icu:NotificationProfiles--schedule-thursday-short": {
-    "messageformat": "목요일"
+    "messageformat": "목"
   },
   "icu:NotificationProfiles--schedule-friday-short": {
-    "messageformat": "금요일"
+    "messageformat": "금"
   },
   "icu:NotificationProfiles--schedule-saturday-short": {
     "messageformat": "토"
@@ -6670,6 +7054,9 @@
   "icu:Preferences--blocked-users--description": {
     "messageformat": "차단한 사용자는 나에게 전화를 걸거나 메시지를 보낼 수 없습니다."
   },
+  "icu:Preferences--add-blocked": {
+    "messageformat": "차단할 사용자 또는 그룹 추가하기"
+  },
   "icu:Preferences--blocked-users": {
     "messageformat": "차단한 사용자"
   },
@@ -6678,6 +7065,12 @@
   },
   "icu:Preferences--blocked--blocked-on": {
     "messageformat": "{blockedAt}에 차단함"
+  },
+  "icu:Preferences--BlockChooser--Done": {
+    "messageformat": "완료"
+  },
+  "icu:Preferences--BlockChooser--Search--Placeholder": {
+    "messageformat": "검색"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Signal 안전 백업"
@@ -6704,7 +7097,7 @@
     "messageformat": "{mediaDayCount, plural, other {텍스트 + {mediaDayCount,number}일간의 미디어 백업}}"
   },
   "icu:Preferences--backup-messages-plan__cost-description": {
-    "messageformat": "백업 플랜이 무료입니다."
+    "messageformat": "무료 백업 플랜을 이용 중입니다."
   },
   "icu:Preferences--backup-plan__renewal-date": {
     "messageformat": "{date} 갱신"
@@ -6713,7 +7106,7 @@
     "messageformat": "{date} 만료"
   },
   "icu:Preferences--backup-plan__canceled": {
-    "messageformat": "구독을 취소했습니다."
+    "messageformat": "구독을 취소했습니다"
   },
   "icu:Preferences--backup-media-plan__note": {
     "messageformat": "휴대폰에서 Signal 안전 백업 구독을 관리하거나 취소할 수 있습니다."
@@ -6755,7 +7148,7 @@
     "messageformat": "확인"
   },
   "icu:Preferences--local-backups--view-recovery-key--os-prompt--mac": {
-    "messageformat": "복구 키를 확인하세요"
+    "messageformat": "복구 키를 표시하려는 중입니다."
   },
   "icu:Preferences--local-backups--view-recovery-key--os-prompt--windows": {
     "messageformat": "복구 키를 확인하려면 인증이 필요합니다."
@@ -6884,7 +7277,7 @@
     "messageformat": "전화번호"
   },
   "icu:Preferences__pnp__row--body": {
-    "messageformat": "내 전화번호를 볼 수 있고, Signal에서 내 전화번호로 나한테 연락할 수 있는 사람을 선택하세요."
+    "messageformat": "Signal에서 내 전화번호를 볼 수 있고, 내 전화번호로 나한테 연락할 수 있는 사람을 선택하세요."
   },
   "icu:Preferences__pnp__sharing--title": {
     "messageformat": "내 전화번호를 볼 수 있는 사람"
@@ -6929,7 +7322,7 @@
     "messageformat": "''{settingTitle}'을 ''{nobodyLabel}'로 변경하면 다른 사람이 Signal에서 나를 찾기가 어려워집니다."
   },
   "icu:Preferences--messaging": {
-    "messageformat": "메시징"
+    "messageformat": "메시지"
   },
   "icu:Preferences--read-receipts": {
     "messageformat": "읽음 표시"
@@ -6962,7 +7355,7 @@
     "messageformat": "끄기"
   },
   "icu:Preferences__turn-stories-off--body": {
-    "messageformat": "더 이상 스토리를 공유하거나 볼 수 없습니다. 최근 공유한 스토리 업데이트도 삭제합니다."
+    "messageformat": "더 이상 스토리를 공유하거나 볼 수 없게 됩니다. 최근에 공유한 스토리도 모두 삭제됩니다."
   },
   "icu:Preferences__Language__Label": {
     "messageformat": "언어"
@@ -6998,7 +7391,7 @@
     "messageformat": "화면 보안"
   },
   "icu:Preferences__content-protection--description": {
-    "messageformat": "이 컴퓨터에서 Signal의 스크린샷을 사용하지 못하도록 방지하여 개인정보 보호를 강화하세요."
+    "messageformat": "개인정보 보호를 위해 이 컴퓨터에서 Signal 화면을 캡처할 수 없도록 차단합니다."
   },
   "icu:Preferences__content-protection__modal--title": {
     "messageformat": "화면 보안을 비활성화할까요?"
@@ -7010,7 +7403,7 @@
     "messageformat": "비활성화하기"
   },
   "icu:DialogUpdate--version-available": {
-    "messageformat": "{version} 버전으로 업데이트할 수 있습니다."
+    "messageformat": "{version} 버전 업데이트 가능"
   },
   "icu:DialogUpdate__downloading": {
     "messageformat": "업데이트 다운로드 중..."
@@ -7025,16 +7418,16 @@
     "messageformat": "App Store로 이동"
   },
   "icu:CriticalIdlePrimaryDevice__title": {
-    "messageformat": "휴대전화에서 Signal을 여세요."
+    "messageformat": "휴대전화에서 Signal을 열어주세요"
   },
   "icu:CriticalIdlePrimaryDevice__body": {
-    "messageformat": "휴대폰에서 Signal을 열지 않으면 계정이 곧 삭제됩니다. Signal을 열면 이 메시지는 사라집니다. <learnMoreLink>자세히 알아보기</learnMoreLink>"
+    "messageformat": "휴대폰에서 Signal을 열지 않으면 곧 계정이 삭제됩니다. 정상적으로 완료되면 이 메시지는 자동으로 사라집니다. <learnMoreLink>자세히 알아보기</learnMoreLink>"
   },
   "icu:IdlePrimaryDevice__body": {
-    "messageformat": "휴대 전화에서 Signal을 열어 계정을 활성 상태로 유지하세요."
+    "messageformat": "휴대전화에서 Signal을 열어 계정을 활성 상태로 유지하세요."
   },
   "icu:IdlePrimaryDevice__learnMore": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:DialogNetworkStatus__outage": {
     "messageformat": "현재 Signal 서비스에 일시적인 장애가 발생했습니다. 빠르게 복구 작업을 진행하고 있으니 잠시만 기다려 주세요."
@@ -7074,6 +7467,36 @@
   },
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal 데스크톱을 업데이트하지 못했습니다. 하지만 새 버전을 이용할 수 있습니다. {downloadUrl}(으)로 이동하여 새 버전을 수동으로 설치한 다음 지원 팀에 연락하거나 이 문제에 관한 버그를 신고하세요."
+  },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Signal 로고"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "개인정보는 늘 안전하게!"
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "모든 메시지를 안심하고 전송하세요."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "계정 연동하기"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "옵션 더 보기"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal은 비영리단체입니다"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "이용약관 및 개인정보처리방침"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "옵션 더 보기"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "새 계정 만들기"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "전화번호를 사용하여 새 Signal 계정을 만드세요."
   },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Signal 로고"
@@ -7270,11 +7693,26 @@
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "확인"
   },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "등록에 문제가 있으신가요?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "SMS 또는 전화를 수신하려면 휴대전화에서 데이터 네트워크가 켜져 있어야 합니다."
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "전화번호로 전화를 받을 수 있는지 확인하세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "전화번호를 올바르게 입력했는지 확인하세요."
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "그래도 등록할 수 없다면 <troubleshootingLink>문제 해결 단계</troubleshootingLink>를 따르거나 <contactSupportLink>지원팀</contactSupportLink>에 문의하세요."
+  },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "프로필을 설정하세요"
   },
   "icu:StandaloneRegistration--ProfileEntry--description": {
-    "messageformat": "내 프로필은 내가 메시지를 보낸 사람, 내 연락처, 참여 중인 그룹에 노출됩니다."
+    "messageformat": "프로필은 메시지를 주고받는 상대와 연락처, 그룹에 표시됩니다."
   },
   "icu:StandaloneRegistration--ProfileEntry--learn-more": {
     "messageformat": "더 알아보기"
@@ -7304,13 +7742,13 @@
     "messageformat": "내 아이콘"
   },
   "icu:StandaloneRegistration--VerifyPIN--header": {
-    "messageformat": "PIN 입력"
+    "messageformat": "PIN을 입력하세요"
   },
   "icu:StandaloneRegistration--VerifyPIN--description": {
     "messageformat": "계정에 설정한 PIN을 입력하세요. 이 코드는 SMS 인증 코드와 다릅니다. <needHelp>도움이 필요하신가요?</needHelp>"
   },
   "icu:StandaloneRegistration--VerifyPIN--placeholder": {
-    "messageformat": "PIN 입력"
+    "messageformat": "PIN을 입력하세요"
   },
   "icu:StandaloneRegistration--VerifyPIN--incorrect-pin": {
     "messageformat": "PIN이 일치하지 않습니다"
@@ -7421,7 +7859,7 @@
     "messageformat": "Signal PIN 정보"
   },
   "icu:StandaloneRegistration--CreatePIN--AboutPINs--description": {
-    "messageformat": "PIN은 사용자만 액세스할 수 있도록 사용자 정보를 Singal에 암호화하여 저장합니다. 다시 설치하면 프로필, 설정, 연락처가 복원됩니다."
+    "messageformat": "PIN은 Signal에 저장된 정보를 암호화하여 본인만 확인할 수 있도록 안전하게 보호합니다. 다시 설치하면 프로필, 설정, 연락처가 복원됩니다."
   },
   "icu:StandaloneRegistration--CreatePIN--AboutPINs--learn-more-button": {
     "messageformat": "더 알아보기"
@@ -7430,13 +7868,13 @@
     "messageformat": "확인"
   },
   "icu:StandaloneRegistration--CreatePIN--confirming--header": {
-    "messageformat": "PIN 확인"
+    "messageformat": "PIN을 확인해 주세요"
   },
   "icu:StandaloneRegistration--CreatePIN--confirming--description": {
     "messageformat": "방금 생성한 PIN을 다시 입력하세요."
   },
   "icu:StandaloneRegistration--CreatePIN--confirming--placeholder": {
-    "messageformat": "PIN 입력"
+    "messageformat": "PIN을 입력하세요"
   },
   "icu:StandaloneRegistration--AccountLocked--header": {
     "messageformat": "계정 잠김"
@@ -7488,7 +7926,7 @@
     "ignoreUnused": true
   },
   "icu:NSIS__retry-dialog--second-line": {
-    "messageformat": "수동으로 종료하고 다시 시도를 클릭하여 계속하세요.",
+    "messageformat": "직접 앱을 종료한 뒤 '다시 시도'를 클릭하여 계속 진행하세요.",
     "ignoreUnused": true
   },
   "icu:NSIS__appRunning": {
@@ -7526,13 +7964,13 @@
     "messageformat": "클릭하여 이모지 바꾸기"
   },
   "icu:CustomizingPreferredReactions__had-save-error": {
-    "messageformat": "설정 저장 중 문제가 발생했습니다. 다시 시도하세요."
+    "messageformat": "설정 저장 중 문제가 발생했습니다. 다시 시도해 주세요."
   },
   "icu:MediaEditor__input-placeholder": {
     "messageformat": "메시지"
   },
   "icu:MediaEditor__clock-more-styles": {
-    "messageformat": "더 많은 스타일"
+    "messageformat": "스타일 변경"
   },
   "icu:MediaEditor__control--draw": {
     "messageformat": "그리기"
@@ -7565,7 +8003,7 @@
     "messageformat": "하이라이터"
   },
   "icu:MediaEditor__draw--thin": {
-    "messageformat": "얇은"
+    "messageformat": "얇게"
   },
   "icu:MediaEditor__draw--regular": {
     "messageformat": "보통"
@@ -7574,7 +8012,7 @@
     "messageformat": "중간"
   },
   "icu:MediaEditor__draw--heavy": {
-    "messageformat": "두꺼운"
+    "messageformat": "두껍게"
   },
   "icu:MediaEditor__crop--reset": {
     "messageformat": "초기화"
@@ -7607,10 +8045,10 @@
     "messageformat": "통화에 참가하거나 통화를 시작하는 방법:"
   },
   "icu:MediaPermissionsModal__subtitle--call--camera": {
-    "messageformat": "동영상 사용 방법:"
+    "messageformat": "영상 통화 화면 켜는 법:"
   },
   "icu:MediaPermissionsModal__subtitle--voice-note": {
-    "messageformat": "음성 메시지를 보내는 방법:"
+    "messageformat": "음성 메시지 보내는 방법:"
   },
   "icu:MediaPermissionsModal__step-1": {
     "messageformat": "아래 ''{buttonName}' 버튼을 클릭하세요"
@@ -7646,7 +8084,7 @@
     "messageformat": "{views, plural, other {조회수 {views,number}}}"
   },
   "icu:MyStories__views--strong": {
-    "messageformat": "{views, plural, other {답장 <strong>{views,number}</strong>개}}"
+    "messageformat": "{views, plural, other {조회 <strong>{views,number}</strong>회}}"
   },
   "icu:MyStories__views-off": {
     "messageformat": "열람 확인 꺼짐"
@@ -7664,7 +8102,7 @@
     "messageformat": "{receiver} 님에게 보내는 결제를 시작했습니다."
   },
   "icu:payment-event-notification-message-you-label-without-receiver": {
-    "messageformat": "결제를 시작했습니다."
+    "messageformat": "결제를 시작했습니다"
   },
   "icu:payment-event-notification-message-label": {
     "messageformat": "{sender} 님이 결제를 시작했어요"
@@ -7688,7 +8126,7 @@
     "messageformat": "결제"
   },
   "icu:payment-event-notification-check-primary-device": {
-    "messageformat": "이 결제에 대한 기본 장치의 상태를 확인하세요."
+    "messageformat": "기본 기기에서 해당 결제의 상태를 확인하세요"
   },
   "icu:MessageRequestResponseNotification__Message--Accepted": {
     "messageformat": "메시지 요청을 수락했습니다."
@@ -7721,13 +8159,13 @@
     "messageformat": "Signal 친구"
   },
   "icu:SignalConnectionsModal__header": {
-    "messageformat": "{connections}은(는) 다음과 같은 방법을 통해 신뢰하는 사용자로 선택한 사람들입니다."
+    "messageformat": "{connections}는 다음과 같은 방법을 통해 신뢰하는 사용자로 지정된 사람들입니다."
   },
   "icu:SignalConnectionsModal__bullet--1": {
     "messageformat": "대화 시작"
   },
   "icu:SignalConnectionsModal__bullet--2": {
-    "messageformat": "메시지 요청 수락 중"
+    "messageformat": "메시지 요청 수락"
   },
   "icu:SignalConnectionsModal__bullet--3": {
     "messageformat": "기기 연락처에 포함"
@@ -7772,7 +8210,7 @@
     "messageformat": "일부만 전송됐습니다."
   },
   "icu:Stories__list--retry-send": {
-    "messageformat": "클릭하여 다시 시도하세요."
+    "messageformat": "클릭하여 다시 시도하기"
   },
   "icu:Stories__placeholder--text": {
     "messageformat": "클릭하여 스토리 보기"
@@ -7781,7 +8219,7 @@
     "messageformat": "업데이트를 추가하려면 <newStoryButtonIcon></newStoryButtonIcon> 기호를 클릭하세요."
   },
   "icu:Stories__from-to-group": {
-    "messageformat": "보낸 사람: {name} 님, 받는 사람: {group}"
+    "messageformat": "{name} 님이 {group}에 전송"
   },
   "icu:Stories__toast--sending-reply": {
     "messageformat": "답장 전송 중…"
@@ -7883,7 +8321,7 @@
     "messageformat": "이 스토리를 볼 수 있는 사람"
   },
   "icu:GroupStorySettingsModal__members_help": {
-    "messageformat": "''{groupTitle}' 그룹 대화 멤버는 이 스토리를 보고 여기에 답장할 수 있습니다. 그룹에서 이 대화에 대한 멤버십을 업데이트할 수 있습니다."
+    "messageformat": "''{groupTitle}' 그룹 멤버는 이 스토리를 보고 답장할 수 있습니다. 이 대화에 대한 멤버 목록은 그룹 설정에서 수정할 수 있습니다."
   },
   "icu:GroupStorySettingsModal__remove_group": {
     "messageformat": "그룹 스토리 제거"
@@ -7895,7 +8333,7 @@
     "messageformat": "스토리를 볼 수 있는 사람을 선택하세요."
   },
   "icu:SendStoryModal__title": {
-    "messageformat": "다음으로 보내기"
+    "messageformat": "받는 사람"
   },
   "icu:SendStoryModal__send": {
     "messageformat": "스토리 보내기"
@@ -8005,6 +8443,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "첨부 파일 다운로드"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "More actions"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "내 스토리를 본 사람을 확인하려면 열람 확인을 활성화하세요. 모바일 장치에서 Signal 앱을 열고 설정 > 스토리로 이동합니다."
   },
@@ -8072,7 +8513,7 @@
     "messageformat": "동영상이 지원되지 않는 파일 형식을 사용하여 스토리에 게시할 수 없습니다."
   },
   "icu:StoryCreator__error--video-too-long": {
-    "messageformat": "{maxDurationInSec, plural, other {동영상 길이가 {maxDurationInSec,number}초를 초과하여 동영상을 스토리에 게시할 수 없습니다.}}"
+    "messageformat": "{maxDurationInSec, plural, other {동영상 길이가 {maxDurationInSec,number}초를 초과하여 스토리에 게시할 수 없습니다.}}"
   },
   "icu:StoryCreator__error--video-too-big": {
     "messageformat": "동영상 크기가 {limit,number}{units}를 초과하여 스토리에 게시할 수 없습니다."
@@ -8102,7 +8543,7 @@
     "messageformat": "보통"
   },
   "icu:StoryCreator__text--bold": {
-    "messageformat": "두껍게"
+    "messageformat": "굵게"
   },
   "icu:StoryCreator__text--serif": {
     "messageformat": "세리프"
@@ -8198,7 +8639,7 @@
     "messageformat": "QR 코드와 링크를 초기화했으며, 사용자 이름은 {username}입니다."
   },
   "icu:UsernameLinkModalBody__hint": {
-    "messageformat": "Signal에서 나와 대화하려면 휴대전화로 이 QR 코드를 스캔하세요.",
+    "messageformat": "휴대폰으로 이 QR 코드를 스캔하면 Signal에서 저와 대화를 시작하실 수 있어요.",
     "descrption": "Text of the hint displayed below generated QR code on the printable image."
   },
   "icu:UsernameLinkModalBody__save": {
@@ -8226,16 +8667,16 @@
     "messageformat": "링크를 초기화하는 중..."
   },
   "icu:UsernameLinkModalBody__error__text": {
-    "messageformat": "QR 코드와 링크가 잘못되어 더 이상 유효하지 않습니다. 초기화하여 새 QR 코드와 링크를 만들어보세요."
+    "messageformat": "QR 코드와 링크에 문제가 발생하여 더 이상 사용할 수 없습니다. 초기화하여 새 QR 코드와 링크를 만들어보세요."
   },
   "icu:UsernameLinkModalBody__error__fix-now": {
     "messageformat": "지금 해결"
   },
   "icu:UsernameLinkModalBody__recovered__text": {
-    "messageformat": "QR 코드와 링크를 초기화하고 새 QR 코드와 링크를 만들었습니다."
+    "messageformat": "기존 QR 코드와 링크를 초기화하고 새 QR 코드와 링크를 생성했습니다."
   },
   "icu:UsernameOnboardingModalBody__title": {
-    "messageformat": "새로운 연락 방법"
+    "messageformat": "연결 방식이 업그레이드됐어요"
   },
   "icu:UsernameOnboardingModalBody__row__number__title": {
     "messageformat": "전화번호 보호"
@@ -8262,16 +8703,16 @@
     "messageformat": "나중에"
   },
   "icu:UsernameMegaphone__title": {
-    "messageformat": "새로운 연락 방법"
+    "messageformat": "연결 방식이 업그레이드됐어요"
   },
   "icu:UsernameMegaphone__body": {
     "messageformat": "전화번호 보호와 사용자 이름, 그리고 링크 기능이 추가됐어요."
   },
   "icu:UsernameMegaphone__learn-more": {
-    "messageformat": "더 알아보기"
+    "messageformat": "자세히 알아보기"
   },
   "icu:UsernameMegaphone__dismiss": {
-    "messageformat": "취소"
+    "messageformat": "닫기"
   },
   "icu:PinReminderMegaphone__title": {
     "messageformat": "Signal PIN을 인증하세요"
@@ -8292,7 +8733,7 @@
     "messageformat": "PIN을 잊어버리지 않도록 주기적으로 확인을 요청드릴게요. 시간이 지날수록 확인 횟수는 점점 줄어들어요."
   },
   "icu:PinReminderModal__pin-input-placeholder": {
-    "messageformat": "PIN 입력"
+    "messageformat": "PIN을 입력하세요"
   },
   "icu:PinReminderModal__pin-input-error": {
     "messageformat": "PIN이 일치하지 않습니다. 다시 시도해 주세요."
@@ -8376,7 +8817,7 @@
     "messageformat": "다시 보내기"
   },
   "icu:StoriesTab__MoreActionsLabel": {
-    "messageformat": "더 많은 작업"
+    "messageformat": "옵션 더 보기"
   },
   "icu:CallsTab__HeaderTitle--CallsList": {
     "messageformat": "전화"
@@ -8388,7 +8829,7 @@
     "messageformat": "새 통화"
   },
   "icu:CallsTab__MoreActionsLabel": {
-    "messageformat": "더 많은 작업"
+    "messageformat": "옵션 더 보기"
   },
   "icu:CallsTab__ClearCallHistoryLabel": {
     "messageformat": "통화 기록 지우기"
@@ -8400,7 +8841,7 @@
     "messageformat": "모든 통화 기록을 영구 삭제합니다."
   },
   "icu:CallsTab__ConfirmClearCallHistory__Body--call-links": {
-    "messageformat": "모든 통화 기록을 영구 삭제합니다. 내가 만든 통화 링크를 가진 사용자가 해당 링크를 더 이상 사용할 수 없게 됩니다. "
+    "messageformat": "모든 통화 기록이 영구 삭제되며, 내가 생성한 통화 링크로 더 이상 다른 사용자가 참여할 수 없습니다. "
   },
   "icu:CallsTab__ConfirmClearCallHistory__ConfirmButton": {
     "messageformat": "지우기"
@@ -8412,7 +8853,7 @@
     "messageformat": "일부 통화 링크를 삭제하지 못했습니다. 연결을 확인하고 다시 시도해 주세요."
   },
   "icu:CallsTab__ClearCallHistoryError": {
-    "messageformat": "모든 통화 기록을 지우지 못했습니다. 연결을 확인하고 다시 시도하세요."
+    "messageformat": "일부 통화 기록을 지우지 못했습니다. 연결을 확인하고 다시 시도하세요."
   },
   "icu:CallsTab__EmptyStateText--with-icon-2": {
     "messageformat": "새로운 음성 또는 영상 통화를 시작하려면 <newCallButtonIcon></newCallButtonIcon> 아이콘을 클릭하세요."
@@ -8469,13 +8910,13 @@
     "messageformat": "활성"
   },
   "icu:CallsList__LeaveCallDialogTitle": {
-    "messageformat": "현재 통화를 종료하시겠어요?"
+    "messageformat": "현재 통화에서 나가시겠어요?"
   },
   "icu:CallsList__LeaveCallDialogBody": {
     "messageformat": "새 통화를 시작하거나 새 통화에 참여하려면 먼저 현재 통화를 끝내야 합니다."
   },
   "icu:CallsList__LeaveCallDialogButton--leave": {
-    "messageformat": "통화 종료"
+    "messageformat": "통화 나가기"
   },
   "icu:CallsNewCall__EmptyState--noQuery": {
     "messageformat": "최근 대화 없음."
@@ -8496,10 +8937,10 @@
     "messageformat": "부재중 영상 통화"
   },
   "icu:CallHistory__DescriptionVideoCall--Unanswered": {
-    "messageformat": "응답하지 않은 영상 통화"
+    "messageformat": "미응답 영상 통화"
   },
   "icu:CallHistory__DescriptionVideoCall--Declined": {
-    "messageformat": "영상 통화를 거부함"
+    "messageformat": "거부한 영상 통화"
   },
   "icu:CallLinkDetails__Join": {
     "messageformat": "참가"
@@ -8577,7 +9018,7 @@
     "messageformat": "이 설정을 바꾸려면 '내 전화번호를 볼 수 있는 사람'을 '없음'으로 설정하세요."
   },
   "icu:ProfileNameWarningModal__description--direct": {
-    "messageformat": "Signal의 프로필 이름은 해당 계정 보유자가 선택합니다."
+    "messageformat": "Signal의 프로필 이름은 해당 계정의 보유자가 선택합니다."
   },
   "icu:ProfileNameWarningModal__warning--signal-cant-verify": {
     "messageformat": "Signal은 프로필 이름과 사진을 별도로 인증할 수 없습니다."
@@ -8592,7 +9033,7 @@
     "messageformat": "모르는 사람과 개인 정보를 공유하지 마세요."
   },
   "icu:ProfileNameWarningModal__description--group": {
-    "messageformat": "그룹 이름은 해당 그룹의 구성원이 선택합니다."
+    "messageformat": "그룹 이름은 해당 그룹의 멤버가 선택합니다."
   },
   "icu:ProfileNameWarningModal__list--item1--group": {
     "messageformat": "다른 조직이나 비즈니스를 사칭하는 그룹에 유의하세요."
@@ -8607,37 +9048,37 @@
     "messageformat": "첨부 파일 저장"
   },
   "icu:EmbeddedContact__message": {
-    "messageformat": "Message"
+    "messageformat": "메시지"
   },
   "icu:ContactDetail__message": {
-    "messageformat": "Message"
+    "messageformat": "메시지"
   },
   "icu:ContactDetail__add-to-group": {
-    "messageformat": "Add to a group"
+    "messageformat": "그룹에 추가"
   },
   "icu:ContactDetail__nickname": {
-    "messageformat": "Nickname"
+    "messageformat": "별칭"
   },
   "icu:ContactDetail__note": {
-    "messageformat": "Notes"
+    "messageformat": "메모"
   },
   "icu:email-v2": {
-    "messageformat": "Email"
+    "messageformat": "이메일"
   },
   "icu:home-v2": {
-    "messageformat": "Home"
+    "messageformat": "집"
   },
   "icu:mobile-v2": {
-    "messageformat": "Mobile"
+    "messageformat": "휴대전화"
   },
   "icu:work-v2": {
-    "messageformat": "Work"
+    "messageformat": "업무 중"
   },
   "icu:phone-v2": {
-    "messageformat": "Phone"
+    "messageformat": "휴대전화"
   },
   "icu:address-v2": {
-    "messageformat": "Address"
+    "messageformat": "주소"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "업데이트 내용"
@@ -8652,7 +9093,7 @@
     "messageformat": "후원하기"
   },
   "icu:PreferencesDonations__my-support": {
-    "messageformat": "내 지원"
+    "messageformat": "후원 표시"
   },
   "icu:PreferencesDonations__badge-label-one-time": {
     "messageformat": "{formattedCurrencyAmount} 일회성 후원"
@@ -8661,16 +9102,16 @@
     "messageformat": "후원을 처리하고 있어요"
   },
   "icu:PreferencesDonations__donate-button-with-amount": {
-    "messageformat": "{formattedCurrencyAmount} 후원"
+    "messageformat": "{formattedCurrencyAmount} 후원하기"
   },
   "icu:PreferencesDonations__mobile-info": {
     "messageformat": "후원 배지 및 월 정기후원은 모바일 기기에서 관리할 수 있습니다."
   },
   "icu:PreferencesDonations__privacy-modal-title": {
-    "messageformat": "개인 정보는 비공개로 유지됩니다."
+    "messageformat": "개인정보는 비공개로 유지됩니다."
   },
   "icu:PreferencesDonations__privacy-modal-intro": {
-    "messageformat": "Signal은 독립적인 비영리단체로, 메시지와 통화의 프라이버시 보호를 핵심 가치로 삼고 있습니다. 광고도, 추적도, 감시도 없습니다. Signal의 사명을 지지하신다면 지금 후원해 주세요."
+    "messageformat": "Signal은 독립적인 비영리단체로, 메시지와 통화의 프라이버시 보호를 핵심 가치로 삼고 있습니다. 광고도, 추적도, 감시도 없습니다. Signal의 사명을 지지하신다면 지금 후원해 보세요."
   },
   "icu:PreferencesDonations__privacy-modal-list-1": {
     "messageformat": "후원하면 프로필에 표시되는 배지를 받을 수 있어요."
@@ -8754,7 +9195,7 @@
     "messageformat": "유효하지 않음"
   },
   "icu:DonateFlow__card-form-error-cvc-too-short": {
-    "messageformat": "코드가 너무 짧음"
+    "messageformat": "코드 자릿수 부족"
   },
   "icu:DonateFlow__one-time-donation-boost-badge-info": {
     "messageformat": "30일 동안 Signal 부스트 배지를 표시하세요."
@@ -8922,7 +9363,7 @@
     "messageformat": "후원 진행 시간이 만료됐어요. 처음부터 다시 진행해 주세요."
   },
   "icu:Donations__3dsValidationNeeded": {
-    "messageformat": "추가 확인이 필요합니다."
+    "messageformat": "추가 인증이 필요합니다"
   },
   "icu:Donations__3dsValidationNeeded--waiting": {
     "messageformat": "확인 대기 중"
@@ -8940,7 +9381,7 @@
     "messageformat": "후원 취소"
   },
   "icu:Donations__badge-modal--title": {
-    "messageformat": "지지와 성원에 감사드립니다!"
+    "messageformat": "따뜻한 후원에 감사드립니다!"
   },
   "icu:Donations__badge-modal--description": {
     "messageformat": "Signal에서 후원자 배지를 받았어요! 프로필에 표시하여 Signal을 응원하는 마음을 표현해 보세요."
@@ -9004,6 +9445,9 @@
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__AccessibilityLabel": {
     "messageformat": "문제 설명"
+  },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__Placeholder": {
+    "messageformat": "어떤 문제가 있었는지 알려주세요"
   },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__HelpText": {
     "messageformat": "문제와 관련된 모든 세부 정보를 포함해 주세요. 여기에서 공유하는 모든 내용은 비공개로 유지되며 Signal의 통화를 개선하는 데에만 사용됩니다."
@@ -9103,30 +9547,27 @@
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--4": {
-    "messageformat": "앱의 원활한 실행을 위한 버그 수정과 성능 개선에 최선을 다하고 있습니다. ",
+    "messageformat": "더 원활하고 안정적인 서비스 이용을 위해 버그를 수정하고 앱 성능을 개선했습니다. ",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--5": {
-    "messageformat": "사소한 추가 변경 사항과 버그 수정, 다양한 미래 계획.",
+    "messageformat": "기타 세부 사항 개선 및 버그 수정, 향후 기능 업데이트 준비",
     "ignoreUnused": true
   },
   "icu:WhatsNew__bugfixes--6": {
     "messageformat": "기능을 개선하고 버그를 수정해 성능을 최적화했습니다. Signal을 이용해 주셔서 감사합니다!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "영상 통화 성능이 개선되었습니다."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "연락처 공유 기능이 지원됩니다."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "또한, 카메라 접근 권한이 없는 상태에서 영상 통화에 참여하려고 할 때 Windows 시스템 설정을 바로 열 수 있는 편리한 단축키가 추가되었습니다."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "연결된 오디오 기기의 기능 및 성능을 개선했습니다."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "이제 어떤 스티커든 즐겨찾기에 추가해 쉽게 찾아보세요."
   }
 }

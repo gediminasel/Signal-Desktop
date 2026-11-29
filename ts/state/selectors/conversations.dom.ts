@@ -33,10 +33,11 @@ import type { UUIDFetchStateType } from '../../util/uuidFetchState.std.ts';
 import { deconstructLookup } from '../../util/deconstructLookup.std.ts';
 import type { PropsDataType as TimelinePropsType } from '../../components/conversation/Timeline.dom.tsx';
 import { assertDev } from '../../util/assert.std.ts';
-import { isConversationUnregistered } from '../../util/isConversationUnregistered.dom.ts';
+import { isConversationUnregistered } from '../../util/isConversationUnregistered.std.ts';
 import { filterAndSortConversations } from '../../util/filterAndSortConversations.std.ts';
-import type { ContactNameColorType } from '../../types/Colors.std.ts';
-import { ContactNameColors } from '../../types/Colors.std.ts';
+import type { ChatStyle } from '../../types/ChatStyle.std.ts';
+import type { ContactNameColorType } from '../../types/ContactNameColor.std.ts';
+import { ContactNameColors } from '../../types/ContactNameColor.std.ts';
 import type { AvatarDataType } from '../../types/Avatar.std.ts';
 import type { AciString, ServiceIdString } from '../../types/ServiceId.std.ts';
 import { normalizeServiceId } from '../../types/ServiceId.std.ts';
@@ -94,7 +95,7 @@ import type { AllChatFoldersMutedStats } from '../../util/countMutedStats.std.ts
 import { countAllChatFoldersMutedStats } from '../../util/countMutedStats.std.ts';
 import { getActiveProfile } from './notificationProfiles.dom.ts';
 import type { PinnedMessage } from '../../types/PinnedMessage.std.ts';
-import { getPinnedMessagesLimit } from '../../util/pinnedMessages.dom.ts';
+import { getPinnedMessagesLimit } from '../../util/pinnedMessages.std.ts';
 import { getSelectedConversationId, getSelectedNavTab } from './nav.std.ts';
 import { getCallHistoryUnreadCountsByConversationId } from './callHistory.std.ts';
 import { NavTab } from '../../types/Nav.std.ts';
@@ -728,22 +729,43 @@ function canComposeConversation(
   );
 }
 
-export const getAllComposableConversations = createSelector(
+const getAllDisplayReadyConversations = createSelector(
   getConversationLookup,
   (conversationLookup: ConversationLookupType): Array<ConversationType> =>
     Object.values(conversationLookup).filter(
       conversation =>
-        !isSignalConversation(conversation) &&
         !conversation.isBlocked &&
         !conversation.removalStage &&
         !conversation.terminated &&
         !conversation.isGroupV1AndDisabled &&
-        ((isGroupV2(conversation) && !conversation.left) ||
-          !isConversationUnregistered(conversation)) &&
         // All conversation should have a title except in weird cases where
-        // they don't, in that case we don't want to show these for Forwarding.
+        // they don't, in that case we don't want to show these for the blocking search.
+        // You'll have to open the group to block it.
         conversation.titleNoDefault &&
         hasDisplayInfo(conversation)
+    )
+);
+export const getAllUnblockedConversations = createSelector(
+  getAllDisplayReadyConversations,
+  (
+    displayReadyConversations: Array<ConversationType>
+  ): Array<ConversationType> =>
+    displayReadyConversations.filter(conversation => !conversation.isMe)
+);
+
+export const getAllComposableConversations = createSelector(
+  getAllDisplayReadyConversations,
+  (
+    displayReadyConversations: Array<ConversationType>
+  ): Array<ConversationType> =>
+    displayReadyConversations.filter(
+      conversation =>
+        // Can't compose a message to the release notes channel
+        !isSignalConversation(conversation) &&
+        // You must be in the group, or...
+        ((isGroupV2(conversation) && !conversation.left) ||
+          // ...the user must be registered
+          !isConversationUnregistered(conversation))
     )
 );
 
@@ -1345,10 +1367,10 @@ export const getInvitedContactsForNewlyCreatedGroup = createSelector(
 export const getConversationsWithCustomColorSelector = createSelector(
   getAllConversations,
   conversations => {
-    return (colorId: string): Array<ConversationType> => {
-      return conversations.filter(
-        conversation => conversation.customColorId === colorId
-      );
+    return (colorId: ChatStyle.CustomChatColorId): Array<ConversationType> => {
+      return conversations.filter(conversation => {
+        return conversation.bubbleColor?.customChatColorId === colorId;
+      });
     };
   }
 );

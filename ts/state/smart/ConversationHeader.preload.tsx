@@ -17,7 +17,7 @@ import { PanelType } from '../../types/Panels.std.ts';
 import { StoryViewModeType } from '../../types/Stories.std.ts';
 import { strictAssert } from '../../util/assert.std.ts';
 import { getAddedByForGroup } from '../../util/getAddedByForGroup.preload.ts';
-import { getGroupMemberships } from '../../util/getGroupMemberships.dom.ts';
+import { getGroupMemberships } from '../../util/getGroupMemberships.std.ts';
 import { isConversationSMSOnly } from '../../util/isConversationSMSOnly.std.ts';
 import { isGroupOrAdhocCallState } from '../../util/isGroupOrAdhocCall.std.ts';
 import { isSignalConversation } from '../../util/isSignalConversation.dom.ts';
@@ -43,7 +43,7 @@ import {
 import { getHasPanelOpen } from '../selectors/nav.std.ts';
 import { getHasStoriesSelector } from '../selectors/stories2.dom.ts';
 import { getIntl, getTheme, getUserACI } from '../selectors/user.std.ts';
-import { isConversationEverUnregistered } from '../../util/isConversationUnregistered.dom.ts';
+import { isConversationEverUnregistered } from '../../util/isConversationEverUnregistered.std.ts';
 import { isDirectConversation } from '../../util/whatTypeOfConversation.dom.ts';
 import type { DurationInSeconds } from '../../util/durations/index.std.ts';
 import { selectAudioPlayerActive } from '../selectors/audioPlayer.preload.ts';

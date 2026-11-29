@@ -28,18 +28,19 @@ import { Tabs } from './Tabs.dom.tsx';
 import { Theme } from '../util/theme.std.ts';
 import { ThemeType } from '../types/Util.std.ts';
 import { WidthBreakpoint } from './_util.std.ts';
-import { getAvatarColor } from '../types/Colors.std.ts';
+import { DEFAULT_BUBBLE_COLOR } from '../types/ChatStyle.std.ts';
+import { getAvatarColor } from '../types/Avatar.std.ts';
 import { shouldNeverBeCalled } from '../util/shouldNeverBeCalled.std.ts';
 import { FunEmojiPicker } from './fun/FunEmojiPicker.dom.tsx';
 import { FunEmojiPickerButton } from './fun/FunButton.dom.tsx';
 import type { FunEmojiSelection } from './fun/panels/FunPanelEmojis.dom.tsx';
 import { useConfirmDiscard } from '../hooks/useConfirmDiscard.dom.tsx';
-import { AxoContextMenu } from '../axo/AxoContextMenu.dom.tsx';
-import type { AxoMenuBuilder } from '../axo/AxoMenuBuilder.dom.tsx';
+import { AxoContextMenu } from '../axo/menus/AxoContextMenu.dom.tsx';
+import type { AxoMenuBuilder } from '../axo/menus/AxoMenuBuilder.dom.tsx';
 import { drop } from '../util/drop.std.ts';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
 import type { Emoji } from '../axo/emoji.std.ts';
-import { AxoConfirmDialog } from '../axo/AxoConfirmDialog.dom.tsx';
+import { AxoConfirmDialog } from '../axo/dialogs/AxoConfirmDialog.dom.tsx';
 import { strictAssert } from '../util/assert.std.ts';
 
 const { noop, orderBy } = lodash;
@@ -674,7 +675,7 @@ function ReplyOrReactionMessage({
         bodyRanges={reply.bodyRanges}
         contactNameColor={reply.contactNameColor}
         containerElementRef={containerElementRef}
-        conversationColor="ultramarine"
+        bubbleColor={DEFAULT_BUBBLE_COLOR}
         conversationId={reply.conversationId}
         conversationTitle={reply.author.title}
         conversationType="group"

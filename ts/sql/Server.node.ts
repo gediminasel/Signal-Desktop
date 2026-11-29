@@ -25,7 +25,7 @@ import { ReadStatus } from '../messages/MessageReadStatus.std.ts';
 import type {
   GroupV2MemberType,
   MessageAttributesType,
-} from '../model-types.d.ts';
+} from '../model-types.std.ts';
 import type { ReactionType } from '../types/Reactions.std.ts';
 import { ReactionReadStatus } from '../types/Reactions.std.ts';
 import type { AciString, ServiceIdString } from '../types/ServiceId.std.ts';
@@ -127,6 +127,7 @@ import { MAX_SYNC_TASK_ATTEMPTS } from '../util/syncTasks.types.std.ts';
 import type {
   AdjacentMessagesByConversationOptionsType,
   BackupCdnMediaObjectType,
+  ContactMediaItemDBType,
   ConversationMessageStatsType,
   ConversationMetricsType,
   ConversationType,
@@ -147,7 +148,7 @@ import type {
   KyberPreKeyTripleType,
   NonAttachmentMediaItemDBType,
   MediaItemDBType,
-  ContactMediaItemDBType,
+  LinkedDevice,
   MessageAttachmentsCursorType,
   MessageCursorType,
   MessageMetricsType,
@@ -269,6 +270,20 @@ import {
   deleteExpiredChatFolders,
   deleteChatFolderById,
 } from './server/chatFolders.std.ts';
+import type { ChatStyle } from '../types/ChatStyle.std.ts';
+import { isBubbleColorPreset } from '../types/ChatStyle.std.ts';
+import {
+  getAllCustomChatColors,
+  createCustomChatColor,
+  createCustomChatColors,
+  updateCustomChatColor,
+  deleteCustomChatColor,
+  getExistingCustomChatColorId,
+} from './server/customChatColors.std.ts';
+import {
+  getAccount,
+  updateAccountDefaultBubbleColor,
+} from './server/account.std.ts';
 import {
   getAllPinnedMessages,
   getPinnedMessagesPreloadDataForConversation,
@@ -306,10 +321,6 @@ import * as durations from '../util/durations/index.std.ts';
 import type { AttachmentType } from '../types/Attachment.std.ts';
 import { isFile, isVisualMedia } from '../util/Attachment.std.ts';
 import { generateMessageId } from '../util/generateMessageId.node.ts';
-import type {
-  ConversationColorType,
-  CustomColorType,
-} from '../types/Colors.std.ts';
 import { sqlLogger } from './sqlLogger.node.ts';
 import { permissiveMessageAttachmentSchema } from './server/messageAttachments.std.ts';
 import {
@@ -318,12 +329,37 @@ import {
 } from '../util/messageFilePaths.std.ts';
 import { createMessagesOnInsertTrigger } from './migrations/1500-search-polls.std.ts';
 import { isValidPlaintextHash } from '../types/Crypto.std.ts';
-import { Emoji } from '../axo/emoji.std.ts';
+import type { Emoji } from '../axo/emoji.std.ts';
 import { WalCheckpoints } from './WalCheckpoints.std.ts';
 import {
   getExternalDraftFilesForConversation,
   getExternalAvatarFilesForConversation,
 } from '../util/conversationFilePaths.std.ts';
+import {
+  createFavoriteSticker,
+  addFavoriteStickerFromStickerRef,
+  deleteFavoriteSticker,
+  getAllFavoriteStickers,
+  getAllFavoriteStickersForBackup,
+  getAllHiddenStickerPacksActive,
+  getAllHiddenStickerPacks,
+  getAllInstalledFavoriteStickers,
+  getFavoriteSticker,
+  getFavoriteStickersFromPack,
+  getSticker,
+  markFavoriteStickerDeleted,
+  maybeDeleteSticker,
+  rowToSticker,
+  type StickerRow,
+  updateFavoriteSticker,
+  updateFavoriteStickerStatus,
+  updateHiddenStickerPack,
+  deleteHiddenStickerPack,
+  getHiddenStickerPack,
+  createHiddenStickerPack,
+  markHiddenStickerPackDeleted,
+  getKeyFromStickerPack,
+} from './server/stickers.std.ts';
 
 const {
   fromPairs,
@@ -345,21 +381,10 @@ type ConversationRow = Readonly<{
   json: string;
   profileLastFetchedAt: null | number;
   expireTimerVersion: number;
+  bubbleColorPreset: null | string;
+  customChatColorId: null | number;
 }>;
 type ConversationRows = Array<ConversationRow>;
-type StickerRow = Readonly<{
-  id: number;
-  packId: string;
-  emoji: string | null;
-  height: number;
-  isCoverOnly: number;
-  lastUsed: number;
-  path: string;
-  width: number;
-  version: 1 | 2;
-  localKey: string | null;
-  size: number | null;
-}>;
 type StorageServiceRowFields = Readonly<{
   storageID?: string;
   storageVersion?: number;
@@ -528,6 +553,9 @@ export const DataReader: ServerReadableInterface = {
   hasAllChatsChatFolder,
   getOldestDeletedChatFolder,
 
+  getAllCustomChatColors,
+  getAccount,
+
   getAllMegaphones,
   getAllMegaphoneIds,
   hasMegaphone,
@@ -561,8 +589,18 @@ export const DataReader: ServerReadableInterface = {
   getAllStickerPacks,
   getInstalledStickerPacks,
   getUninstalledStickerPacks,
+  getSticker,
   getStickerPackInfo,
   getAllStickers,
+  getAllFavoriteStickers,
+  getAllFavoriteStickersForBackup,
+  getFavoriteStickersFromPack,
+  getAllInstalledFavoriteStickers,
+  getFavoriteSticker,
+  getAllHiddenStickerPacks,
+  getAllHiddenStickerPacksActive,
+  getHiddenStickerPack,
+  getKeyFromStickerPack,
   getRecentStickers,
   getRecentEmojis,
   getRecentGifs,
@@ -593,6 +631,8 @@ export const DataReader: ServerReadableInterface = {
   getMessageSampleForSchemaVersion,
   isAttachmentSafeToDelete,
   getAllProtectedAttachmentPaths,
+
+  getAllLinkedDevices,
 
   // Server-only
   getKnownMessageAttachments,
@@ -663,7 +703,7 @@ export const DataWriter: ServerWritableInterface = {
   updateConversations,
   _removeConversation,
   _removeAllConversations,
-  updateAllConversationColors,
+  removeAllConversationColors,
   removeAllProfileKeyCredentials,
   getUnreadByConversationAndMarkRead,
   getUnreadEditedMessagesAndMarkRead,
@@ -741,7 +781,8 @@ export const DataWriter: ServerWritableInterface = {
   resetBackupAttachmentDownloadStats,
 
   getAndProtectExistingAttachmentPath,
-  _protectAttachmentPathFromDeletion,
+  releaseAttachmentPathProtections,
+  protectAttachmentPathFromDeletion,
   resetProtectedAttachmentPaths,
 
   getNextAttachmentBackupJobs,
@@ -771,6 +812,18 @@ export const DataWriter: ServerWritableInterface = {
   uninstallStickerPack,
   removeUninstalledStickerPack,
   clearAllErrorStickerPackAttempts,
+  clearStickerPackAttempts,
+  createFavoriteSticker,
+  addFavoriteStickerFromStickerRef,
+  updateFavoriteSticker,
+  updateFavoriteStickerStatus,
+  markFavoriteStickerDeleted,
+  deleteFavoriteSticker,
+  maybeDeleteSticker,
+  createHiddenStickerPack,
+  updateHiddenStickerPack,
+  markHiddenStickerPackDeleted,
+  deleteHiddenStickerPack,
 
   updateEmojiUsage,
 
@@ -813,6 +866,12 @@ export const DataWriter: ServerWritableInterface = {
   deleteExpiredChatFolders,
   deleteChatFolderById,
 
+  createCustomChatColor,
+  createCustomChatColors,
+  updateCustomChatColor,
+  deleteCustomChatColor,
+  updateAccountDefaultBubbleColor,
+
   createMegaphone,
   updateMegaphone,
   deleteMegaphone,
@@ -830,6 +889,11 @@ export const DataWriter: ServerWritableInterface = {
   removeAll,
   removeAllConfiguration,
   eraseStorageServiceState,
+
+  createOrUpdateLinkedDevice,
+  removeAllLinkedDevices,
+  removeLinkedDeviceById,
+  replaceAllLinkedDevices,
 
   insertJob,
   deleteJob,
@@ -856,6 +920,14 @@ export const DataWriter: ServerWritableInterface = {
 function rowToConversation(row: ConversationRow): ConversationType {
   const { expireTimerVersion } = row;
   const parsedJson = JSON.parse(row.json);
+  const bubbleColorPreset =
+    row.bubbleColorPreset != null && isBubbleColorPreset(row.bubbleColorPreset)
+      ? row.bubbleColorPreset
+      : undefined;
+  const customChatColorId =
+    row.customChatColorId != null
+      ? (row.customChatColorId as ChatStyle.CustomChatColorId)
+      : undefined;
 
   let profileLastFetchedAt: undefined | number;
   if (isNormalNumber(row.profileLastFetchedAt)) {
@@ -872,20 +944,8 @@ function rowToConversation(row: ConversationRow): ConversationType {
     ...parsedJson,
     expireTimerVersion,
     profileLastFetchedAt,
-  };
-}
-
-function rowToSticker(row: StickerRow): StickerType {
-  return {
-    ...row,
-    isCoverOnly: Boolean(row.isCoverOnly),
-    emoji:
-      row.emoji != null
-        ? Emoji.unsafeCastMaybeInvalidStringToVariant(row.emoji)
-        : undefined,
-    version: row.version || 1,
-    localKey: dropNull(row.localKey),
-    size: dropNull(row.size),
+    bubbleColorPreset,
+    customChatColorId,
   };
 }
 
@@ -1953,9 +2013,15 @@ function saveConversation(db: WritableDB, data: ConversationType): void {
     type,
     serviceId,
     expireTimerVersion,
+    bubbleColorPreset,
   } = data;
 
   const membersList = getConversationMembersList(data);
+  const customChatColorId = getExistingCustomChatColorId(
+    db,
+    data.customChatColorId,
+    `saveConversation(${id})`
+  );
 
   db.prepare(
     `
@@ -1975,7 +2041,9 @@ function saveConversation(db: WritableDB, data: ConversationType): void {
       profileFamilyName,
       profileFullName,
       profileLastFetchedAt,
-      expireTimerVersion
+      expireTimerVersion,
+      bubbleColorPreset,
+      customChatColorId
     ) values (
       $id,
       $json,
@@ -1992,13 +2060,20 @@ function saveConversation(db: WritableDB, data: ConversationType): void {
       $profileFamilyName,
       $profileFullName,
       $profileLastFetchedAt,
-      $expireTimerVersion
+      $expireTimerVersion,
+      $bubbleColorPreset,
+      $customChatColorId
     );
     `
   ).run({
     id,
     json: objectToJSON(
-      omit(data, ['profileLastFetchedAt', 'expireTimerVersion'])
+      omit(data, [
+        'profileLastFetchedAt',
+        'expireTimerVersion',
+        'bubbleColorPreset',
+        'customChatColorId',
+      ])
     ),
 
     e164: e164 || null,
@@ -2014,6 +2089,8 @@ function saveConversation(db: WritableDB, data: ConversationType): void {
     profileFullName: combineNames(profileName, profileFamilyName) || null,
     profileLastFetchedAt: profileLastFetchedAt || null,
     expireTimerVersion,
+    bubbleColorPreset: bubbleColorPreset ?? null,
+    customChatColorId,
   });
 }
 
@@ -2041,9 +2118,15 @@ function updateConversation(db: WritableDB, data: ConversationType): void {
     serviceId,
     groupId,
     expireTimerVersion,
+    bubbleColorPreset,
   } = data;
 
   const membersList = getConversationMembersList(data);
+  const customChatColorId = getExistingCustomChatColorId(
+    db,
+    data.customChatColorId,
+    `updateConversation(${id})`
+  );
 
   db.prepare(
     `
@@ -2062,12 +2145,20 @@ function updateConversation(db: WritableDB, data: ConversationType): void {
       profileFamilyName = $profileFamilyName,
       profileFullName = $profileFullName,
       profileLastFetchedAt = $profileLastFetchedAt,
-      expireTimerVersion = $expireTimerVersion
+      expireTimerVersion = $expireTimerVersion,
+      bubbleColorPreset = $bubbleColorPreset,
+      customChatColorId = $customChatColorId
     WHERE id = $id;
     `
   ).run({
     id,
-    json: objectToJSON(omit(data, ['profileLastFetchedAt'])),
+    json: objectToJSON(
+      omit(data, [
+        'profileLastFetchedAt',
+        'bubbleColorPreset',
+        'customChatColorId',
+      ])
+    ),
 
     e164: e164 || null,
     serviceId: serviceId || null,
@@ -2082,6 +2173,8 @@ function updateConversation(db: WritableDB, data: ConversationType): void {
     profileFullName: combineNames(profileName, profileFamilyName) || null,
     profileLastFetchedAt: profileLastFetchedAt || null,
     expireTimerVersion,
+    bubbleColorPreset: bubbleColorPreset ?? null,
+    customChatColorId,
   });
 }
 
@@ -2113,7 +2206,12 @@ function getConversationById(
   const row = db
     .prepare(
       `
-      SELECT json, profileLastFetchedAt, expireTimerVersion
+      SELECT
+        json,
+        profileLastFetchedAt,
+        expireTimerVersion,
+        bubbleColorPreset,
+        customChatColorId
       FROM conversations
       WHERE id = $id
       `
@@ -2131,7 +2229,12 @@ function getAllConversations(db: ReadableDB): Array<ConversationType> {
   const rows: ConversationRows = db
     .prepare(
       `
-      SELECT json, profileLastFetchedAt, expireTimerVersion
+      SELECT
+        json,
+        profileLastFetchedAt,
+        expireTimerVersion,
+        bubbleColorPreset,
+        customChatColorId
       FROM conversations
       ORDER BY id ASC;
       `
@@ -2659,8 +2762,7 @@ function saveMessageAttachmentsForRootOrEditedVersion(
 
   const mainAttachments = message.attachments;
   if (mainAttachments) {
-    for (let i = 0; i < mainAttachments.length; i += 1) {
-      const attachment = mainAttachments[i];
+    for (const [index, attachment] of mainAttachments.entries()) {
       saveMessageAttachment({
         db,
         messageId,
@@ -2671,7 +2773,7 @@ function saveMessageAttachmentsForRootOrEditedVersion(
         receivedAtMs,
         attachmentType: 'attachment',
         attachment,
-        orderInMessage: i,
+        orderInMessage: index,
         editHistoryIndex,
         isViewOnce,
       });
@@ -2872,6 +2974,7 @@ function saveMessageAttachment({
     key: attachment.key,
     fileName: attachment.fileName,
     downloadPath: attachment.downloadPath,
+    transcodingTargetQuality: attachment.transcodingTargetQuality,
     transitCdnKey: attachment.cdnKey ?? attachment.cdnId,
     transitCdnNumber: attachment.cdnNumber,
     transitCdnUploadTimestamp: attachment.uploadTimestamp,
@@ -3035,7 +3138,7 @@ function getAndProtectExistingAttachmentPath(
   })();
 }
 
-function _protectAttachmentPathFromDeletion(
+function protectAttachmentPathFromDeletion(
   db: WritableDB,
   { path }: { path: string }
 ): string {
@@ -7301,6 +7404,16 @@ function clearAllErrorStickerPackAttempts(db: WritableDB): void {
     `
   ).run();
 }
+
+function clearStickerPackAttempts(db: WritableDB, packId: string): void {
+  const [query, params] = sql`
+    UPDATE sticker_packs
+    SET downloadAttempts = 0
+    WHERE id = ${packId}
+  `;
+  db.prepare(query).run(params);
+}
+
 function createOrUpdateSticker(db: WritableDB, sticker: StickerType): void {
   const {
     emoji,
@@ -8765,6 +8878,7 @@ function removeAll(db: WritableDB): void {
       DELETE FROM attachment_downloads;
       DELETE FROM attachment_backup_jobs;
       DELETE FROM attachment_downloads_backup_stats;
+      DELETE FROM account;
       DELETE FROM attachments_protected_from_deletion;
       DELETE FROM backup_cdn_object_metadata;
       DELETE FROM badgeImageFiles;
@@ -8773,16 +8887,20 @@ function removeAll(db: WritableDB): void {
       DELETE FROM callsHistory;
       DELETE FROM chatFolders;
       DELETE FROM conversations;
+      DELETE FROM customChatColors;
       DELETE FROM defunctCallLinks;
       DELETE FROM donationReceipts;
+      DELETE FROM favorite_stickers;
       DELETE FROM groupCallRingCancellations;
       DELETE FROM groupSendCombinedEndorsement;
       DELETE FROM groupSendMemberEndorsement;
+      DELETE FROM hidden_sticker_packs;
       DELETE FROM identityKeys;
       DELETE FROM items;
       DELETE FROM jobs;
       DELETE FROM key_transparency_account_data;
       DELETE FROM kyberPreKeys;
+      DELETE FROM linkedDevices;
       DELETE FROM megaphones;
       DELETE FROM message_attachments;
       DELETE FROM messages_fts;
@@ -8808,6 +8926,9 @@ function removeAll(db: WritableDB): void {
       DELETE FROM syncTasks;
       DELETE FROM unprocessed;
       DELETE FROM uninstalled_sticker_packs;
+
+      --- There must always be exactly one account row, this resets it
+      INSERT INTO account (id) VALUES (1);
 
       INSERT INTO messages_fts(messages_fts) VALUES('optimize');
 
@@ -8845,6 +8966,7 @@ function removeAllConfiguration(db: WritableDB, isPrimary: boolean): void {
       DELETE FROM jobs;
       DELETE FROM key_transparency_account_data;
       DELETE FROM kyberPreKeys;
+      DELETE FROM linkedDevices;
       DELETE FROM preKeys;
       DELETE FROM senderKeys;
       DELETE FROM sendLogMessageIds;
@@ -9540,26 +9662,14 @@ function getStatisticsForLogging(db: ReadableDB): Record<string, string> {
   return mapValues(counts, formatCountForLogging);
 }
 
-function updateAllConversationColors(
-  db: WritableDB,
-  conversationColor?: ConversationColorType,
-  customColorData?: {
-    id: string;
-    value: CustomColorType;
-  }
-): void {
-  db.prepare(
-    `
+function removeAllConversationColors(db: WritableDB): void {
+  const [query, params] = sql`
     UPDATE conversations
-    SET json = JSON_PATCH(json, $patch);
-    `
-  ).run({
-    patch: JSON.stringify({
-      conversationColor: conversationColor || null,
-      customColor: customColorData?.value || null,
-      customColorId: customColorData?.id || null,
-    }),
-  });
+    SET
+      bubbleColorPreset = NULL,
+      customChatColorId = NULL;
+  `;
+  db.prepare(query).run(params);
 }
 
 function removeAllProfileKeyCredentials(db: WritableDB): void {
@@ -9858,4 +9968,62 @@ function __dangerouslyRunAbitraryReadOnlySqlQuery(
     db.pragma('query_only = off');
   }
   return results;
+}
+
+function createOrUpdateLinkedDevice(
+  db: WritableDB,
+  linkedDevice: LinkedDevice
+): void {
+  const { id } = linkedDevice;
+  if (!id) {
+    throw new Error(
+      'createOrUpdateLinkedDevice: Provided data did not have a truthy id'
+    );
+  }
+
+  db.prepare(
+    `
+    INSERT OR REPLACE INTO linkedDevices (
+      id,
+      createdAt,
+      lastSeenAt,
+      name,
+      registrationId
+    ) values (
+      $id,
+      $createdAt,
+      $lastSeenAt,
+      $name,
+      $registrationId
+    )
+    `
+  ).run({
+    id,
+    createdAt: linkedDevice.createdAt ?? null,
+    lastSeenAt: linkedDevice.lastSeenAt,
+    name: linkedDevice.name ?? null,
+    registrationId: linkedDevice.registrationId,
+  });
+}
+function getAllLinkedDevices(db: ReadableDB): Array<LinkedDevice> {
+  return db
+    .prepare('SELECT * FROM linkedDevices ORDER BY createdAt DESC;')
+    .all<LinkedDevice>();
+}
+function removeLinkedDeviceById(db: WritableDB, id: number): void {
+  db.prepare('DELETE FROM linkedDevices WHERE id = $id;').run({ id });
+}
+function removeAllLinkedDevices(db: WritableDB): void {
+  db.prepare('DELETE FROM linkedDevices;').run();
+}
+function replaceAllLinkedDevices(
+  db: WritableDB,
+  linkedDevices: ReadonlyArray<LinkedDevice>
+): void {
+  return db.transaction(() => {
+    removeAllLinkedDevices(db);
+    linkedDevices.forEach(linkedDevice =>
+      createOrUpdateLinkedDevice(db, linkedDevice)
+    );
+  })();
 }

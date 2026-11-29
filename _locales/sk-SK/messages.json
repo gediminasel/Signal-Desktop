@@ -2,8 +2,20 @@
   "icu:AxoAlertDialog.Cancel": {
     "messageformat": "Zrušiť"
   },
+  "icu:AxoAlertDialog.Ok": {
+    "messageformat": "OK"
+  },
   "icu:AxoButton.Pending": {
     "messageformat": "Čaká na spracovanie"
+  },
+  "icu:AxoColorSlider.Hue": {
+    "messageformat": "Odtieň"
+  },
+  "icu:AxoColorSlider.Saturation": {
+    "messageformat": "Sýtosť"
+  },
+  "icu:AxoColorSlider.Lightness": {
+    "messageformat": "Jasnosť"
   },
   "icu:AxoDialog.Back": {
     "messageformat": "Späť"
@@ -11,8 +23,44 @@
   "icu:AxoDialog.Close": {
     "messageformat": "Zatvoriť"
   },
+  "icu:AxoLoadingIndicator.Loading": {
+    "messageformat": "Načítava sa"
+  },
+  "icu:AxoMediaButton.Play": {
+    "messageformat": "Prehrať"
+  },
+  "icu:AxoMediaButton.Pause": {
+    "messageformat": "Pozastaviť"
+  },
+  "icu:AxoMediaButton.Download": {
+    "messageformat": "Stiahnuť"
+  },
+  "icu:AxoMediaButton.CancelDownload": {
+    "messageformat": "Zrušiť sťahovanie"
+  },
+  "icu:AxoOutgoingStatus.Sending": {
+    "messageformat": "Odosielanie"
+  },
+  "icu:AxoOutgoingStatus.Sent": {
+    "messageformat": "Odoslané"
+  },
+  "icu:AxoOutgoingStatus.Delivered": {
+    "messageformat": "Doručené"
+  },
+  "icu:AxoOutgoingStatus.Read": {
+    "messageformat": "Prečítané"
+  },
+  "icu:AxoOutgoingStatus.Paused": {
+    "messageformat": "Odosielanie bolo pozastavené"
+  },
+  "icu:AxoOutgoingStatus.Error": {
+    "messageformat": "Nepodarilo sa odoslať"
+  },
   "icu:AxoPasswordField.Reveal": {
     "messageformat": "Zobraziť heslo"
+  },
+  "icu:AxoProgressIndicator.Loading": {
+    "messageformat": "Načítava sa"
   },
   "icu:AxoTextField.Clear": {
     "messageformat": "Zmazať"
@@ -73,9 +121,6 @@
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--2": {
     "messageformat": "Vaše hlavné zariadenie určuje, ktoré ďalšie zariadenia sú s ním prepojené, pričom môžete prepojiť až 5 ďalších zariadení."
-  },
-  "icu:LinkedDevicesOnboardingDialog__bullet--3--1": {
-    "messageformat": "Nastavenia účtu a zálohy je možné spravovať iba na vašom hlavnom zariadení."
   },
   "icu:LinkedDevicesOnboardingDialog__bullet--3--2": {
     "messageformat": "Nastavenia účtu a bezpečné zálohy Signal je možné spravovať iba na vašom hlavnom zariadení."
@@ -257,6 +302,12 @@
   "icu:messageContextMenuButton": {
     "messageformat": "Viac akcií"
   },
+  "icu:messageContextMenu__sticker--addFavorite": {
+    "messageformat": "Pridať do Obľúbených"
+  },
+  "icu:messageContextMenu__sticker--removeFavorite": {
+    "messageformat": "Odstrániť z Obľúbených"
+  },
   "icu:contextMenuCopyLink": {
     "messageformat": "Kopírovať odkaz"
   },
@@ -277,6 +328,9 @@
   },
   "icu:archivedConversations": {
     "messageformat": "Archivované čety"
+  },
+  "icu:LeftPane__MoreActionsLabel": {
+    "messageformat": "Viac akcií"
   },
   "icu:LeftPane__MoreActionsMenu__AddChatFolder": {
     "messageformat": "Pridať priečinok četov"
@@ -638,9 +692,6 @@
   "icu:SafetyNumberViewer__KeyTransparency__popup--unavailable__body": {
     "messageformat": "Signal dokáže automaticky overiť šifrovanie iba v četoch, v ktorých ste s niekým spojení prostredníctvom telefónneho čísla. Ak bol čet spustený s používateľským menom alebo spoločnou skupinou, overte end-to-end šifrovanie porovnaním čísel na predchádzajúcej obrazovke alebo naskenovaním kódu na zariadení používateľa."
   },
-  "icu:SafetyNumberViewer__KeyTransparency__popup__okay": {
-    "messageformat": "OK"
-  },
   "icu:SafetyNumberNotReady__body": {
     "messageformat": "Po výmene správ s touto osobou sa vytvorí bezpečnostné číslo."
   },
@@ -668,8 +719,8 @@
   "icu:KeyTransparencyOnboardingDialog__Title": {
     "messageformat": "Signal teraz dokáže automaticky overiť šifrovanie"
   },
-  "icu:KeyTransparencyOnboardingDialog__Description": {
-    "messageformat": "V prípade kontaktov, s ktorými ste prepojení prostredníctvom telefónneho čísla, dokáže Signal automaticky overiť, či je pripojenie bezpečné, prostredníctvom procesu nazývaného transparentnosť kľúča. Pre vyššiu bezpečnosť môžete pripojenie overiť aj manuálne pomocou QR kódu alebo porovnaním bezpečnostných čísel."
+  "icu:KeyTransparencyOnboardingDialog__Description-v2": {
+    "messageformat": "<paragraph>V prípade kontaktov, s ktorými ste prepojení pomocou telefónneho čísla, môže Signal automaticky potvrdiť, či je pripojenie zabezpečené pomocou procesu nazývaného transparentnosť kľúča.</paragraph><paragraph>Pre zvýšenie bezpečnosti môžete pripojenia aj naďalej overovať manuálne pomocou QR kódu alebo porovnaním bezpečnostných čísel.</paragraph>"
   },
   "icu:KeyTransparencyOnboardingDialog__Continue": {
     "messageformat": "Pokračovať"
@@ -752,6 +803,18 @@
   "icu:Toast--ChatFolderCreated": {
     "messageformat": "Bol pridaný priečinok {chatFolderName}"
   },
+  "icu:Toast--LinkedDeviceAdded": {
+    "messageformat": "New device \"{name}\" successfully linked"
+  },
+  "icu:Toast--LinkedDeviceRemoved": {
+    "messageformat": "\"{name}\" unlinked"
+  },
+  "icu:Toast--LinkedDeviceNameUpdated": {
+    "messageformat": "Device name updated"
+  },
+  "icu:Toast--LinkedDeviceSyncComplete": {
+    "messageformat": "Message sync complete"
+  },
   "icu:cannotSelectPhotosAndVideosAlongWithFiles": {
     "messageformat": "Fotografie a videá nie je možné vybrať spolu so súbormi."
   },
@@ -766,6 +829,9 @@
   },
   "icu:videoFileTooLargeWarning": {
     "messageformat": "Video nie je možné odoslať, pretože je príliš veľké. Môžete odosielať videá do veľkosti {limit,number} {units}."
+  },
+  "icu:videoFileTooLongWarning": {
+    "messageformat": "Video nie je možné odoslať, pretože je dlhšie ako {maxDuration}"
   },
   "icu:unableToLoadAttachment": {
     "messageformat": "Zvolenú prílohu sa nepodarilo načítať."
@@ -916,24 +982,6 @@
   },
   "icu:sendMessageToContact": {
     "messageformat": "Poslať správu"
-  },
-  "icu:home": {
-    "messageformat": "domov"
-  },
-  "icu:work": {
-    "messageformat": "práca"
-  },
-  "icu:mobile": {
-    "messageformat": "mobil"
-  },
-  "icu:email": {
-    "messageformat": "email"
-  },
-  "icu:phone": {
-    "messageformat": "telefón"
-  },
-  "icu:address": {
-    "messageformat": "adresa"
   },
   "icu:poBox": {
     "messageformat": "P.O.Box"
@@ -1346,9 +1394,6 @@
   "icu:PinMessageDisappearingMessagesWarningDialog__Description": {
     "messageformat": "Miznúce správy sa po uplynutí nastaveného času odopnú a správa sa odstráni z četu."
   },
-  "icu:PinMessageDisappearingMessagesWarningDialog__Okay": {
-    "messageformat": "OK"
-  },
   "icu:PinnedMessagesBar__AccessibilityLabel": {
     "messageformat": "{pinsCount, plural, one {Pripnutá správa} few {Pripnuté správy} many {Pripnutej správy} other {Pripnutých správ}}"
   },
@@ -1479,7 +1524,7 @@
     "messageformat": "Zistiť viac"
   },
   "icu:ConversationMerge--explainer-dialog--label": {
-    "messageformat": "Message history merged"
+    "messageformat": "História správ bola zlúčená"
   },
   "icu:ConversationMerge--explainer-dialog--line-1": {
     "messageformat": "Po odoslaní správy používateľovi {obsoleteConversationTitle} ste zistili, že toto číslo patrí používateľovi {conversationTitle}. Ich telefónne číslo je súkromné."
@@ -1742,6 +1787,9 @@
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__Search__Placeholder": {
     "messageformat": "Hľadať"
   },
+  "icu:Preferences__EditChatFolderPage__SelectChatsDialog__NoChats": {
+    "messageformat": "Žiadne čety"
+  },
   "icu:Preferences__EditChatFolderPage__SelectChatsDialog__ChatTypesSection__Title": {
     "messageformat": "Typy četu"
   },
@@ -1804,6 +1852,15 @@
   },
   "icu:Preferences__EditChatFolderPage__CancelButton": {
     "messageformat": "Zrušiť"
+  },
+  "icu:Preferences__PrivacyPage__SealedSender": {
+    "messageformat": "Šifrovaný odosielateľ"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Label": {
+    "messageformat": "Povoliť od každého"
+  },
+  "icu:Preferences__PrivacyPage__AllowFromAnyone__Description": {
+    "messageformat": "Zapnúť šifrovaného odosielateľa pre prichádzajúce správy od ľudí, ktorých nemáte v kontaktoch a s ktorými ste nezdieľali svoj profil. <learnMoreLink>Zistiť viac</learnMoreLink>."
   },
   "icu:Preferences__PrivacyPage__ShowStatusIcon__Label": {
     "messageformat": "Zobraziť stavovú ikonu"
@@ -2234,6 +2291,24 @@
   "icu:deleteAccountDialogBody": {
     "messageformat": "Týmto sa vymažú informácie o vašom účte, profil a všetky vaše správy. Taktiež vás to odstráni zo všetkých Signal skupín. Po dokončení tohto procesu sa aplikácia zatvorí."
   },
+  "icu:DeleteAccountConfirmDialog--Title": {
+    "messageformat": "Vymazať účet"
+  },
+  "icu:DeleteAccountConfirmDialog--Description": {
+    "messageformat": "Týmto sa vymažú informácie o vašom účte, profil a všetky vaše správy. Taktiež vás to odstráni zo všetkých Signal skupín."
+  },
+  "icu:DeleteAccountConfirmDialog--ConfirmNumber": {
+    "messageformat": "Potvrďte svoje telefónne číslo"
+  },
+  "icu:DeleteAccountConfirmDialog--CountryCodePlaceholder": {
+    "messageformat": "Kód krajiny"
+  },
+  "icu:DeleteAccountConfirmDialog--NumberPlaceholder": {
+    "messageformat": "Telefónne číslo"
+  },
+  "icu:DeleteAccountConfirmDialog--DeleteButton": {
+    "messageformat": "Vymazať"
+  },
   "icu:deleteOldIndexedDBData": {
     "messageformat": "Toto zariadenie obsahuje staré dáta z predošlej inštalácie Signalu. Ak budete pokračovať, zmažú sa a začnete s čistým štítom."
   },
@@ -2386,9 +2461,6 @@
   },
   "icu:callRingtoneNotificationDescription": {
     "messageformat": "Prehrať zvuky pri prichádzajúcom hovore"
-  },
-  "icu:callSystemNotificationDescription": {
-    "messageformat": "Ukázať upozornenie pri príchodzom hovore"
   },
   "icu:incomingCallNotificationDescription": {
     "messageformat": "Povoliť prichádzajúce hovory"
@@ -2828,17 +2900,38 @@
   "icu:stickers--StickerManager--UninstallWarning": {
     "messageformat": "Ak viac nemáte zdrojovú správu, možno nebudete môcť preinštalovať balík nálepiek."
   },
+  "icu:stickers--StickerManager--UninstallWarning--Title": {
+    "messageformat": "Remove Sticker Pack?"
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Body": {
+    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+  },
+  "icu:stickers--StickerManager--UninstallWarning--Remove": {
+    "messageformat": "Remove"
+  },
   "icu:stickers--StickerManagerHeader--All": {
     "messageformat": "Všetky"
   },
   "icu:stickers--StickerManagerHeader--MyStickers": {
     "messageformat": "Moje nálepky"
   },
+  "icu:stickers--StickerManagerHidePackDialog--Title": {
+    "messageformat": "Hide Sticker Pack?"
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Body": {
+    "messageformat": "This will remove the sticker pack. You can't add it again without a link or sticker message."
+  },
+  "icu:stickers--StickerManagerHidePackDialog--Hide": {
+    "messageformat": "Hide"
+  },
   "icu:stickers--StickerManagerPackContextMenu--Add": {
     "messageformat": "Pridať"
   },
   "icu:stickers--StickerManagerPackContextMenu--Remove": {
     "messageformat": "Odstrániť"
+  },
+  "icu:stickers--StickerManagerPackContextMenu--Hide": {
+    "messageformat": "Hide"
   },
   "icu:stickers--StickerManagerPackDragHandle--Label": {
     "messageformat": "Potiahnutím usporiadajte balíček nálepiek"
@@ -2876,8 +2969,41 @@
   "icu:stickers--StickerPreview--StickerNoEmojiAriaLabel": {
     "messageformat": "Nálepka bez emoji"
   },
+  "icu:stickers--StickerPreview--SeeStickerDetails": {
+    "messageformat": "Pozrieť si podrobnosti nálepky"
+  },
+  "icu:stickers--StickerPreview--StickerDetailsTitle": {
+    "messageformat": "Podrobnosti nálepky"
+  },
+  "icu:stickers--StickerPreview--AddFavorite": {
+    "messageformat": "Pridať do Obľúbených"
+  },
+  "icu:stickers--StickerPreview--RemoveFavorite": {
+    "messageformat": "Odstrániť z Obľúbených"
+  },
   "icu:stickers--StickerPackLinkPreviewDescription": {
     "messageformat": "Balíček nálepiek od {author}"
+  },
+  "icu:stickers--Toast--StickerFavoriteAdded": {
+    "messageformat": "Nálepka bola pridaná medzi Obľúbené"
+  },
+  "icu:stickers--Toast--StickerFavoriteRemoved": {
+    "messageformat": "Nálepka bola odstránená z Obľúbených"
+  },
+  "icu:stickers--Toast--StickerFavoritesHint": {
+    "messageformat": "Right click a sticker to add to Favorites"
+  },
+  "icu:stickers--Toast--StickerFavoritesTooMany": {
+    "messageformat": "{count, plural, one {Do Obľúbených môžete pridať iba {count,number} nálepku} few {Do Obľúbených môžete pridať iba {count,number} nálepky} many {Do Obľúbených môžete pridať iba {count,number} nálepiek} other {Do Obľúbených môžete pridať iba {count,number} nálepiek}}"
+  },
+  "icu:stickers--Toast--StickerPackHidden": {
+    "messageformat": "Sticker pack hidden"
+  },
+  "icu:stickers--Toast--StickerPackHidden--Undo": {
+    "messageformat": "Undo"
+  },
+  "icu:stickers--Toast--StickerPackUnhidden": {
+    "messageformat": "Sticker pack unhidden"
   },
   "icu:stickers--ViewPack": {
     "messageformat": "Zobraziť balíček"
@@ -2987,6 +3113,9 @@
   "icu:FunPanelSticker__SubNavLabel": {
     "messageformat": "Balíčky nálepiek"
   },
+  "icu:FunPanelStickers__SubNavCategoryLabel--Favorites": {
+    "messageformat": "Obľúbené"
+  },
   "icu:FunPanelStickers__SubNavCategoryLabel--Recents": {
     "messageformat": "Nedávno použité"
   },
@@ -2999,11 +3128,20 @@
   "icu:FunPanelStickers__SectionTitle--Recents": {
     "messageformat": "Nedávno použité"
   },
+  "icu:FunPanelStickers__SectionTitle--Favorites": {
+    "messageformat": "Obľúbené"
+  },
   "icu:FunPanelStickers__SectionTitle--Featured": {
     "messageformat": "Odporúčané"
   },
   "icu:FunPanelStickers__SearchResults__EmptyHeading": {
     "messageformat": "Nenašli sa žiadne nálepky"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--AddFavorite": {
+    "messageformat": "Pridať do Obľúbených"
+  },
+  "icu:FunPanelStickers__StickerContextMenu--RemoveFavorite": {
+    "messageformat": "Odstrániť z Obľúbených"
   },
   "icu:FunPanelStickers__LightboxDialog__Label": {
     "messageformat": "Ukážka nálepky"
@@ -3061,9 +3199,6 @@
   },
   "icu:FunPanelGifs__GiphyAttribution__AccessibilityLabel": {
     "messageformat": "Používa vyhľadávač GIPHY"
-  },
-  "icu:FunSearch__ClearButtonLabel": {
-    "messageformat": "Vymazať vyhľadávanie"
   },
   "icu:FunSkinTones__List": {
     "messageformat": "Tón pleti"
@@ -3512,6 +3647,9 @@
   "icu:MessageRequests--unblock-group-confirm-body": {
     "messageformat": "Členovia skupiny vás budú môcť do tejto skupiny znovu pridať."
   },
+  "icu:MessageRequests--unblock-signal-confirm-body": {
+    "messageformat": "Budete dostávať aktualizácie a novinky Signal."
+  },
   "icu:MessageRequests--block-and-report-spam-success-toast": {
     "messageformat": "Nahlásené ako spam a blokované."
   },
@@ -3526,6 +3664,9 @@
   },
   "icu:MessageRequests--block-group-confirm-body": {
     "messageformat": "Od tejto skupiny už nebudete dostávať správy ani aktualizácie a členovia vás nebudú môcť znovu pridať."
+  },
+  "icu:MessageRequests--block-signal-confirm-body": {
+    "messageformat": "Už nebudete dostávať aktualizácie a novinky Signal."
   },
   "icu:MessageRequests--reportAndMaybeBlock": {
     "messageformat": "Nahlásiť…"
@@ -3854,6 +3995,9 @@
   "icu:callingDeviceSelection__settings": {
     "messageformat": "Nastavenia"
   },
+  "icu:callingDeviceSelection__settings-v2": {
+    "messageformat": "Nastavenia hovoru"
+  },
   "icu:calling__participants--pluralized": {
     "messageformat": "{people, plural, one {{people,number} v hovore} few {{people,number} v hovore} many {{people,number} v hovore} other {{people,number} v hovore}}"
   },
@@ -3959,6 +4103,15 @@
   "icu:callingDeviceSelection__select--default": {
     "messageformat": "Predvolená"
   },
+  "icu:callingDeviceSelection__select--default-nonwin": {
+    "messageformat": "Predvolené: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_console": {
+    "messageformat": "Predvolené: {deviceName}"
+  },
+  "icu:callingDeviceSelection__select--default_communications": {
+    "messageformat": "Predvolená komunikácia: {deviceName}"
+  },
   "icu:muteNotificationsTitle": {
     "messageformat": "Stlmiť upozornenia"
   },
@@ -4027,9 +4180,6 @@
   },
   "icu:DebugLogErrorModal__SubmitDebugLog__Cancel": {
     "messageformat": "Nie, ďakujem"
-  },
-  "icu:Confirmation--confirm": {
-    "messageformat": "OK"
   },
   "icu:MessageMaxEditsModal__Title": {
     "messageformat": "Správu nie je možné upraviť"
@@ -4811,6 +4961,69 @@
   "icu:CompositionArea__AttachMenu__Poll": {
     "messageformat": "Anketa"
   },
+  "icu:CompositionArea__AttachMenu__Contact": {
+    "messageformat": "Kontakt"
+  },
+  "icu:ShareContactDialog__SelectContact__Title": {
+    "messageformat": "Vybrať kontakt"
+  },
+  "icu:ShareContactDialog__SelectContact__SearchPlaceholder": {
+    "messageformat": "Hľadať"
+  },
+  "icu:ShareContactDialog__SelectContact__EmptyState": {
+    "messageformat": "Žiadne kontakty"
+  },
+  "icu:ShareContactDialog__SelectContact__NoResults": {
+    "messageformat": "Žiadne výsledky pre „{searchQuery}“"
+  },
+  "icu:ShareContactDialog__ShareContact__Title": {
+    "messageformat": "Zdieľať kontakt"
+  },
+  "icu:ShareContactDialog__ShareContact__Description": {
+    "messageformat": "Každý, s kým zdieľate tento profil, bude môcť odosielať správy používateľovi {name}."
+  },
+  "icu:ShareContactDialog__ShareContact__Send": {
+    "messageformat": "Odoslať kontakt"
+  },
+  "icu:ShareContactDialog__ShareContact__EditName": {
+    "messageformat": "Upraviť meno"
+  },
+  "icu:ShareContactDialog__EditName__Title": {
+    "messageformat": "Upraviť meno"
+  },
+  "icu:ShareContactDialog__EditName__Prefix": {
+    "messageformat": "Titul pred"
+  },
+  "icu:ShareContactDialog__EditName__GivenName": {
+    "messageformat": "Krstné meno"
+  },
+  "icu:ShareContactDialog__EditName__MiddleName": {
+    "messageformat": "Stredné meno"
+  },
+  "icu:ShareContactDialog__EditName__FamilyName": {
+    "messageformat": "Priezvisko"
+  },
+  "icu:ShareContactDialog__EditName__Suffix": {
+    "messageformat": "Titul za"
+  },
+  "icu:ShareContactDialog__EditName__Organization": {
+    "messageformat": "Organizácia"
+  },
+  "icu:ShareContactDialog__ShareContact__EditPhoto": {
+    "messageformat": "Upraviť fotografiu"
+  },
+  "icu:ShareContactDialog__SelectPhoto__Title": {
+    "messageformat": "Vyberte fotku"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ContactPhoto": {
+    "messageformat": "Fotka kontaktu"
+  },
+  "icu:ShareContactDialog__SelectPhoto__ProfilePhoto": {
+    "messageformat": "Profilová fotka"
+  },
+  "icu:ShareContactDialog__SelectPhoto__DefaultAvatar": {
+    "messageformat": "Predvolený avatar"
+  },
   "icu:CompositionArea--attach-plus": {
     "messageformat": "Pridať prílohu alebo anketu"
   },
@@ -4849,9 +5062,6 @@
   },
   "icu:CompositionInput__editing-message": {
     "messageformat": "Upraviť správu"
-  },
-  "icu:countMutedConversationsDescription": {
-    "messageformat": "Zahrnúť stlmené čety do počtu správ na odznaku"
   },
   "icu:ContactModal--nickname": {
     "messageformat": "Prezývka"
@@ -5432,9 +5642,6 @@
   },
   "icu:DeleteAttachmentModal__Delete": {
     "messageformat": "Vymazať"
-  },
-  "icu:DeleteAttachmentModal__Cancel": {
-    "messageformat": "Zrušiť"
   },
   "icu:SelectModeActions__toast--TooManyMessagesToForward": {
     "messageformat": "Preposlať môžete maximálne 30 správ"
@@ -6079,6 +6286,9 @@
   "icu:Preferences__button--account": {
     "messageformat": "Účet"
   },
+  "icu:Preferences__button--linked-devices": {
+    "messageformat": "Linked Devices"
+  },
   "icu:Preferences__button--general": {
     "messageformat": "Všeobecné"
   },
@@ -6147,6 +6357,186 @@
   },
   "icu:Preferences--system": {
     "messageformat": "Systémový"
+  },
+  "icu:LinkDevice--OSPrompt--Mac": {
+    "messageformat": "link a new device"
+  },
+  "icu:LinkDevice--OSPrompt--Windows": {
+    "messageformat": "Verify your identity to link a new device."
+  },
+  "icu:LinkDevice--OSPrompt--description--Linux": {
+    "messageformat": "Link a device"
+  },
+  "icu:LinkDevice--OSPrompt--message--Linux": {
+    "messageformat": "Authentication is required to link a new device."
+  },
+  "icu:Preferences--LinkedDevices--title": {
+    "messageformat": "Linked devices"
+  },
+  "icu:Preferences--LinkedDevices--description": {
+    "messageformat": "Use Signal on another device. Your messages will sync to your linked devices. <learnMore>Learn more</learnMore>"
+  },
+  "icu:Preferences--LinkedDevices--button": {
+    "messageformat": "Link a new device"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--title": {
+    "messageformat": "Linked devices"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--defaultName": {
+    "messageformat": "Linked device"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--createdAt": {
+    "messageformat": "Linked {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--lastSeenAt": {
+    "messageformat": "Last active {date}"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--openMenu": {
+    "messageformat": "Open menu"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--rename": {
+    "messageformat": "Rename"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--Menu--unlink": {
+    "messageformat": "Unlink"
+  },
+  "icu:Preferences--LinkedDevices--DeviceList--footer": {
+    "messageformat": "Messages and chat info are protected by end-to-end encryption on all devices"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--title": {
+    "messageformat": "Signal on a linked device"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet1": {
+    "messageformat": "All messaging on linked devices is private"
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet2": {
+    "messageformat": "Signal messages are synchronized with Signal on your desktop after it is linked."
+  },
+  "icu:Preferences--LinkedDevices--LearnMoreDialog--bullet3": {
+    "messageformat": "On your other device, visit <linkToSignal>signal.org/download</linkToSignal> to install Signal"
+  },
+  "icu:Preferences--LinkedDevices--EditDeviceNameDialog--title": {
+    "messageformat": "Edit device name"
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--title": {
+    "messageformat": "Unlink \"{name}\""
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--description": {
+    "messageformat": "This device will no longer be able to send or receive messages if it is unlinked."
+  },
+  "icu:Preferences--LinkedDevices--ConfirmUnlinkDialog--unlinkButton": {
+    "messageformat": "Unlink"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--title": {
+    "messageformat": "Scan QR code"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--description": {
+    "messageformat": "Scan the QR code displayed on the device to link"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--title": {
+    "messageformat": "Linking device failed"
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--description": {
+    "messageformat": "Make sure you are on the latest version of Signal, and scanning a QR code from within Signal and not another app."
+  },
+  "icu:Preferences--LinkedDevices--ScanQRCodeDialog--ErrorDialog--retry-button": {
+    "messageformat": "Retry"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--title": {
+    "messageformat": "Finish linking"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--title": {
+    "messageformat": "Transfer Message History"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--linkNSync--description": {
+    "messageformat": "Transfer your text messages and your last 45 days of media"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--title": {
+    "messageformat": "Don't transfer"
+  },
+  "icu:Preferences--LinkedDevices--ChooseTransferMessageDialog--doNotTransfer--description": {
+    "messageformat": "No old messages or media will be transferred to your linked device"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--title": {
+    "messageformat": "Syncing messages..."
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--progress": {
+    "messageformat": "{percentage,number,percent} complete"
+  },
+  "icu:Preferences--LinkedDevices--TransferringMessagesDialog--do-not-close": {
+    "messageformat": "Do not close Signal"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--title": {
+    "messageformat": "Linking device"
+  },
+  "icu:Preferences--LinkedDevices--LinkingDeviceDialog--progress": {
+    "messageformat": "Your device is being linked..."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--title": {
+    "messageformat": "Linking device failed"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--description": {
+    "messageformat": "Something went wrong! Please ensure that both devices are connected to the internet and try again."
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--contact-support": {
+    "messageformat": "Contact support"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--learn-more": {
+    "messageformat": "Learn more"
+  },
+  "icu:Preferences--LinkedDevices--GenericErrorDialog--retry": {
+    "messageformat": "Retry"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--title": {
+    "messageformat": "Not enough storage space"
+  },
+  "icu:Preferences--LinkedDevices--NotEnoughSpaceDialog--description": {
+    "messageformat": "You don’t have enough free storage space on your device to transfer your messages. Free up some space and try again, or link your device without transferring your messages."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--title": {
+    "messageformat": "Message sync failed"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--description": {
+    "messageformat": "Your device was successfully linked, but your messages could not be transferred."
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--contact-support": {
+    "messageformat": "Contact support"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--learn-more": {
+    "messageformat": "Learn more"
+  },
+  "icu:Preferences--LinkedDevices--FailedToMakeBackupDialog--continue": {
+    "messageformat": "Continue"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--title": {
+    "messageformat": "Message sync failed"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--description": {
+    "messageformat": "Your messages couldn’t be transferred to your linked device. You can try re-linking and transferring again, or continue without transferring your message history."
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--continue-no-transfer": {
+    "messageformat": "Continue without transferring"
+  },
+  "icu:Preferences--LinkedDevices--FailedToUploadError--retry": {
+    "messageformat": "Retry"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--title": {
+    "messageformat": "Include a debug log?"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--description": {
+    "messageformat": "Including your debug log helps us diagnose and fix the issue, and does not contain identifying information. This is optional."
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--include-log-checkbox": {
+    "messageformat": "Include debug log"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--view": {
+    "messageformat": "View"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--no-thanks": {
+    "messageformat": "No thanks"
+  },
+  "icu:Preferences--LinkedDevices--ContactSupportDialog--contact-support": {
+    "messageformat": "Contact support"
   },
   "icu:Preferences--signal-login": {
     "messageformat": "Signal Login"
@@ -6268,9 +6658,6 @@
   "icu:Preferences--pin-reminders--header": {
     "messageformat": "PIN pripomienky"
   },
-  "icu:Preferences--pin-reminders--description": {
-    "messageformat": "Postupom času sa vás budeme pýtať menej často"
-  },
   "icu:Preferences--registration-lock__label": {
     "messageformat": "Registračný zámok"
   },
@@ -6288,9 +6675,6 @@
   },
   "icu:Preferences__Notifications__SoundsSection__Title": {
     "messageformat": "Zvuky"
-  },
-  "icu:Preferences__Notifications__AppBadgeSection__Title": {
-    "messageformat": "Odznak aplikácie"
   },
   "icu:Preferences__Notifications__AppBadgeSection__Title-v2": {
     "messageformat": "Odznaky neprečítaných"
@@ -6670,6 +7054,9 @@
   "icu:Preferences--blocked-users--description": {
     "messageformat": "Blokovaní používatelia vám nebudú môcť volať ani posielať správy"
   },
+  "icu:Preferences--add-blocked": {
+    "messageformat": "Pridať blokovaného používateľa alebo skupinu"
+  },
   "icu:Preferences--blocked-users": {
     "messageformat": "Blokovaní používatelia"
   },
@@ -6678,6 +7065,12 @@
   },
   "icu:Preferences--blocked--blocked-on": {
     "messageformat": "Zablokovaný {blockedAt}"
+  },
+  "icu:Preferences--BlockChooser--Done": {
+    "messageformat": "Hotovo"
+  },
+  "icu:Preferences--BlockChooser--Search--Placeholder": {
+    "messageformat": "Hľadať"
   },
   "icu:Preferences--signal-backups": {
     "messageformat": "Bezpečné Zálohy Signal"
@@ -7075,6 +7468,36 @@
   "icu:InstallScreenUpdateDialog--cannot-update__body": {
     "messageformat": "Signal Desktop sa nepodarilo aktualizovať, k dispozícii je však nová verzia. Nainštalujte novú verziu manuálne z {downloadUrl} a následne kontaktujte podporu alebo nahláste tento problém."
   },
+  "icu:EntryPoint--signal-logo": {
+    "messageformat": "Logo Signal"
+  },
+  "icu:EntryPoint--Title--Line1": {
+    "messageformat": "Majte svoje súkromie stále so sebou."
+  },
+  "icu:EntryPoint--Title--Line2": {
+    "messageformat": "Buďte sami sebou v každej správe."
+  },
+  "icu:EntryPoint--link-button": {
+    "messageformat": "Prepojte svoj účet"
+  },
+  "icu:EntryPoint--more-options-button": {
+    "messageformat": "Viac možností"
+  },
+  "icu:EntryPoint--nonprofit": {
+    "messageformat": "Signal je nezisková organizácia"
+  },
+  "icu:EntryPoint--terms": {
+    "messageformat": "Podmienky a Ochrana osobných údajov"
+  },
+  "icu:EntryPoint--MoreOptions--Title": {
+    "messageformat": "Viac možností"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Title": {
+    "messageformat": "Vytvoriť si nový účet"
+  },
+  "icu:EntryPoint--MoreOptions--RegistrationButton--Description": {
+    "messageformat": "Vytvorte si nový účet Signal pomocou svojho telefónneho čísla."
+  },
   "icu:StandaloneRegistration--signal-logo": {
     "messageformat": "Logo Signal"
   },
@@ -7269,6 +7692,21 @@
   },
   "icu:StandaloneRegistration--VerificationCode--CannotSendCodeTemporary--ok-button": {
     "messageformat": "OK"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Title": {
+    "messageformat": "Máte problém s registráciou?"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet1": {
+    "messageformat": "Uistite sa, že váš telefón má mobilný signál pre prijatie SMS alebo hovoru"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet2": {
+    "messageformat": "Preverte si, či na tomto čísle môžete prijať hovor"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Bullet3": {
+    "messageformat": "Skontrolujte, či ste zadali svoje telefónne číslo správne"
+  },
+  "icu:StandaloneRegistration--VerificationCode--HavingTrouble--Footer": {
+    "messageformat": "Ak sa stále nemôžete zaregistrovať, postupujte podľa týchto <troubleshootingLink>krokov na riešenie problémov</troubleshootingLink> alebo <contactSupportLink>kontaktujte podporu</contactSupportLink>."
   },
   "icu:StandaloneRegistration--ProfileEntry--header": {
     "messageformat": "Nastavte si svoj profil"
@@ -8005,6 +8443,9 @@
   "icu:StoryDetailsModal__download-attachment": {
     "messageformat": "Stiahnuť prílohu"
   },
+  "icu:StoryDetailsModal__more-actions": {
+    "messageformat": "More actions"
+  },
   "icu:StoryViewsNRepliesModal__read-receipts-off": {
     "messageformat": "Povoľte potvrdenia o prečítaní, aby ste zistili, kto si prezeral vaše príbehy. Otvorte na svojom mobilnom zariadení aplikáciu Signal a prejdite na Nastavenia > Príbehy."
   },
@@ -8607,37 +9048,37 @@
     "messageformat": "Uložiť prílohy"
   },
   "icu:EmbeddedContact__message": {
-    "messageformat": "Message"
+    "messageformat": "Správa"
   },
   "icu:ContactDetail__message": {
-    "messageformat": "Message"
+    "messageformat": "Správa"
   },
   "icu:ContactDetail__add-to-group": {
-    "messageformat": "Add to a group"
+    "messageformat": "Pridať do skupiny"
   },
   "icu:ContactDetail__nickname": {
-    "messageformat": "Nickname"
+    "messageformat": "Prezývka"
   },
   "icu:ContactDetail__note": {
-    "messageformat": "Notes"
+    "messageformat": "Poznámky"
   },
   "icu:email-v2": {
     "messageformat": "Email"
   },
   "icu:home-v2": {
-    "messageformat": "Home"
+    "messageformat": "Domov"
   },
   "icu:mobile-v2": {
-    "messageformat": "Mobile"
+    "messageformat": "Mobil"
   },
   "icu:work-v2": {
-    "messageformat": "Work"
+    "messageformat": "Práca"
   },
   "icu:phone-v2": {
-    "messageformat": "Phone"
+    "messageformat": "Telefón"
   },
   "icu:address-v2": {
-    "messageformat": "Address"
+    "messageformat": "Adresa"
   },
   "icu:WhatsNew__modal-title": {
     "messageformat": "Čo je nové"
@@ -9005,6 +9446,9 @@
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__AccessibilityLabel": {
     "messageformat": "Popis problémov"
   },
+  "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__Placeholder": {
+    "messageformat": "Popíšte problém"
+  },
   "icu:CallQualitySurvey__WhatIssuesDidYouHave__SomethingElse__TextArea__HelpText": {
     "messageformat": "Popíšte svoj problém čo najdetailnejšie. Všetky vami poskytnuté informácie zostanú súkromné a budú použité len na účely zlepšenia kvality hovorov v Signale."
   },
@@ -9114,19 +9558,16 @@
     "messageformat": "Malé úpravy, opravy chýb a vylepšenia výkonu. Ďakujeme, že používate Signal!",
     "ignoreUnused": true
   },
-  "icu:WhatsNew__8.30--0": {
-    "messageformat": "Vylepšili sme výkon pre videohovory."
+  "icu:WhatsNew__8.34--0": {
+    "messageformat": "Podpora zdieľania kontaktov."
   },
-  "icu:WhatsNew__8.30--1": {
-    "messageformat": "Pridali sme aj praktickú skratku na otvorenie systémových nastavení vo Windowse, ak sa pokúsite pripojiť k videohovoru a Signal nemá povolenie na prístup ku kamere."
+  "icu:WhatsNew__8.34--1": {
+    "messageformat": "Vylepšené správanie a výkon pripojených audio zariadení."
   },
-  "icu:WhatsNew__8.32--0": {
-    "messageformat": "The unread filter is now also supported in message folders and the search interface, so you can easily see what you've been missing."
+  "icu:WhatsNew__8.36--0": {
+    "messageformat": "Your top stickers now have a place to remain stuck. Add any sticker pack to your list of favorites so it's easy to stick with the ones you love."
   },
-  "icu:WhatsNew__8.32--1": {
-    "messageformat": "Improved upload reliability under poor network conditions. Thanks, <GH3mmmbulus></GH3mmmbulus>!"
-  },
-  "icu:WhatsNew__8.32--2": {
-    "messageformat": "The &quot;(N)&quot; shortcut correctly points to the thumbs down emoji. Thumbs up to <lnicola></lnicola> for the bugfix."
+  "icu:WhatsNew__8.36--0--fix": {
+    "messageformat": "Teraz si môžete pridať ľubovoľnú nálepku do zoznamu obľúbených, aby ste ju kedykoľvek ľahko našli."
   }
 }

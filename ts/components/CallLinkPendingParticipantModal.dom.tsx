@@ -11,7 +11,7 @@ import { ThemeType } from '../types/Util.std.ts';
 import { UserText } from './UserText.dom.tsx';
 import { SharedGroupNames } from './SharedGroupNames.dom.tsx';
 import type { ContactModalStateType } from '../types/globalModals.std.ts';
-import { AxoDialog } from '../axo/AxoDialog.dom.tsx';
+import { AxoDialog } from '../axo/dialogs/AxoDialog.dom.tsx';
 import { AxoTheme } from '../axo/AxoTheme.dom.tsx';
 import { tw } from '../axo/tw.dom.tsx';
 import { AxoButton } from '../axo/AxoButton.dom.tsx';
@@ -84,7 +84,7 @@ export function CallLinkPendingParticipantModal({
                   toggleAboutContactModal({ contactId: conversation.id });
                 }}
               >
-                <div className={tw('type-title-large text-primary')}>
+                <span className={tw('block type-title-large text-primary')}>
                   <UserText text={conversation.title} />
                   {isInSystemContacts(conversation) && (
                     <>
@@ -99,19 +99,21 @@ export function CallLinkPendingParticipantModal({
                       label={null}
                     />
                   </span>
-                </div>
+                </span>
               </button>
 
-              <p className={tw('mt-2.5 text-secondary')}>
-                {sharedGroupNames.length > 0 ? (
-                  <SharedGroupNames
-                    i18n={i18n}
-                    sharedGroupNames={sharedGroupNames}
-                  />
-                ) : (
-                  i18n('icu:no-groups-in-common-warning')
-                )}
-              </p>
+              <AxoDialog.Description>
+                <p className={tw('mt-2.5')}>
+                  {sharedGroupNames.length > 0 ? (
+                    <SharedGroupNames
+                      i18n={i18n}
+                      sharedGroupNames={sharedGroupNames}
+                    />
+                  ) : (
+                    i18n('icu:no-groups-in-common-warning')
+                  )}
+                </p>
+              </AxoDialog.Description>
             </div>
 
             <hr className={tw('my-6 border-primary')} />

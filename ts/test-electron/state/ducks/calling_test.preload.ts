@@ -13,7 +13,6 @@ import { reducer as rootReducer } from '../../../state/reducer.preload.ts';
 import { noopAction } from '../../../state/ducks/noop.std.ts';
 import type {
   ActiveCallStateType,
-  CallingActionType,
   CallingStateType,
   DirectCallStateType,
   GroupCallReactionsReceivedActionType,
@@ -226,11 +225,13 @@ describe('calling duck', () => {
       this.sandbox = sinon.createSandbox();
       this.clock = this.sandbox.useFakeTimers({
         now: NOW,
+        toFake: ['Date'],
       });
     });
 
     afterEach(function (this: Mocha.Context) {
       this.sandbox.restore();
+      this.clock.runAll();
     });
   }
 
@@ -1472,7 +1473,6 @@ describe('calling duck', () => {
           callLinkRefreshJobQueue,
           'add'
         );
-        this.clock = this.sandbox.useFakeTimers();
       });
 
       const doAction = async (
@@ -1612,19 +1612,15 @@ describe('calling duck', () => {
         });
       });
 
-      it('preserves adminKey', () => {
+      it('preserves adminKey', async () => {
         const { startCallLinkLobby } = actions;
         const { roomId, rootKey, adminKey } = FAKE_CALL_LINK_WITH_ADMIN_KEY;
         const dispatch = sinon.spy();
-        const result = reducer(
-          getStateWithAdminKey().calling,
-          startCallLinkLobby({
-            rootKey,
-          })(
-            dispatch,
-            getStateWithAdminKey
-          ) as unknown as Readonly<CallingActionType>
-        );
+        await startCallLinkLobby({ rootKey })(dispatch, getStateWithAdminKey);
+
+        const action = dispatch.lastCall.args[0];
+        assert.equal(action.type, 'calling/START_CALL_LINK_LOBBY');
+        const result = reducer(getStateWithAdminKey().calling, action);
         assert.equal(result.callLinks[roomId]?.adminKey, adminKey);
       });
     });
@@ -1678,7 +1674,6 @@ describe('calling duck', () => {
             callingService,
             'updateCallHistoryForGroupCallOnPeek'
           );
-        this.clock = this.sandbox.useFakeTimers();
       });
 
       describe('thunk', () => {
@@ -1884,7 +1879,7 @@ describe('calling duck', () => {
 
         const secondDate = new Date(NOW.getTime() + 1234);
         this.clock.restore();
-        this.sandbox.useFakeTimers({ now: secondDate });
+        this.sandbox.useFakeTimers({ now: secondDate, toFake: ['Date'] });
         const secondAction = getAction({
           callMode: CallMode.Group,
           conversationId: 'fake-group-call-conversation-id',
@@ -2580,19 +2575,13 @@ describe('calling duck', () => {
             },
           },
         };
-        await startCall({
-          callMode: CallMode.Direct,
-          conversationId,
-          hasLocalAudio: true,
-          hasLocalVideo: false,
-        })(dispatch, () => startState);
+        await startCall({ conversationId })(dispatch, () => startState);
 
         sinon.assert.calledOnce(this.callingStartOutgoingDirectCall);
         sinon.assert.calledWith(
           this.callingStartOutgoingDirectCall,
           conversationId,
-          true,
-          false
+          { hasLocalAudio: true, hasLocalVideo: false }
         );
 
         sinon.assert.notCalled(this.callingJoinGroupCall);
@@ -2625,12 +2614,7 @@ describe('calling duck', () => {
           },
         };
 
-        await startCall({
-          callMode: CallMode.Group,
-          conversationId,
-          hasLocalAudio: true,
-          hasLocalVideo: false,
-        })(dispatch, () => startState);
+        await startCall({ conversationId })(dispatch, () => startState);
 
         sinon.assert.calledOnce(this.callingJoinGroupCall);
         sinon.assert.calledWith(
@@ -2641,68 +2625,6 @@ describe('calling duck', () => {
         );
 
         sinon.assert.notCalled(this.callingStartOutgoingDirectCall);
-      });
-
-      it('saves direct calls and makes them active', async () => {
-        const dispatch = sinon.spy();
-        const emptyState = getEmptyRootState();
-        const conversationId = '123';
-
-        const startState: StateType = {
-          ...emptyState,
-          calling: {
-            ...emptyState.calling,
-            activeCallState: {
-              state: 'Active',
-              callMode: CallMode.Direct,
-              conversationId,
-              hasLocalAudio: true,
-              hasLocalVideo: false,
-              localAudioLevel: 0,
-              viewMode: CallViewMode.Sidebar,
-              joinedAt: null,
-              outgoingRing: true,
-              pip: false,
-              selfViewExpanded: false,
-              settingsDialogOpen: false,
-              showParticipantsList: false,
-            },
-          },
-        };
-
-        await startCall({
-          callMode: CallMode.Direct,
-          conversationId,
-          hasLocalAudio: true,
-          hasLocalVideo: false,
-        })(dispatch, () => startState);
-        const action = dispatch.getCall(0).args[0];
-
-        const result = reducer(startState.calling, action);
-
-        assert.deepEqual(result.callsByConversation[conversationId], {
-          callMode: CallMode.Direct,
-          conversationId,
-          callState: CallState.Prering,
-          isIncoming: false,
-          isVideoCall: false,
-          remoteAudioLevel: 0,
-        });
-        assert.deepEqual(result.activeCallState, {
-          state: 'Active',
-          callMode: CallMode.Direct,
-          conversationId,
-          hasLocalAudio: true,
-          hasLocalVideo: false,
-          localAudioLevel: 0,
-          viewMode: CallViewMode.Paginated,
-          showParticipantsList: false,
-          pip: false,
-          selfViewExpanded: false,
-          settingsDialogOpen: false,
-          outgoingRing: true,
-          joinedAt: null,
-        });
       });
 
       it("doesn't dispatch any actions for group calls", async () => {
@@ -2732,45 +2654,9 @@ describe('calling duck', () => {
           },
         };
 
-        await startCall({
-          callMode: CallMode.Group,
-          conversationId,
-          hasLocalAudio: true,
-          hasLocalVideo: false,
-        })(dispatch, () => startState);
+        await startCall({ conversationId })(dispatch, () => startState);
 
         sinon.assert.notCalled(dispatch);
-      });
-    });
-
-    describe('toggleSettings', () => {
-      const { toggleSettings } = actions;
-
-      it('toggles the settings dialog', () => {
-        const afterOneToggle = reducer(
-          stateWithActiveDirectCall,
-          toggleSettings()
-        );
-        const afterTwoToggles = reducer(afterOneToggle, toggleSettings());
-        const afterThreeToggles = reducer(afterTwoToggles, toggleSettings());
-
-        strictAssert(
-          afterOneToggle.activeCallState?.state === 'Active',
-          'state is active #1'
-        );
-        assert.isTrue(afterOneToggle.activeCallState?.settingsDialogOpen);
-
-        strictAssert(
-          afterTwoToggles.activeCallState?.state === 'Active',
-          'state is active #2'
-        );
-        assert.isFalse(afterTwoToggles.activeCallState?.settingsDialogOpen);
-
-        strictAssert(
-          afterThreeToggles.activeCallState?.state === 'Active',
-          'state is active #3'
-        );
-        assert.isTrue(afterThreeToggles.activeCallState?.settingsDialogOpen);
       });
     });
 

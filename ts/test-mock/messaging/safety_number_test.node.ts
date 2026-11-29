@@ -129,7 +129,7 @@ describe('safety number', function (this: Mocha.Suite) {
     await input.press('Enter');
 
     debug('Waiting for safety number dialog');
-    const dialog = window.getByRole('alertdialog', {
+    const dialog = window.getByRole('dialog', {
       name: 'Safety Number Changes',
     });
 
@@ -158,10 +158,7 @@ describe('safety number', function (this: Mocha.Suite) {
       .locator('.Stories__pane__list')
       .getByRole('button', { name: 'Add a story' })
       .click();
-    await storiesPane
-      .locator('.ContextMenu__popper')
-      .getByRole('button', { name: 'Text story' })
-      .click();
+    await window.getByRole('menuitem', { name: 'Text story' }).click();
 
     debug('Focusing textarea');
     // Note: For some reason `.click()` doesn't work here anymore.
@@ -186,7 +183,7 @@ describe('safety number', function (this: Mocha.Suite) {
     await window.locator('button.SendStoryModal__send').click();
 
     debug('Waiting for safety number dialog');
-    const dialog = window.getByRole('alertdialog', {
+    const dialog = window.getByRole('dialog', {
       name: 'Safety Number Changes',
     });
     await dialog.locator(`"${alice.profileName}"`).waitFor();

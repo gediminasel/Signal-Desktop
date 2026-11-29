@@ -9,10 +9,10 @@ import type {
   MessageDeletedActionType,
 } from './conversations.preload.ts';
 import type { ShowStickerPackPreviewActionType } from './globalModals.preload.ts';
-import type { ShowToastActionType } from './toast.preload.ts';
+import type { ShowToastActionType } from './toast.dom.ts';
 import { createLogger } from '../../logging/log.std.ts';
 import { getMessageById } from '../../messages/getMessageById.preload.ts';
-import type { ReadonlyMessageAttributesType } from '../../model-types.d.ts';
+import type { ReadonlyMessageAttributesType } from '../../model-types.std.ts';
 import {
   getValidMessageAttachments,
   getUndownloadedAttachmentSignature,
@@ -20,7 +20,7 @@ import {
 } from '../../util/Attachment.std.ts';
 import {
   isImageTypeSupported,
-  isVideoTypeSupported,
+  isVideoTypePlayable,
 } from '../../util/GoogleChrome.std.ts';
 import {
   getLocalAttachmentUrl,
@@ -36,8 +36,8 @@ import {
   getPropsForAttachment,
 } from '../selectors/message.preload.ts';
 import { getHasMediaBackups } from '../selectors/items.dom.ts';
-import { SHOW_TOAST } from './toast.preload.ts';
-import { ToastType } from '../../types/Toast.dom.tsx';
+import { SHOW_TOAST } from './toast.dom.ts';
+import { ToastType } from '../../types/Toast.std.ts';
 import {
   MESSAGE_CHANGED,
   MESSAGE_DELETED,
@@ -275,7 +275,7 @@ function showLightbox(opts: {
 
     if (
       !isImageTypeSupported(contentType) &&
-      !isVideoTypeSupported(contentType)
+      !isVideoTypePlayable(contentType)
     ) {
       void dispatch(saveAttachmentFromMessage(messageId, attachment));
       return;

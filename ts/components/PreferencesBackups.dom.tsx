@@ -20,7 +20,7 @@ import type { SettingsLocation } from '../types/Nav.std.ts';
 import { SettingsPage } from '../types/Nav.std.ts';
 import { I18n } from './I18n.dom.tsx';
 import { PreferencesLocalBackups } from './PreferencesLocalBackups.dom.tsx';
-import type { ShowToastAction } from '../state/ducks/toast.preload.ts';
+import type { ShowToastAction } from '../state/ducks/toast.dom.ts';
 import type {
   PromptOSAuthReasonType,
   PromptOSAuthResultType,
@@ -34,7 +34,7 @@ import {
 import type { LocalBackupExportMetadata } from '../types/LocalExport.std.ts';
 import { createLogger } from '../logging/log.std.ts';
 import { toLogFormat } from '../types/errors.std.ts';
-import { AxoAlertDialog } from '../axo/AxoAlertDialog.dom.tsx';
+import { AxoAlertDialog } from '../axo/dialogs/AxoAlertDialog.dom.tsx';
 
 export const SIGNAL_BACKUPS_LEARN_MORE_URL =
   'https://support.signal.org/hc/articles/360007059752-Backup-and-Restore-Messages';
@@ -60,7 +60,6 @@ export function PreferencesBackups({
   backupTier,
   cloudBackupStatus,
   i18n,
-  isLocalBackupsEnabled,
   lastLocalBackup,
   locale,
   localBackupFolder,
@@ -90,7 +89,6 @@ export function PreferencesBackups({
   cloudBackupStatus?: BackupStatusType;
   localBackupFolder: string | undefined;
   i18n: LocalizerType;
-  isLocalBackupsEnabled: boolean;
   lastLocalBackup: LocalBackupExportMetadata | undefined;
   locale: string;
   onBackupKeyViewed: ({ backupKeyHash }: { backupKeyHash: string }) => void;
@@ -132,11 +130,6 @@ export function PreferencesBackups({
     refreshBackupSubscriptionStatus,
     refreshCloudBackupStatus,
   ]);
-
-  if (!isLocalBackupsEnabled && isLocalBackupsPage(settingsLocation.page)) {
-    setSettingsLocation({ page: SettingsPage.Backups });
-    return null;
-  }
 
   if (settingsLocation.page === SettingsPage.BackupsDetails) {
     if (backupTier == null) {
@@ -350,7 +343,7 @@ export function PreferencesBackups({
         </div>
       </div>
       {renderRemoteBackups()}
-      {isLocalBackupsEnabled ? renderLocalBackups() : null}
+      {renderLocalBackups()}
       {authError ? (
         <AxoAlertDialog.Root
           open
@@ -372,7 +365,7 @@ export function PreferencesBackups({
               </AxoAlertDialog.Description>
             </AxoAlertDialog.Body>
             <AxoAlertDialog.Footer>
-              <AxoAlertDialog.Cancel>{i18n('icu:ok')}</AxoAlertDialog.Cancel>
+              <AxoAlertDialog.Ok />
             </AxoAlertDialog.Footer>
           </AxoAlertDialog.Content>
         </AxoAlertDialog.Root>

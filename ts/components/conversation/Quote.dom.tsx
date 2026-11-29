@@ -30,12 +30,9 @@ import type {
 } from '../../types/Attachment.std.ts';
 import type { HydratedBodyRangesType } from '../../types/BodyRange.std.ts';
 import type { LocalizerType } from '../../types/Util.std.ts';
-import type {
-  ConversationColorType,
-  CustomColorType,
-} from '../../types/Colors.std.ts';
+import type { BubbleColorRenderData } from '../../types/ChatStyle.std.ts';
 import type { AnyPaymentEvent } from '../../types/Payment.std.ts';
-import type { QuotedAttachmentType } from '../../model-types.d.ts';
+import type { QuotedAttachmentType } from '../../model-types.std.ts';
 import type { MemberLabelType } from '../../types/GroupMemberLabels.std.ts';
 import type { Emoji } from '../../axo/emoji.std.ts';
 import { missingCaseError } from '../../util/missingCaseError.std.ts';
@@ -64,9 +61,8 @@ export type QuotedAttachmentForUIType = Pick<
 export type Props = {
   authorTitle: string;
   authorLabel?: MemberLabelType;
-  conversationColor: ConversationColorType;
+  bubbleColor: BubbleColorRenderData;
   conversationTitle: string;
-  customColor?: CustomColorType;
   bodyRanges?: HydratedBodyRangesType;
   i18n: LocalizerType;
   isFromMe: boolean;
@@ -77,7 +73,6 @@ export type Props = {
   className?: string;
   onClick?: () => void;
   onClose?: () => void;
-  fromGroupName: string | undefined;
   text: string;
   rawAttachment?: QuotedAttachmentForUIType;
   payment?: AnyPaymentEvent;
@@ -85,6 +80,8 @@ export type Props = {
   isViewOnce: boolean;
   reactionEmoji?: Emoji.Variant;
   referencedMessageNotFound: boolean;
+  quotedGroupTitle?: string;
+  isQuotedGroupMissing?: boolean;
   doubleCheckMissingQuoteReference?: () => unknown;
 };
 
@@ -143,7 +140,7 @@ function getTypeLabel({
   contentType: MIME.MIMEType;
   isVoiceMessage?: boolean;
 }): string | undefined {
-  if (GoogleChrome.isVideoTypeSupported(contentType)) {
+  if (GoogleChrome.isVideoTypePlayable(contentType)) {
     if (isViewOnce) {
       return i18n('icu:message--getDescription--disappearing-video');
     }
@@ -172,15 +169,13 @@ function getTypeLabel({
 
 export function Quote(props: Props): JSX.Element | null {
   const {
-    conversationColor,
-    customColor,
+    bubbleColor,
     isStoryReply,
     onClose,
     text,
     bodyRanges,
     authorTitle,
     authorLabel,
-    fromGroupName,
     conversationTitle,
     isFromMe,
     i18n,
@@ -191,6 +186,8 @@ export function Quote(props: Props): JSX.Element | null {
     isIncoming,
     className,
     referencedMessageNotFound,
+    quotedGroupTitle,
+    isQuotedGroupMissing,
     doubleCheckMissingQuoteReference,
     onClick,
     isCompose,
@@ -302,7 +299,7 @@ export function Quote(props: Props): JSX.Element | null {
 
     const { fileName, contentType, textAttachment } = attachment;
     const isGenericFile =
-      !GoogleChrome.isVideoTypeSupported(contentType) &&
+      !GoogleChrome.isVideoTypePlayable(contentType) &&
       !GoogleChrome.isImageTypeSupported(contentType) &&
       !textAttachment &&
       !MIME.isAudio(contentType);
@@ -368,7 +365,7 @@ export function Quote(props: Props): JSX.Element | null {
       );
     }
 
-    if (GoogleChrome.isVideoTypeSupported(contentType)) {
+    if (GoogleChrome.isVideoTypePlayable(contentType)) {
       return url && !imageBroken
         ? renderImage(url, 'play')
         : renderIcon('movie');
@@ -472,6 +469,9 @@ export function Quote(props: Props): JSX.Element | null {
     ) : (
       <ContactName title={authorTitle} />
     );
+    const groupTitle = isQuotedGroupMissing
+      ? i18n('icu:Quote__unknown-group')
+      : quotedGroupTitle;
     const author = isStoryReply ? (
       <>
         {title} &middot; {i18n('icu:Quote__story')}
@@ -485,7 +485,7 @@ export function Quote(props: Props): JSX.Element | null {
             <GroupMemberLabel context="quote" contactLabel={authorLabel} />
           </>
         ) : undefined}
-        {fromGroupName ? ` / ${fromGroupName}` : null}
+        {groupTitle ? <> &middot; {groupTitle}</> : undefined}
       </>
     );
 
@@ -505,7 +505,9 @@ export function Quote(props: Props): JSX.Element | null {
       <div className="module-quote__reference-warning">
         <div className="module-quote__reference-warning__icon" />
         <div className="module-quote__reference-warning__text">
-          {i18n('icu:originalMessageNotFound')}
+          {isQuotedGroupMissing
+            ? i18n('icu:Quote__original-message-and-group-not-found')
+            : i18n('icu:originalMessageNotFound')}
         </div>
       </div>
     );
@@ -524,7 +526,7 @@ export function Quote(props: Props): JSX.Element | null {
     directionClassName = 'module-quote--outgoing';
   }
 
-  const color = getChatBubbleColorData(conversationColor, customColor ?? null);
+  const color = getChatBubbleColorData(bubbleColor);
 
   let colorClassName: string | null;
   let colorStyle: CSSProperties | null;
